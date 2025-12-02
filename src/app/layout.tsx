@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import TopBar from "@/components/layout/TopBar";
+import Navigation from "@/components/layout/Navigation";
 import { NextIntlClientProvider } from "next-intl";
 
 const geistSans = Geist({
@@ -27,10 +27,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased p-0 m-0`}
       >
         <NextIntlClientProvider>
-          <TopBar />
+          <Navigation />
           {children}
         </NextIntlClientProvider>
       </body>

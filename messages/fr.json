@@ -1,8 +1,58 @@
 {
-    "topbar":{
-        "home":"Acceuil",
-        "about":"À propos",
-        "services":"Services",
-        "contact":"Contact"
+  "topbar": {
+    "home": "Acceuil",
+    "about": "À propos",
+    "services": "Services",
+    "contact": "Contact"
+  },
+
+  "about": {
+    "page": "À propos",
+    "header": "Bienvenue chez TN Events & PUB !",
+    "description": "Ici, on imagine, on crée et on organise. Animations, publicité, événements… tout pour booster votre image et faire briller votre marque.",
+    "section1": {
+      "header": "Notre Histoire",
+      "description": {
+        "p1": "Née à Sousse, au cœur de la Tunisie, TN Pub & Events est bien plus qu’une simple agence de communication. Nous sommes des passionnés, des créateurs, des stratèges qui ont un seul objectif : donner vie aux idées et rapprocher les marques de leurs publics.",
+        "p2": "Depuis nos débuts, nous accompagnons les entreprises dans leur croissance en construisant des messages forts et en imaginant des expériences mémorables. Qu’il s’agisse de campagnes digitales, d’événements marquants ou de créations visuelles percutantes, nous mettons notre créativité au service de l’impact.",
+        "p3": "Notre mission ? Transformer chaque interaction en émotion et chaque projet en réussite. Avec TN Pub & Events, vos idées trouvent une voix, vos valeurs trouvent une image, et votre marque trouve sa place."
+      }
+    },
+    "section2": {
+      "header": "Comment nous faisons briller votre marque",
+      "action-button": "Voire les offres"
+    },
+    "section3": {
+      "header": "Rencontrez notre équipe",
+      "employer1": {
+        "name": "Mohmad Gara",
+        "title": "Dévelopeure logiciel"
+      },
+      "employer2": {
+        "name": "Sarah Ben Ali",
+        "title": "Cheffe de Projet"
+      },
+      "employer3": {
+        "name": "Youssef Trabelsi",
+        "title": "Designer UI/UX"
+      },
+      "employer4": {
+        "name": "Amina Khemiri",
+        "title": "Développeuse Front-End"
+      },
+      "employer5": {
+        "name": "Anis Derbel",
+        "title": "Ingénieur DevOps"
+      },
+      "employer6": {
+        "name": "Nadia Chourabi",
+        "title": "Responsable Marketing"
+      }
+    },
+    "section4":{
+      "header":"Prêt à développer votre entreprise ?",
+      "description":"Discutons ensemble de la façon dont nous pouvons aider votre activité à prospérer en ligne. Contactez-nous dès aujourd’hui pour une consultation gratuite et découvrez tout ce qui est possible lorsque la créativité rencontre la stratégie.",
+      "action-button":"Contacter-nous"
     }
+  }
 }
