@@ -1,10 +1,13 @@
+
 const CurvedSection = ({
   children,
+  className,
 }: {
   children: React.ReactNode;
+  className? : string;
 }): React.ReactElement => {
   return (
-    <>
+    <div className="relative w-full">
       <svg width="0" height="0" style={{ position: "absolute" }}>
         <defs>
           <clipPath id="clip-desktop" clipPathUnits="objectBoundingBox">
@@ -36,17 +39,17 @@ const CurvedSection = ({
         </defs>
       </svg>
       <div
-        className="w-full h-[100px] bg-foreground mb-[-10px] md:mb-[-2px]
+        className="w-full h-[50px] md:h-[100px] bg-white absolute -top-10 md:-top-15 left-0
         [clip-path:url(#clip-mobile)]
         md:[clip-path:url(#clip-desktop)]
         "
       >
         
       </div>
-      <section className="text-black bg-foreground px-[var(--page-margin-x)] flex items-center justify-center text-black mb-[-2px]">
+      <section className={className}>
         {children}
       </section>
-    </>
+    </div>
   );
 };
 

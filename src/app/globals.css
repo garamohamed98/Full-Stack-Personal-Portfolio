@@ -15,6 +15,9 @@
 }
 
 @theme inline {
+  --color-white: var(--white);
+  --color-white-base: var(--white-base);
+
   --color-background: var(--black);
   --color-foreground: var(--white);
 
@@ -23,9 +26,9 @@
   --color-active-red: var(--red);
   --color-white-shadow: var(--white-shadow);
   --color-black: var(--black);
-  --color-white: var(--white);
+  
   --color-red: var(--red);
-  --color-white-base: var(--white-base);
+  
 }
 
 @media (max-width: 640px) {
@@ -35,8 +38,8 @@
 }
 
 body {
-  background-color: var(--black);
-
+  background-color: var(--white);
+  color : var(--black);
   white-space: pre-line;
 }
 
@@ -48,37 +51,35 @@ body {
     @apply font-extrabold uppercase text-[2rem];
   }
   h3 {
-    @apply font-bold uppercase text-[1.5rem];
-  }
-  span {
-    @apply font-[400] text-[1rem] opacity-30;
+    @apply font-bold  uppercase text-[1.5rem];
   }
   p {
-    @apply  text-[1rem] font-[400] opacity-50 leading-6 mb-2;
+    @apply font-[400]  text-[1rem]  opacity-50 leading-6 mb-2;
   }
 }
 
 @layer components {
-  .page-container {
-    @apply pt-[120px] md:pt-[130px];
+  .section-grid{
+    @apply grid grid-cols-4 md:grid-cols-12 gap-5;
   }
-  .page-title {
-    @apply border border-[var(--red)] py-1 px-4 rounded-[100px] text-[var(--red)] font-normal text-[0.8rem];
+  .center-elements{
+    @apply flex flex-col justify-center items-center gap-4 text-center ;
+  }
+  .column-span-all{
+    @apply col-span-4 md:col-span-12;
+  }
+  .section-padding{
+    @apply md:px-[var(--page-margin-x)] px-3 py-10 md:py-20;
   }
   .swiper-slide-shadow-left,
   .swiper-slide-shadow-right {
     @apply !bg-none hidden;
   }
-  .paragraph-title {
-    @apply font-extrabold uppercase text-[1.3rem] opacity-100;
-  }
-  .white-section {
-    @apply bg-white grid grid-cols-4 md:grid-cols-12 gap-6 py-10 md:py-20 px-2 md:px-[var(--page-margin-x)] mb-[-2px]
-  }
 }
 
 @layer utilities {
-  .bg-noise {
+  .black-background {
+    background-color: var(--black);
     background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAQrSURBVHgB7Z3PSxtBFMffZnVrrYViDyJKmoNQSGkgJIXSk5C2aS5KEfEQUCjFQ71IINRTKfTHodCztz158K/w5NVLipVKLgGlBPUi0lPU7sS0WJpN9sfs7szs9wMhoLBJ5rtv5s17b94SgSjRrFfi+h8SBKIkkc/nUwQdhEKnK0sBIeNo0GEq4aAlk8k7BEsQCojhEm1ycvImCTZwsVUxl8sN7+7uvu+IIgRMjCGKryiwEOAcbWpq6gYBMWBimKa5BFEEoiMG7ylMsxbPQYoWbXx8fJgwPbc9mcFqtfo8SlGYN3V4ePiFvRO4EoWivTu1jhiwEAC8AA9TJJgY6+vrZYgiEAF5mLGADdoAKYTs+RB9eXn5MSkkik5yc2G9flqcExAeKaczlVO4erlczpNkosg+ZfXiwjCMpqDTWV8PTkulUjImp3gFK8MMOPb/LJYp29raqnREkQYmxtra2ot0Om2QD1hsq16vfwwx4NjfQkRMXzqhI4bf7x2LgCNqvjyg8qIOAFASGVxe9t3iMb0yMba3t6siVex1QS8Wiw9IsciuHVK4vPPz8zhHESI8dtztYKLfTWLUCDEvMzFKpdKz4+PjxtHRkV3sqR1yODs7a9n8f2BlZeVJoVDIHRwc1HtcBzih346b7aStQf7aI7zRtjJOO3fgAC2Tydyi7oOtTUxM3CUIIVQSSAUxNL/xJn1xcfER8RXF6wJ/ef0aMtbvWr/b/zjyLg1l16tUKgU/XlcnnP4J9buc4CAy6ncBAAAA8BcNRdcCwcTY2Nh4FcWxhFjkGDwQTeJudnb2IfERBSePOJAwDOO79e47VG2JYayurr6EKAKBRRAAALwgbdmQqvW3+tzcXIaCc+kDy7eoKkjr5OTkG3HwHrthhfbZ8Y23ligi17L5QrYbw66WTYlOQ3o2m71HClgrS4o1Go3PKmQqValKRKYSACABaBvYh1A3hmzd2N/f/4CyI3v0UqmUpvByPdwWc1WTU+cjIyM/6Ko5TRhc7uzs/CIAAABuUa7NHmdceXzd4kduqy30hYWFIEPdspOwPL775HB8/hPEimIOmab5xhLFabFCq9ls1iigULcC/PH4PI+PtJ2BAABd8BImwSwQIAMzMzNZcuFUsDDH3t6eUA8AU4rp6Wkmhpu7HRYCAACgHzgF5ZJAS3+YGJubm685HZFQ3hHQM5nMJAUrCrdTUCxnXqvV3qnuKstUjwVXmQOabB3mlO4+zbrrWKmBouxt/5TCpsNcfNrOSoLr+FdYxLVhfuv09DSw8yMA/IOXlnxwHW3wPWUxT6ZYLD514cloo6OjtylYUeL97BIPvXKDFEO3bpIk4YEywqCNjY3Z9fcFXQjlSWgkFo6tNWyz1jpHiXsNGI+uQpckDmwKDTqI6ouedy8TwzTNJcW6Csl9qBVJJSAMvwGEi8OXALTgFwAAAABJRU5ErkJggg==);
     background-repeat: repeat;
   }
