@@ -54,5 +54,20 @@
       "description":"Discutons ensemble de la façon dont nous pouvons aider votre activité à prospérer en ligne. Contactez-nous dès aujourd’hui pour une consultation gratuite et découvrez tout ce qui est possible lorsque la créativité rencontre la stratégie.",
       "action-button":"Contacter-nous"
     }
+  },
+  "services":{
+    "page": "Services",
+    "header": "Boostez votre visibilité",
+    "description": "Vous êtes un restaurant, un café, une boutique, un bar ou toute autre entreprise ? Si vous avez besoin de dynamiser votre communication, de moderniser votre image ou de renforcer votre présence digitale, TN Pub & Events vous accompagne avec des solutions créatives et efficaces adaptées à votre activité.",
+    "section1": {
+      "title": "Nos Services",
+      "description": "Solutions digitales complètes pour élever votre présence d'entreprise et stimuler la croissance"
+    },
+    "section2": {
+      "title": "Services Individuels"
+    },
+    "section3": {
+      "title": "Forfaits Entreprise Complets"
+    }
   }
 }
