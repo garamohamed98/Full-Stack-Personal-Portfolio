@@ -48,6 +48,7 @@ const PackGridList = () => {
       {packs.map((pack, index) => {
         return (
           <Pack
+            key={index}
             className="col-span-4"
             title={pack.title}
             description={pack.description}

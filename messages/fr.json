@@ -69,5 +69,33 @@
     "section3": {
       "title": "Forfaits Entreprise Complets"
     }
+  },
+  "contact":{
+    "page": "Contact",
+    "header": "Contactez TN Events & Pub",
+    "description": "Vous avez des questions, des idées ou vous souhaitez simplement en savoir plus sur nos services ? N'hésitez pas à nous contacter. Notre équipe est là pour vous aider à donner vie à vos projets et à faire briller votre marque.",
+    "section1":{
+      "title":"Nos coordonnées",
+      "description":"Que vous soyez une start-up en pleine croissance ou une entreprise déjà bien installée, notre équipe est à votre écoute pour transformer vos besoins en solutions créatives et efficaces.",
+      "contact1":{
+        "title":"téléphone",
+        "info":"+216 53 447 620"
+      },
+      "contact2":{
+        "title":"email",
+        "info":"garamohamed9@gmail.com"
+      },
+      "contact3":{
+        "title":"adress",
+        "info":"sahlou, sousse tunisie"
+      }
+    },
+    "section2":{
+      "title": "Restons connectés"
+    },
+    "section3":{
+      "title": "Écrivez-nous directement"
+    }
+
   }
 }

@@ -2,10 +2,23 @@ import { InputHTMLAttributes } from "react";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   className?: string;
+  placeholder?: string;
 }
 
-const Input = ({ className = "", ...props }: InputProps) => {
-  return <input className={`input input-ghost border border-black opacity-50 ${className}`} {...props} />;
+const Input = (
+    {
+        className = "",
+        placeholder,
+        ...props
+    }:
+    InputProps
+) => {
+  return (
+      <label className={"floating-label " + className}>
+          <span>{placeholder}</span>
+          <input className={`input border border-black/50 w-full`} placeholder={placeholder} {...props} />
+      </label>
+  );
 };
 
 export default Input;

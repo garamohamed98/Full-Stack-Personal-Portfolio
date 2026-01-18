@@ -1,7 +1,7 @@
 import PackGridList from "@/components/features/services/PackGridList";
 import ServiceGridList from "@/components/features/services/ServiceGridList";
 import CurvedSection from "@/components/Sections/CurvedSection";
-import DarkBlockSection from "@/components/Sections/DarkBlockSection";
+import CurvedDarkBlockSection from "@/components/Sections/CurvedDarkBlockSection";
 import PageHero from "@/components/ui/PageHero";
 import { useTranslations } from "next-intl";
 
@@ -32,10 +32,10 @@ const Services = ({ title }: { title: string }): React.ReactElement => {
 };
 
 const BussinessPack = ({ title }: { title: string }): React.ReactElement => {
-  return <DarkBlockSection>
+  return <CurvedDarkBlockSection>
     <h2 className="text-center md:text-left mb-8">{title}</h2>
     <PackGridList />
-  </DarkBlockSection>;
+  </CurvedDarkBlockSection>;
 };
 
 const services = () => {

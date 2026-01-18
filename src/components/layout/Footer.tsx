@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FaPhoneAlt } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { FaLocationDot } from "react-icons/fa6";
-import ContactForm from "../forms/ContactForm";
+import PartialContactForm from "../forms/PartialContactForm";
 
 const RapidLinks = ({
   className,
@@ -68,7 +68,7 @@ const ContactUs = ({
   return (
     <div className={className}>
       <h3>Écrivez-nous directement</h3>
-      <ContactForm />
+      <PartialContactForm />
     </div>
   );
 };
