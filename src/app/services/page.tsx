@@ -4,14 +4,15 @@ import CurvedSection from "@/components/Sections/CurvedSection";
 import CurvedDarkBlockSection from "@/components/Sections/CurvedDarkBlockSection";
 import PageHero from "@/components/ui/PageHero";
 import { useTranslations } from "next-intl";
+import {ReactElement} from "react";
 
-const OurService = ({
+const OurServiceSection = ({
   header,
   description,
 }: {
   header: string;
   description: string;
-}): React.ReactElement => {
+}): ReactElement => {
   return (
     <CurvedSection className="center-elements section-padding">
       <h2>{header}</h2>
@@ -22,7 +23,7 @@ const OurService = ({
   );
 };
 
-const Services = ({ title }: { title: string }): React.ReactElement => {
+const ServicesSection = ({ title }: { title: string }): ReactElement => {
   return (
     <section className="section-grid section-padding">
       <h2 className="col-span-4 md:col-span-12">{title}</h2>
@@ -31,14 +32,14 @@ const Services = ({ title }: { title: string }): React.ReactElement => {
   );
 };
 
-const BussinessPack = ({ title }: { title: string }): React.ReactElement => {
+const BusinessPackSection = ({ title }: { title: string }): ReactElement => {
   return <CurvedDarkBlockSection>
     <h2 className="text-center md:text-left mb-8">{title}</h2>
     <PackGridList />
   </CurvedDarkBlockSection>;
 };
 
-const services = () => {
+const Services = () => {
   const translation = useTranslations("services");
   return (
     <main>
@@ -47,14 +48,14 @@ const services = () => {
         header={translation("header")}
         description={translation("description")}
       />
-      <OurService
+      <OurServiceSection
         header={translation("section1.title")}
         description={translation("section1.description")}
       />
-      <Services title={translation("section2.title")} />
-      <BussinessPack title={translation("section3.title")}/>
+      <ServicesSection title={translation("section2.title")} />
+      <BusinessPackSection title={translation("section3.title")}/>
     </main>
   );
 };
 
-export default services;
+export default Services;
