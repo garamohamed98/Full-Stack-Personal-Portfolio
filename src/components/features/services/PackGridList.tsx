@@ -56,6 +56,7 @@ const PackGridList = () => {
             price={pack.price}
             currencyPerTime={pack.currencyPerTime}
             ctButton={pack.ctButton}
+            href={""}
           />
         );
       })}

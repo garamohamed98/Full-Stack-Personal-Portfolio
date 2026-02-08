@@ -10,7 +10,7 @@ const ServicePackages = (
         params
     }:{
         params:{
-            id:string;
+            serviceId:string;
         };
     }):ReactElement=>{
     const translation = useTranslations("service_packages")
@@ -71,6 +71,7 @@ const ServicePackages = (
                                 currencyPerTime={"dt/month"}
                                 ctButton={"Oreder"}
                                 className="col-span-4"
+                                href={`${params.serviceId}/packages/${pack.id}`}
                             />
                     )
                     })}

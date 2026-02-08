@@ -103,6 +103,37 @@
       "title": "Production & Montage Vidéo",
       "description":"Donnez vie à votre marque avec des vidéos captivantes !\nCe que nous faisons pour vous :\nCréation de vidéos promotionnelles mettant en valeur votre entreprise\nProduction de témoignages clients\nCaptation de coulisses et contenus exclusifs pour les réseaux sociaux\nConception de vidéos explicatives animées\nMontage du contenu brut pour des vidéos professionnelles et percutantes\nOptimisation des vidéos pour chaque plateforme (Instagram Reels, TikTok, YouTube, Facebook)\nIdéal pour :\nRestaurants souhaitant montrer la préparation des plats et l’ambiance\nBoutiques et commerces mettant en avant les caractéristiques et avantages des produits\nPrestataires de services expliquant leurs processus et expertises\nToute entreprise cherchant à augmenter l’engagement et la portée de sa communication\nCe qui est inclus :\nTournage vidéo professionnel sur site\nMontage complet avec musique et graphismes\nVersions adaptées à chaque plateforme sociale\nOptimisation des miniatures et titres\nRéférencement vidéo pour YouTube et réseaux sociaux\nLivraison des rushes pour vos archives"
     }
+  },
+  "package_form": {
+    "page": "package form"
+  },
+  "pack_order_form": {
+    "title": "Demander",
+    "group1": {
+      "title": "Informations sur l’Entreprise"
+    },
+    "group2": {
+      "title": "Informations sur le Contact"
+    },
+    "group3": {
+      "title": "Détails du Projet",
+      "group": {
+        "title": "Plateformes / canaux privilégiés :",
+        "label1": "Facebook",
+        "label2": "Instagram",
+        "label3": "Linkedin",
+        "label4": "Tiktok",
+        "label5": "Youtube",
+        "label6": "Site web",
+        "label7": "Autre"
+      }
+    },
+    "group4":{
+      "title": "Délais"
+    },
+    "group5": {
+      "title": "Notes / Exigences Supplémentaires"
+    }
   }
 
 }
