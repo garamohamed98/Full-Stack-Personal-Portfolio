@@ -1,0 +1,1 @@
+ALTER TABLE service_request RENAME TO service_orders;
