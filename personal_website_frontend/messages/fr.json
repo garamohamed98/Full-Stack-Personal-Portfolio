@@ -134,6 +134,11 @@
     "group5": {
       "title": "Notes / Exigences Supplémentaires"
     }
+  },
+  "form-success": {
+    "page": "success",
+    "header": "Votre demande a bien été envoyer",
+    "description": "Notre équipe va l’analyser et vous contactera par téléphone dans les 24 à 48 heures afin de confirmer les détails de votre demande.\u2028En attendant, n’hésitez pas à consulter nos services ou à nous joindre directement à : \nemail: garamohamed9@gmail.com\ntéléphone: 216 53 447 620"
   }
 
 }
