@@ -3,41 +3,11 @@ import CurvedSection from "@/components/Sections/CurvedSection";
 import CurvedCard from "@/components/ui/CurvedCard";
 import CurvedImage from "@/components/ui/CurvedImage";
 import LinkButton from "@/components/ui/LinkButton";
-import PageHero from "@/components/ui/PageHero";
+import HeroSection from "@/components/Sections/HeroSection";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React from "react";
-
-const HistorySection = ({
-  header,
-  description,
-}: {
-  header: string;
-  description: string[];
-}): React.ReactElement => {
-  return (
-    <CurvedSection className="section-grid section-padding">
-      <h2 className="col-span-4 md:col-span-12 text-center md:text-left">
-        {header}
-      </h2>
-      <div className="flex flex-col text-center md:text-left col-span-4 md:col-span-8 h-full justify-center">
-        <div>
-          <p>{description[0]}</p>
-          <p>{description[1]}</p>
-          <p>{description[2]}</p>
-        </div>
-      </div>
-      <div className="col-span-4 ">
-        <CurvedImage
-          width={3288}
-          height={2466}
-          src="/images/sousse-tunisie.jpg"
-          alt="sousse tunisie image"
-        />
-      </div>
-    </CurvedSection>
-  );
-};
+import Button from "@/components/ui/Button";
 
 const ServiceCarouselSection = ({
   header,
@@ -167,17 +137,14 @@ const About = () => {
 
   return (
     <main>
-      <PageHero
-        page={translation("page")}
-        header={translation("header")}
-        description={translation("description")}
+      <AboutSection
+        translation={translation}
       />
-      <HistorySection
+      <AboutMeSection
         header={translation("section1.header")}
         description={[
           translation("section1.description.p1"),
           translation("section1.description.p2"),
-          translation("section1.description.p3"),
         ]}
       />
       <ServiceCarouselSection
@@ -209,3 +176,73 @@ const About = () => {
 };
 
 export default About;
+
+const AboutSection = (
+    {
+        translation,
+    }:{
+        translation: ReturnType<typeof useTranslations>;
+    }
+)=>{
+    return(
+        <HeroSection>
+            <div className="w-full grid grid-cols-12 md:text-left animate-fadeIn">
+                <div className="col-span-12 md:col-span-8 flex flex-col gap-10 py-8 text-center md:text-left">
+                    <div className="flex  flex-col gap-2">
+                        <div className="flex flex-col md:flex-row gap-2 items-center">
+                            <p className="animate-fadeUp text-text-inverse md:font-[600]! opacity-100! text-[3rem] md:text-[4rem]! mb-0!">{translation("salutation")}</p>
+                            <h2 className=" animate-fadeUp text-primary font-[600]! text-[3rem] md:text-[4rem]! mb-0!">{translation("introducing-name")}</h2>
+                        </div>
+                        <div className="flex justify-center  md:hidden animate-fadeUp">
+                            <Image src={"/images/personal-image.png"} width={400} height={450} alt={"personal -image"} />
+                        </div>
+                        <div className="w-full h-[1px] bg-primary animate-grow" />
+                        <div className="flex w-full justify-end">
+                            <p className="text-primary font-[400]! opacity-100! text-[1rem]! mb-0! animate-fadeDown">{translation("introducing-job-description")}</p>
+                        </div>
+                    </div>
+                    <p className="text-text-inverse font-[400]! opacity-50! text-[1rem] mb-0!">{translation("about-paragraph")}</p>
+                    <div className="flex flex-row gap-8 animate-fadeIn justify-center md:justify-start">
+                        <Button className="btn-outline w-[8rem]" >{translation("call-to-action-1")}</Button>
+                        <Button className="w-[8rem]" >{translation("call-to-action-2")}</Button>
+                    </div>
+                </div>
+                <div className="col-span-4 flex justify-end hidden md:block ">
+                    <Image src={"/images/personal-image.png"} width={400} height={450} alt={"personal -image"} />
+                </div>
+            </div>
+        </HeroSection>
+    )
+}
+
+const AboutMeSection = (
+    {
+        header,
+        description,
+    }: {
+    header: string;
+    description: string[];
+    }
+): React.ReactElement => {
+    return (
+        <CurvedSection className="section-grid section-padding">
+            <div className="flex flex-col text-center md:text-left col-span-6 md:col-span-6 h-full ">
+                <h2 className="col-span-4 md:col-span-12 text-center md:text-left">
+                    {header}
+                </h2>
+                <div >
+                    <p className="serif-text">{description[0]}</p>
+                    <p>{description[1]}</p>
+                </div>
+            </div>
+            <div className="col-span-6 ">
+                <CurvedImage
+                    width={3288}
+                    height={2466}
+                    src="/images/sousse-tunisie.jpg"
+                    alt="sousse tunisie image"
+                />
+            </div>
+        </CurvedSection>
+    );
+};

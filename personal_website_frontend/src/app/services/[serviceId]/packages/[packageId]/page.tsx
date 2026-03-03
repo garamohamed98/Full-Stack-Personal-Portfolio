@@ -1,5 +1,5 @@
 import {ReactElement} from "react";
-import PageHero from "@/components/ui/PageHero";
+import HeroSection from "@/components/Sections/HeroSection";
 import {useTranslations} from "next-intl";
 import CurvedSection from "@/components/Sections/CurvedSection";
 import CurvedPanel from "@/components/ui/CurvedPanel";
@@ -19,7 +19,7 @@ const PackageForm = (
     const translation = useTranslations("package_form")
     return (
         <main>
-            <PageHero
+            <HeroSection
                 page={translation("page")}
                 header={"Gestion des réseaux sociaux"}
                 description={"Nous créons et gérons votre présence sur Facebook, Instagram et TikTok avec du contenu engageant qui transforme vos abonnés en clients. De la photographie culinaire irrésistible aux coulisses en stories, nous savons comment rendre votre marque incontournable."}

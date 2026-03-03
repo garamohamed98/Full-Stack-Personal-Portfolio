@@ -33,7 +33,7 @@ const CurvedImage = ({
           </clipPath>
         </defs>
       </svg>
-      <div className="h-[300px] [clip-path:url(#clip-image)]">
+      <div className="h-[450px] [clip-path:url(#clip-image)]">
         <Image
           src={src}
           alt={alt}

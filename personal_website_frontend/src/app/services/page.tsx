@@ -2,7 +2,7 @@ import PackGridList from "@/components/features/services/PackGridList";
 import ServiceGridList from "@/components/features/services/ServiceGridList";
 import CurvedSection from "@/components/Sections/CurvedSection";
 import CurvedDarkBlockSection from "@/components/Sections/CurvedDarkBlockSection";
-import PageHero from "@/components/ui/PageHero";
+import HeroSection from "@/components/Sections/HeroSection";
 import { useTranslations } from "next-intl";
 import {ReactElement} from "react";
 
@@ -43,7 +43,7 @@ const Services = () => {
   const translation = useTranslations("services");
   return (
     <main>
-      <PageHero
+      <HeroSection
         page={translation("page")}
         header={translation("header")}
         description={translation("description")}

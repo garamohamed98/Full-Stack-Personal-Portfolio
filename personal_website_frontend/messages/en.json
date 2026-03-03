@@ -1,8 +1,148 @@
 {
     "topbar":{
         "home":"Home",
-        "about":"About us",
+        "about":"About Me",
         "services":"Services",
-        "Contact":"contact"
+        "contact":"contact"
+    },
+
+    "about": {
+        "salutation": "Hi,",
+        "introducing-name": "I'm Mohamed Gara",
+        "introducing-job-description": "a software engineer",
+        "about-paragraph": "I’m passionate about building scalable, production-ready web applications. I enjoy turning ideas into reliable systems that solve real problems. With experience in Spring Boot and Django, I focus on clean architecture, secure APIs, and maintainable code built for long-term growth.",
+        "call-to-action-1": "View my work",
+        "call-to-action-2": "Contact me",
+        "page": "About Me",
+        "header": "I build, i create, i make ideas happen.",
+        "description": "Learn more about my software engeneering, technical skills, experience, and the journey that shaped me as a backend developer.",
+        "section1": {
+            "header": "About Me",
+            "description": {
+                "p1": "I’m a Backend Developer passionate about building scalable, clean, and production-ready web applications.",
+                "p2": "I enjoy transforming ideas into reliable systems that solve real-world problems. With experience in Spring Boot and Django, I focus on writing maintainable code, designing efficient database structures, and building secure APIs. I value clean architecture, performance optimization, and long-term scalability."
+            }
+        },
+        "section2": {
+            "header": "Comment nous faisons briller votre marque",
+            "action-button": "Voire les offres"
+        },
+        "section3": {
+            "header": "Rencontrez notre équipe",
+            "employer1": {
+                "name": "Mohmad Gara",
+                "title": "Dévelopeure logiciel"
+            },
+            "employer2": {
+                "name": "Sarah Ben Ali",
+                "title": "Cheffe de Projet"
+            },
+            "employer3": {
+                "name": "Youssef Trabelsi",
+                "title": "Designer UI/UX"
+            },
+            "employer4": {
+                "name": "Amina Khemiri",
+                "title": "Développeuse Front-End"
+            },
+            "employer5": {
+                "name": "Anis Derbel",
+                "title": "Ingénieur DevOps"
+            },
+            "employer6": {
+                "name": "Nadia Chourabi",
+                "title": "Responsable Marketing"
+            }
+        },
+        "section4":{
+            "header":"Prêt à développer votre entreprise ?",
+            "description":"Discutons ensemble de la façon dont nous pouvons aider votre activité à prospérer en ligne. Contactez-nous dès aujourd’hui pour une consultation gratuite et découvrez tout ce qui est possible lorsque la créativité rencontre la stratégie.",
+            "action-button":"Contacter-nous"
+        }
+    },
+    "services":{
+        "page": "Services",
+        "header": "Boostez votre visibilité",
+        "description": "Vous êtes un restaurant, un café, une boutique, un bar ou toute autre entreprise ? Si vous avez besoin de dynamiser votre communication, de moderniser votre image ou de renforcer votre présence digitale, TN Pub & Events vous accompagne avec des solutions créatives et efficaces adaptées à votre activité.",
+        "section1": {
+            "title": "Nos Services",
+            "description": "Solutions digitales complètes pour élever votre présence d'entreprise et stimuler la croissance"
+        },
+        "section2": {
+            "title": "Services Individuels"
+        },
+        "section3": {
+            "title": "Forfaits Entreprise Complets"
+        }
+    },
+    "contact":{
+        "page": "Contact",
+        "header": "Contactez TN Events & Pub",
+        "description": "Vous avez des questions, des idées ou vous souhaitez simplement en savoir plus sur nos services ? N'hésitez pas à nous contacter. Notre équipe est là pour vous aider à donner vie à vos projets et à faire briller votre marque.",
+        "section1":{
+            "title":"Nos coordonnées",
+            "description":"Que vous soyez une start-up en pleine croissance ou une entreprise déjà bien installée, notre équipe est à votre écoute pour transformer vos besoins en solutions créatives et efficaces.",
+            "contact1":{
+                "title":"téléphone",
+                "info":"+216 53 447 620"
+            },
+            "contact2":{
+                "title":"email",
+                "info":"garamohamed9@gmail.com"
+            },
+            "contact3":{
+                "title":"adress",
+                "info":"sahlou, sousse tunisie"
+            }
+        },
+        "section2":{
+            "title": "Restons connectés"
+        },
+        "section3":{
+            "title": "Écrivez-nous directement"
+        }
+    },
+    "service_packages":{
+        "page": "service packages",
+        "section1": {
+            "title": "Production & Montage Vidéo",
+            "description":"Donnez vie à votre marque avec des vidéos captivantes !\nCe que nous faisons pour vous :\nCréation de vidéos promotionnelles mettant en valeur votre entreprise\nProduction de témoignages clients\nCaptation de coulisses et contenus exclusifs pour les réseaux sociaux\nConception de vidéos explicatives animées\nMontage du contenu brut pour des vidéos professionnelles et percutantes\nOptimisation des vidéos pour chaque plateforme (Instagram Reels, TikTok, YouTube, Facebook)\nIdéal pour :\nRestaurants souhaitant montrer la préparation des plats et l’ambiance\nBoutiques et commerces mettant en avant les caractéristiques et avantages des produits\nPrestataires de services expliquant leurs processus et expertises\nToute entreprise cherchant à augmenter l’engagement et la portée de sa communication\nCe qui est inclus :\nTournage vidéo professionnel sur site\nMontage complet avec musique et graphismes\nVersions adaptées à chaque plateforme sociale\nOptimisation des miniatures et titres\nRéférencement vidéo pour YouTube et réseaux sociaux\nLivraison des rushes pour vos archives"
+        }
+    },
+    "package_form": {
+        "page": "package form"
+    },
+    "pack_order_form": {
+        "title": "Demander",
+        "group1": {
+            "title": "Informations sur l’Entreprise"
+        },
+        "group2": {
+            "title": "Informations sur le Contact"
+        },
+        "group3": {
+            "title": "Détails du Projet",
+            "group": {
+                "title": "Plateformes / canaux privilégiés :",
+                "label1": "Facebook",
+                "label2": "Instagram",
+                "label3": "Linkedin",
+                "label4": "Tiktok",
+                "label5": "Youtube",
+                "label6": "Site web",
+                "label7": "Autre"
+            }
+        },
+        "group4":{
+            "title": "Délais"
+        },
+        "group5": {
+            "title": "Notes / Exigences Supplémentaires"
+        }
+    },
+    "form-success": {
+        "page": "success",
+        "header": "Votre demande a bien été envoyer",
+        "description": "Notre équipe va l’analyser et vous contactera par téléphone dans les 24 à 48 heures afin de confirmer les détails de votre demande.\u2028En attendant, n’hésitez pas à consulter nos services ou à nous joindre directement à : \nemail: garamohamed9@gmail.com\ntéléphone: 216 53 447 620"
     }
 }
