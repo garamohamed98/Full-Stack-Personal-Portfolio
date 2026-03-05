@@ -121,7 +121,7 @@ body {
     @apply font-bold  uppercase text-[1.5rem];
   }
   p {
-    @apply font-[400]  text-[1rem]  opacity-50 leading-6 mb-2;
+    @apply font-[400]  text-[1rem]  opacity-50 leading-8 mb-2;
   }
   span {
     @apply font-[400]  text-[1rem]  opacity-50 leading-6;

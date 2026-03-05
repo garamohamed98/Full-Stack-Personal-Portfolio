@@ -7,8 +7,8 @@
     },
 
     "about": {
-        "salutation": "Hi,",
-        "introducing-name": "I'm Mohamed Gara",
+        "salutation": "Hi, I'm",
+        "introducing-name": "Mohamed Gara",
         "introducing-job-description": "a software engineer",
         "about-paragraph": "I’m passionate about building scalable, production-ready web applications. I enjoy turning ideas into reliable systems that solve real problems. With experience in Spring Boot and Django, I focus on clean architecture, secure APIs, and maintainable code built for long-term growth.",
         "call-to-action-1": "View my work",

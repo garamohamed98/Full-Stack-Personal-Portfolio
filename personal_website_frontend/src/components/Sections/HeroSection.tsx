@@ -14,7 +14,7 @@ const HeroSection = (
   children?: ReactNode;
 }): ReactElement => {
   return (
-      <section className="relative overflow-hidden center-elements pt-25 md:pt-45 section-padding  ">
+      <section className="relative overflow-hidden center-elements pt-25 md:pt-45 section-padding ">
           <StarsBackground className="absolute inset-0 -z-2 w-full h-full" />
           {page && (
               <div className="border border-[var(--red)] py-1 px-4 rounded-[100px] text-[var(--red)] font-normal text-[0.7rem] w-fit h-fit">

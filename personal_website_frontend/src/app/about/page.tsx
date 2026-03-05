@@ -8,6 +8,12 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React from "react";
 import Button from "@/components/ui/Button";
+import { BiLogoSpringBoot } from "react-icons/bi";
+import { RiNextjsFill } from "react-icons/ri";
+import { DiDjango } from "react-icons/di";
+import { RiTailwindCssFill } from "react-icons/ri";
+import { DiPostgresql } from "react-icons/di";
+
 
 const ServiceCarouselSection = ({
   header,
@@ -186,32 +192,52 @@ const AboutSection = (
 )=>{
     return(
         <HeroSection>
-            <div className="w-full grid grid-cols-12 md:text-left animate-fadeIn">
-                <div className="col-span-12 md:col-span-8 flex flex-col gap-10 py-8 text-center md:text-left">
-                    <div className="flex  flex-col gap-2">
-                        <div className="flex flex-col md:flex-row gap-2 items-center">
-                            <p className="animate-fadeUp text-text-inverse md:font-[600]! opacity-100! text-[3rem] md:text-[4rem]! mb-0!">{translation("salutation")}</p>
-                            <h2 className=" animate-fadeUp text-primary font-[600]! text-[3rem] md:text-[4rem]! mb-0!">{translation("introducing-name")}</h2>
+            <div className="flex flex-col gap-20 items-center  mb-20">
+                <div className="w-full grid grid-cols-12 md:text-left animate-fadeIn">
+                    <div className="col-span-12 md:col-span-8 flex flex-col gap-10 py-8 text-center md:text-left">
+                        <div className="flex flex-col gap-2">
+                            <div className="flex flex-col gap-2 md:gap-10">
+                                <p className="animate-fadeUp text-text-inverse md:font-[700]! opacity-100! text-[3rem] md:text-[6rem]! mb-0!">{translation("salutation")}</p>
+                                <h2 className=" animate-fadeUp text-primary font-[700]! text-[3rem] md:text-[6rem]! mb-0!">{translation("introducing-name")}</h2>
+                            </div>
+                            <div className="flex justify-center  md:hidden animate-fadeUp">
+                                <Image src={"/images/personal-image.png"} width={400} height={450} alt={"personal -image"} />
+                            </div>
+                            <div className="w-full h-[1.5px] bg-primary animate-grow opacity-30!" />
+                            <div className="flex w-full justify-end">
+                                <p className="text-text-inverse font-[600]! opacity-30! text-[1.5rem]! mb-0! animate-fadeDown">{translation("introducing-job-description")}</p>
+                            </div>
                         </div>
-                        <div className="flex justify-center  md:hidden animate-fadeUp">
-                            <Image src={"/images/personal-image.png"} width={400} height={450} alt={"personal -image"} />
-                        </div>
-                        <div className="w-full h-[1px] bg-primary animate-grow" />
-                        <div className="flex w-full justify-end">
-                            <p className="text-primary font-[400]! opacity-100! text-[1rem]! mb-0! animate-fadeDown">{translation("introducing-job-description")}</p>
+                        <p className="text-text-inverse font-[500]! opacity-30! text-[1rem] mb-0!">{translation("about-paragraph")}</p>
+                        <div className="flex flex-row gap-8 animate-fadeIn justify-center md:justify-start">
+                            <Button className="btn-outline w-[8rem]" >{translation("call-to-action-1")}</Button>
+                            <Button className="w-[8rem]" >{translation("call-to-action-2")}</Button>
                         </div>
                     </div>
-                    <p className="text-text-inverse font-[400]! opacity-50! text-[1rem] mb-0!">{translation("about-paragraph")}</p>
-                    <div className="flex flex-row gap-8 animate-fadeIn justify-center md:justify-start">
-                        <Button className="btn-outline w-[8rem]" >{translation("call-to-action-1")}</Button>
-                        <Button className="w-[8rem]" >{translation("call-to-action-2")}</Button>
+                    <div className="col-span-4 flex justify-end hidden md:block ">
+                        <Image src={"/images/personal-image.png"} width={400} height={450} alt={"personal -image"} />
                     </div>
                 </div>
-                <div className="col-span-4 flex justify-end hidden md:block ">
-                    <Image src={"/images/personal-image.png"} width={400} height={450} alt={"personal -image"} />
-                </div>
+                <Skills />
             </div>
         </HeroSection>
+    )
+}
+
+const Skills = ({className}:{className?:string})=>{
+
+    const techs = [
+        BiLogoSpringBoot,
+        RiNextjsFill,
+        DiDjango,
+        RiTailwindCssFill,
+        DiPostgresql
+    ]
+
+    return(
+        <div className={`${className} bg-white py-10 px-10 md:px-20 w-full md:w-fit rounded-[20px] flex flex-wrap md:flex-row gap-10 md:gap-20`}>
+            {techs.map((Tech, index) => <Tech key={index} color="var(--primary-color)" size={60}/>)}
+        </div>
     )
 }
 
