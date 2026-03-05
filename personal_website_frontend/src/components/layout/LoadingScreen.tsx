@@ -8,8 +8,24 @@ const LoadingScreen = () => {
 
     useEffect(() => {
         document.body.style.overflowY = "hidden";
+
+        let loadingExists = false;
+
+        const hideLoadingScreen = setTimeout(()=>{
+            if (!loadingExists){
+                setProgress(100)
+                document.body.classList.add('loaded')
+                document.body.style.overflowY = "auto";
+                setVisible(false)
+            }
+        }, 800)
+
+        THREE.DefaultLoadingManager.onStart = ()=>{
+            loadingExists = true;
+        }
+
         THREE.DefaultLoadingManager.onProgress = (_, loaded, total)=>{
-            setProgress(Math.round(loaded / total)*100)
+            setProgress(Math.round((loaded / total) * 100))
         }
 
         THREE.DefaultLoadingManager.onLoad = ()=>{
@@ -19,6 +35,9 @@ const LoadingScreen = () => {
                 setVisible(false)
             }, 800)
         }
+
+        return ()=> clearTimeout(hideLoadingScreen)
+
     }, []);
 
     if (!visible) return null;
