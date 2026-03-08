@@ -13,6 +13,9 @@ import { RiNextjsFill } from "react-icons/ri";
 import { DiDjango } from "react-icons/di";
 import { RiTailwindCssFill } from "react-icons/ri";
 import { DiPostgresql } from "react-icons/di";
+import StarsBackground from "@/components/ui/StarsBackground";
+import { IoIosArrowForward } from "react-icons/io";
+
 
 
 const ServiceCarouselSection = ({
@@ -143,16 +146,19 @@ const About = () => {
 
   return (
     <main>
-      <AboutSection
-        translation={translation}
-      />
-      <AboutMeSection
-        header={translation("section1.header")}
-        description={[
-          translation("section1.description.p1"),
-          translation("section1.description.p2"),
-        ]}
-      />
+        <IntroductionSection
+            translation={translation}
+        />
+        <AboutMeSection
+            translation={translation}
+            header={translation("section1.header")}
+            description={[
+                translation("section1.description.p1"),
+                translation("section1.description.p2"),
+            ]}
+        />
+        <SkillsSection />
+        <Experience />
       <ServiceCarouselSection
         header={translation("section2.header")}
         linkButton={translation("section2.action-button")}
@@ -183,7 +189,7 @@ const About = () => {
 
 export default About;
 
-const AboutSection = (
+const IntroductionSection = (
     {
         translation,
     }:{
@@ -192,39 +198,70 @@ const AboutSection = (
 )=>{
     return(
         <HeroSection>
-            <div className="flex flex-col gap-20 items-center  mb-20">
-                <div className="w-full grid grid-cols-12 md:text-left animate-fadeIn">
-                    <div className="col-span-12 md:col-span-8 flex flex-col gap-10 py-8 text-center md:text-left">
-                        <div className="flex flex-col gap-2">
-                            <div className="flex flex-col gap-2 md:gap-10">
-                                <p className="animate-fadeUp text-text-inverse md:font-[700]! opacity-100! text-[3rem] md:text-[6rem]! mb-0!">{translation("salutation")}</p>
-                                <h2 className=" animate-fadeUp text-primary font-[700]! text-[3rem] md:text-[6rem]! mb-0!">{translation("introducing-name")}</h2>
-                            </div>
-                            <div className="flex justify-center  md:hidden animate-fadeUp">
-                                <Image src={"/images/personal-image.png"} width={400} height={450} alt={"personal -image"} />
-                            </div>
-                            <div className="w-full h-[1.5px] bg-primary animate-grow opacity-30!" />
-                            <div className="flex w-full justify-end">
-                                <p className="text-text-inverse font-[600]! opacity-30! text-[1.5rem]! mb-0! animate-fadeDown">{translation("introducing-job-description")}</p>
-                            </div>
-                        </div>
-                        <p className="text-text-inverse font-[500]! opacity-30! text-[1rem] mb-0!">{translation("about-paragraph")}</p>
-                        <div className="flex flex-row gap-8 animate-fadeIn justify-center md:justify-start">
-                            <Button className="btn-outline w-[8rem]" >{translation("call-to-action-1")}</Button>
-                            <Button className="w-[8rem]" >{translation("call-to-action-2")}</Button>
-                        </div>
-                    </div>
-                    <div className="col-span-4 flex justify-end hidden md:block ">
+            <div className="section-grid text-center md:text-left animate-fadeIn items-center gap-10 ">
+                <div className="col-span-4 md:col-span-8 flex flex-col gap-4">
+                    <h1 className="flex flex-col gap-4 md:gap-10 leading-none">
+                        <span className="animate-fadeUp text-text-inverse md:font-bold! text-[4rem] md:text-[5.5rem]!">{translation("salutation")}</span>
+                        <span className="animate-fadeUp text-primary font-bold! text-[4rem] md:text-[5.5rem]! ">{translation("introducing-name")}</span>
+                    </h1>
+                    <div className="flex justify-center  md:hidden animate-fadeUp">
                         <Image src={"/images/personal-image.png"} width={400} height={450} alt={"personal -image"} />
                     </div>
+                    <div className="w-full h-[1.5px] bg-primary animate-grow opacity-30!" />
+                    <div className="flex w-full justify-end">
+                        <p className="text-text-inverse font-[400]! opacity-100! text-[1.5rem]! mb-0! animate-fadeDown">A software engineer</p>
+                    </div>
                 </div>
-                <Skills />
+                <div className="col-span-4 justify-end hidden md:block ">
+                    <Image src={"/images/personal-image.png"} width={400} height={450} alt={"personal -image"} />
+                </div>
             </div>
         </HeroSection>
     )
 }
 
-const Skills = ({className}:{className?:string})=>{
+
+
+const AboutMeSection = (
+    {
+        header,
+        description,
+        translation,
+    }: {
+        translation: ReturnType<typeof useTranslations>;
+        header: string;
+        description: string[];
+    }
+): React.ReactElement => {
+    return (
+        <CurvedSection className="section-grid section-padding items-center">
+            <div className="flex flex-col text-center md:text-left col-span-6 md:col-span-6 gap-5 ">
+                <h2 className="col-span-4 md:col-span-12 text-center md:text-left">
+                    <span className="text-black font-bold text-[3rem] opacity-100!">{translation("section1.header").split(' ')[0] + " "}</span>
+                    <span className="text-primary  font-bold text-[3rem] opacity-100!">{translation("section1.header").split(' ')[1]}</span>
+                </h2>
+                <div >
+                    <p className="serif-text">{description[0]}</p>
+                    <p>{description[1]}</p>
+                </div>
+                <div className="flex flex-row gap-8 animate-fadeIn justify-center md:justify-start">
+                    <Button className="btn-outline w-32">View My Work</Button>
+                    <Button className="w-32">Contact Me</Button>
+                </div>
+            </div>
+            <div className="col-span-6 ">
+                <Image
+                    width={750}
+                    height={500}
+                    src="/images/space-programming.svg"
+                    alt="space programming image"
+                />
+            </div>
+        </CurvedSection>
+    );
+};
+
+const SkillsSection = ()=>{
 
     const techs = [
         BiLogoSpringBoot,
@@ -235,40 +272,83 @@ const Skills = ({className}:{className?:string})=>{
     ]
 
     return(
-        <div className={`${className} bg-white py-10 px-10 md:px-20 w-full md:w-fit rounded-[20px] flex flex-wrap md:flex-row gap-10 md:gap-20`}>
-            {techs.map((Tech, index) => <Tech key={index} color="var(--primary-color)" size={60}/>)}
+        <div className="section-grid section-padding">
+            <div className="col-span-12 relative overflow-hidden center-elements rounded-[20px] ">
+                <StarsBackground className="absolute inset-0 -z-2 w-full h-full" />
+                <div className=" py-10 px-10 md:px-20 w-full md:w-fit rounded-[20px] flex flex-wrap md:flex-row gap-10 md:gap-20" >
+                    {techs.map((Tech, index) => <Tech key={index} color="var(--white)" size={60}/>)}
+                </div>
+            </div>
         </div>
+
     )
 }
 
-const AboutMeSection = (
-    {
-        header,
-        description,
-    }: {
-    header: string;
-    description: string[];
-    }
-): React.ReactElement => {
-    return (
-        <CurvedSection className="section-grid section-padding">
-            <div className="flex flex-col text-center md:text-left col-span-6 md:col-span-6 h-full ">
-                <h2 className="col-span-4 md:col-span-12 text-center md:text-left">
-                    {header}
-                </h2>
-                <div >
-                    <p className="serif-text">{description[0]}</p>
-                    <p>{description[1]}</p>
+
+const Experience = () =>{
+    return(
+        <div className="section-grid section-padding">
+            <h2 className="col-span-12 text-[3rem] font-[700]">Experience</h2>
+                <div className="col-span-12 md:col-span-4 card w-full bg-base-100 shadow-sm">
+                    <div className="card-body">
+                        <div className="flex flex-row items-start gap-4">
+                            <div className="avatar">
+                                <div className="w-16 rounded-full p-2 shadow-sm">
+                                    <Image src="/logos/omnilink-logo.png" alt="omnilink-logo" width={52} height={45} className="object-contain" />
+                                </div>
+                            </div>
+                            <div className="flex flex-col items-left gap-0 p-0 m-0 ">
+                                <h2 className="card-title m-0! text-[16px]">Software engineer, internship</h2>
+                                <span className="badge badge-sm badge-primary">@omnilink</span>
+                                <p className="m-0! leading-normal!">Feb 2024 - may 2020 . 4 mos</p>
+                                <p className="m-0! leading-normal!">Tunisia - on site</p>
+                            </div>
+                        </div>
+                        <div className="justify-end card-actions">
+                            <div className="badge badge-outline badge-primary"><div>View details</div><IoIosArrowForward /> </div>
+                        </div>
+                    </div>
+                </div>
+            <div className="col-span-12 md:col-span-4 card w-full bg-base-100 shadow-sm">
+                <div className="card-body">
+                    <div className="flex flex-row items-start gap-4">
+                        <div className="avatar">
+                            <div className="w-16 rounded-full p-2 shadow-sm">
+                                <Image src="/logos/omnilink-logo.png" alt="omnilink-logo" width={52} height={45} className="object-contain" />
+                            </div>
+                        </div>
+                        <div className="flex flex-col items-left gap-0 p-0 m-0 ">
+                            <h2 className="card-title m-0! text-[16px]">Software engineer, internship</h2>
+                            <span className="badge badge-sm badge-primary">@omnilink</span>
+                            <p className="m-0! leading-normal!">Feb 2024 - may 2020 . 4 mos</p>
+                            <p className="m-0! leading-normal!">Tunisia - on site</p>
+                        </div>
+                    </div>
+                    <div className="justify-end card-actions">
+                        <div className="badge badge-outline badge-primary"><div>View details</div><IoIosArrowForward /> </div>
+                    </div>
+                </div>
+            </div><div className="col-span-12 md:col-span-4 card w-full bg-base-100 shadow-sm">
+            <div className="card-body">
+                <div className="flex flex-row items-start gap-4">
+                    <div className="avatar">
+                        <div className="w-16 rounded-full p-2 shadow-sm">
+                            <Image src="/logos/omnilink-logo.png" alt="omnilink-logo" width={52} height={45} className="object-contain" />
+                        </div>
+                    </div>
+                    <div className="flex flex-col items-left gap-0 p-0 m-0 ">
+                        <h2 className="card-title m-0! text-[16px]">Software engineer, internship</h2>
+                        <span className="badge badge-sm badge-primary">@omnilink</span>
+                        <p className="m-0! leading-normal!">Feb 2024 - may 2020 . 4 mos</p>
+                        <p className="m-0! leading-normal!">Tunisia - on site</p>
+                    </div>
+                </div>
+                <div className="justify-end card-actions">
+                    <div className="badge badge-outline badge-primary"><div>View details</div><IoIosArrowForward /> </div>
                 </div>
             </div>
-            <div className="col-span-6 ">
-                <CurvedImage
-                    width={3288}
-                    height={2466}
-                    src="/images/sousse-tunisie.jpg"
-                    alt="sousse tunisie image"
-                />
-            </div>
-        </CurvedSection>
-    );
-};
+        </div>
+
+        </div>
+    )
+}
