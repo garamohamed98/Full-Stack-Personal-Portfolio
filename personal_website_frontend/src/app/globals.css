@@ -111,11 +111,14 @@ body {
 
 
 @layer base {
+  html{
+    scroll-behavior: smooth;
+  }
   h1 {
     @apply font-extrabold text-[2.5rem];
   }
   h2 {
-    @apply font-extrabold text-[2rem];
+    @apply font-bold text-[3rem];
   }
   h3 {
     @apply font-bold  uppercase text-[1.5rem];

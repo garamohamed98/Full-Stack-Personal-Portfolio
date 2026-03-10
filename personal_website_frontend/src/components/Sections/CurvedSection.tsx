@@ -1,3 +1,4 @@
+import AnimatedSectionWhenViewed from "@/components/ui/AnimatedSectionWhenViewed";
 
 const CurvedSection = ({
   children,
@@ -46,9 +47,9 @@ const CurvedSection = ({
       >
         
       </div>
-      <section className={className}>
+      <AnimatedSectionWhenViewed className={className}>
         {children}
-      </section>
+      </AnimatedSectionWhenViewed>
     </div>
   );
 };

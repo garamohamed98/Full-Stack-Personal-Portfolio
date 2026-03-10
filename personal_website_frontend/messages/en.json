@@ -10,19 +10,20 @@
         "salutation": "Hi, I'm",
         "introducing-name": "Mohamed Gara",
         "introducing-job-description": "a software engineer",
-        "about-paragraph": "I’m passionate about building scalable, production-ready web applications. I enjoy turning ideas into reliable systems that solve real problems. With experience in Spring Boot and Django, I focus on clean architecture, secure APIs, and maintainable code built for long-term growth.",
-        "call-to-action-1": "View my work",
-        "call-to-action-2": "Contact me",
-        "page": "About Me",
-        "header": "I build, i create, i make ideas happen.",
-        "description": "Learn more about my software engeneering, technical skills, experience, and the journey that shaped me as a backend developer.",
         "section1": {
             "header": "About Me",
             "description": {
                 "p1": "I’m a Backend Developer passionate about building scalable, clean, and production-ready web applications.",
                 "p2": "I enjoy transforming ideas into reliable systems that solve real-world problems. With experience in Spring Boot and Django, I focus on writing maintainable code, designing efficient database structures, and building secure APIs. I value clean architecture, performance optimization, and long-term scalability."
-            }
+            },
+            "call-to-action-1": "View my work",
+            "call-to-action-2": "Contact me"
         },
+        "about-paragraph": "I’m passionate about building scalable, production-ready web applications. I enjoy turning ideas into reliable systems that solve real problems. With experience in Spring Boot and Django, I focus on clean architecture, secure APIs, and maintainable code built for long-term growth.",
+
+        "page": "About Me",
+        "header": "I build, i create, i make ideas happen.",
+        "description": "Learn more about my software engeneering, technical skills, experience, and the journey that shaped me as a backend developer.",
         "section2": {
             "header": "Comment nous faisons briller votre marque",
             "action-button": "Voire les offres"

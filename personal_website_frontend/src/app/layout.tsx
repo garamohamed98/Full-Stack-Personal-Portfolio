@@ -6,6 +6,7 @@ import { NextIntlClientProvider } from "next-intl";
 import Footer from "@/components/layout/Footer";
 import {ReactNode} from "react";
 import LoadingScreen from "@/components/layout/LoadingScreen";
+import SmoothScrolling from "@/components/layout/SmoothScrolling";
 
 const nunito = Nunito({
   variable: "--font-nunito",
@@ -29,6 +30,7 @@ export default function RootLayout({
         className={`${nunito.variable} antialiased p-0 m-0`}
       >
         <NextIntlClientProvider>
+          <SmoothScrolling />
           <LoadingScreen />
           <Navigation />
           {children}

@@ -6,7 +6,7 @@ import LinkButton from "@/components/ui/LinkButton";
 import HeroSection from "@/components/Sections/HeroSection";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import React from "react";
+import React, {ReactElement} from "react";
 import Button from "@/components/ui/Button";
 import { BiLogoSpringBoot } from "react-icons/bi";
 import { RiNextjsFill } from "react-icons/ri";
@@ -151,11 +151,6 @@ const About = () => {
         />
         <AboutMeSection
             translation={translation}
-            header={translation("section1.header")}
-            description={[
-                translation("section1.description.p1"),
-                translation("section1.description.p2"),
-            ]}
         />
         <SkillsSection />
         <Experience />
@@ -195,14 +190,14 @@ const IntroductionSection = (
     }:{
         translation: ReturnType<typeof useTranslations>;
     }
-)=>{
+): ReactElement =>{
     return(
         <HeroSection>
             <div className="section-grid text-center md:text-left animate-fadeIn items-center gap-10 ">
                 <div className="col-span-4 md:col-span-8 flex flex-col gap-4">
-                    <h1 className="flex flex-col gap-4 md:gap-10 leading-none">
-                        <span className="animate-fadeUp text-text-inverse md:font-bold! text-[4rem] md:text-[5.5rem]!">{translation("salutation")}</span>
-                        <span className="animate-fadeUp text-primary font-bold! text-[4rem] md:text-[5.5rem]! ">{translation("introducing-name")}</span>
+                    <h1 className="animate-fadeUp flex flex-col gap-4 md:gap-10 md:font-bold! leading-none text-[4rem] md:text-[5.5rem]!">
+                        <span className="text-text-inverse">{translation("salutation")}</span>
+                        <span className="text-primary">{translation("introducing-name")}</span>
                     </h1>
                     <div className="flex justify-center  md:hidden animate-fadeUp">
                         <Image src={"/images/personal-image.png"} width={400} height={450} alt={"personal -image"} />
@@ -224,32 +219,36 @@ const IntroductionSection = (
 
 const AboutMeSection = (
     {
-        header,
-        description,
         translation,
     }: {
         translation: ReturnType<typeof useTranslations>;
-        header: string;
-        description: string[];
     }
-): React.ReactElement => {
+): ReactElement => {
     return (
         <CurvedSection className="section-grid section-padding items-center">
-            <div className="flex flex-col text-center md:text-left col-span-6 md:col-span-6 gap-5 ">
-                <h2 className="col-span-4 md:col-span-12 text-center md:text-left">
-                    <span className="text-black font-bold text-[3rem] opacity-100!">{translation("section1.header").split(' ')[0] + " "}</span>
-                    <span className="text-primary  font-bold text-[3rem] opacity-100!">{translation("section1.header").split(' ')[1]}</span>
+            <div className="flex flex-col text-center md:text-left col-span-4 md:col-span-6 gap-5 ">
+                <h2 className="text-center md:text-left">
+                    <span className="text-black">{translation("section1.header").split(' ')[0] + " "}</span>
+                    <span className="text-primary">{translation("section1.header").split(' ')[1]}</span>
                 </h2>
-                <div >
-                    <p className="serif-text">{description[0]}</p>
-                    <p>{description[1]}</p>
+                <div className="block md:hidden ">
+                    <Image
+                        width={750}
+                        height={500}
+                        src="/images/space-programming.svg"
+                        alt="space programming image"
+                    />
+                </div>
+                <div>
+                    <p>{translation("section1.description.p1")}</p>
+                    <p>{translation("section1.description.p2")}</p>
                 </div>
                 <div className="flex flex-row gap-8 animate-fadeIn justify-center md:justify-start">
-                    <Button className="btn-outline w-32">View My Work</Button>
-                    <Button className="w-32">Contact Me</Button>
+                    <Button className="btn-outline w-32">{translation("section1.call-to-action-1")}</Button>
+                    <Button className="w-32">{translation("section1.call-to-action-2")}</Button>
                 </div>
             </div>
-            <div className="col-span-6 ">
+            <div className="md:col-span-6 hidden md:block ">
                 <Image
                     width={750}
                     height={500}
@@ -272,14 +271,14 @@ const SkillsSection = ()=>{
     ]
 
     return(
-        <div className="section-grid section-padding">
+        <section className="section-grid section-padding bg-slate-50 ">
             <div className="col-span-12 relative overflow-hidden center-elements rounded-[20px] ">
-                <StarsBackground className="absolute inset-0 -z-2 w-full h-full" />
-                <div className=" py-10 px-10 md:px-20 w-full md:w-fit rounded-[20px] flex flex-wrap md:flex-row gap-10 md:gap-20" >
+                <StarsBackground className="absolute inset-0 w-full h-full" />
+                <div className="py-10 z-10 px-10 md:px-20 w-full md:w-fit rounded-[20px] flex flex-wrap md:flex-row gap-10 md:gap-20" >
                     {techs.map((Tech, index) => <Tech key={index} color="var(--white)" size={60}/>)}
                 </div>
             </div>
-        </div>
+        </section>
 
     )
 }
