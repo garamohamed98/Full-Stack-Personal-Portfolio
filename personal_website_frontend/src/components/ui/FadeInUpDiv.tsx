@@ -3,27 +3,27 @@
 import { motion, HTMLMotionProps } from "framer-motion";
 import { ReactNode} from "react";
 
-interface SectionProps extends HTMLMotionProps<"section"> {
+interface DivProps extends HTMLMotionProps<"div"> {
     children: ReactNode;
 }
 
-const AnimatedSectionWhenViewed = (
+const FadeInUpDiv = (
     {
         children,
-        ...sectionProps
-    }: SectionProps
+        ...divProps
+    }: DivProps
 ) => {
     return (
-        <motion.section
-            {...sectionProps}
+        <motion.div
+            {...divProps}
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7 }}
         >
             {children}
-        </motion.section>
+        </motion.div>
     );
 }
 
-export default AnimatedSectionWhenViewed;
+export default FadeInUpDiv;

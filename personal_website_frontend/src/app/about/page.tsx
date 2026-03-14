@@ -1,7 +1,6 @@
 import { ServiceCarousel } from "@/components/features";
 import CurvedSection from "@/components/Sections/CurvedSection";
 import CurvedCard from "@/components/ui/CurvedCard";
-import CurvedImage from "@/components/ui/CurvedImage";
 import LinkButton from "@/components/ui/LinkButton";
 import HeroSection from "@/components/Sections/HeroSection";
 import { useTranslations } from "next-intl";
@@ -15,6 +14,7 @@ import { RiTailwindCssFill } from "react-icons/ri";
 import { DiPostgresql } from "react-icons/di";
 import StarsBackground from "@/components/ui/StarsBackground";
 import { IoIosArrowForward } from "react-icons/io";
+import FadeInUpDiv from "@/components/ui/FadeInUpDiv";
 
 
 
@@ -226,7 +226,7 @@ const AboutMeSection = (
 ): ReactElement => {
     return (
         <CurvedSection className="section-grid section-padding items-center">
-            <div className="flex flex-col text-center md:text-left col-span-4 md:col-span-6 gap-5 ">
+            <FadeInUpDiv className="flex flex-col text-center md:text-left col-span-4 md:col-span-6 gap-5 ">
                 <h2 className="text-center md:text-left">
                     <span className="text-black">{translation("section1.header").split(' ')[0] + " "}</span>
                     <span className="text-primary">{translation("section1.header").split(' ')[1]}</span>
@@ -247,15 +247,15 @@ const AboutMeSection = (
                     <Button className="btn-outline w-32">{translation("section1.call-to-action-1")}</Button>
                     <Button className="w-32">{translation("section1.call-to-action-2")}</Button>
                 </div>
-            </div>
-            <div className="md:col-span-6 hidden md:block ">
+            </FadeInUpDiv>
+            <FadeInUpDiv className="md:col-span-6 hidden md:block ">
                 <Image
                     width={750}
                     height={500}
                     src="/images/space-programming.svg"
                     alt="space programming image"
                 />
-            </div>
+            </FadeInUpDiv>
         </CurvedSection>
     );
 };
@@ -263,22 +263,30 @@ const AboutMeSection = (
 const SkillsSection = ()=>{
 
     const techs = [
-        BiLogoSpringBoot,
-        RiNextjsFill,
-        DiDjango,
-        RiTailwindCssFill,
-        DiPostgresql
+        {"name": "Spring Boot","icon":BiLogoSpringBoot,},
+        {"name": "Next.js","icon":RiNextjsFill},
+        {"name": "Django","icon":DiDjango},
+        {"name": "Tailwind CSS","icon":RiTailwindCssFill},
+        {"name": "Postgresql","icon":DiPostgresql}
     ]
 
     return(
-        <section className="section-grid section-padding bg-slate-50 ">
-            <div className="col-span-12 relative overflow-hidden center-elements rounded-[20px] ">
+        <div className="section-grid section-padding bg-slate-50 ">
+            <FadeInUpDiv className="col-span-12 relative overflow-hidden center-elements rounded-[20px] ">
                 <StarsBackground className="absolute inset-0 w-full h-full" />
                 <div className="py-10 z-10 px-10 md:px-20 w-full md:w-fit rounded-[20px] flex flex-wrap md:flex-row gap-10 md:gap-20" >
-                    {techs.map((Tech, index) => <Tech key={index} color="var(--white)" size={60}/>)}
+                    {techs.map((Tech, index) => {
+                        return (
+                            <div key={index} className="flex flex-col items-center justify-center group gap-2 pt-2" >
+                                <Tech.icon color="var(--white)"  className="transition-transform duration-300 group-hover:scale-125" size={60}/>
+                                <span className="text-text-inverse opacity-100 md:opacity-0 transition-opacity duration-300 group-hover:opacity-100">{Tech.name}</span>
+                            </div>
+
+                        )
+                    })}
                 </div>
-            </div>
-        </section>
+            </FadeInUpDiv>
+        </div>
 
     )
 }
