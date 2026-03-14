@@ -19,17 +19,8 @@
             "call-to-action-1": "View my work",
             "call-to-action-2": "Contact me"
         },
-        "about-paragraph": "I’m passionate about building scalable, production-ready web applications. I enjoy turning ideas into reliable systems that solve real problems. With experience in Spring Boot and Django, I focus on clean architecture, secure APIs, and maintainable code built for long-term growth.",
-
-        "page": "About Me",
-        "header": "I build, i create, i make ideas happen.",
-        "description": "Learn more about my software engeneering, technical skills, experience, and the journey that shaped me as a backend developer.",
-        "section2": {
-            "header": "Comment nous faisons briller votre marque",
-            "action-button": "Voire les offres"
-        },
         "section3": {
-            "header": "Rencontrez notre équipe",
+            "header": "Experience",
             "employer1": {
                 "name": "Mohmad Gara",
                 "title": "Dévelopeure logiciel"
@@ -55,6 +46,16 @@
                 "title": "Responsable Marketing"
             }
         },
+        "about-paragraph": "I’m passionate about building scalable, production-ready web applications. I enjoy turning ideas into reliable systems that solve real problems. With experience in Spring Boot and Django, I focus on clean architecture, secure APIs, and maintainable code built for long-term growth.",
+
+        "page": "About Me",
+        "header": "I build, i create, i make ideas happen.",
+        "description": "Learn more about my software engeneering, technical skills, experience, and the journey that shaped me as a backend developer.",
+        "section2": {
+            "header": "Comment nous faisons briller votre marque",
+            "action-button": "Voire les offres"
+        },
+
         "section4":{
             "header":"Prêt à développer votre entreprise ?",
             "description":"Discutons ensemble de la façon dont nous pouvons aider votre activité à prospérer en ligne. Contactez-nous dès aujourd’hui pour une consultation gratuite et découvrez tout ce qui est possible lorsque la créativité rencontre la stratégie.",

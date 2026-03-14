@@ -15,6 +15,11 @@ import { DiPostgresql } from "react-icons/di";
 import StarsBackground from "@/components/ui/StarsBackground";
 import { IoIosArrowForward } from "react-icons/io";
 import FadeInUpDiv from "@/components/ui/FadeInUpDiv";
+import FadeInUpH2 from "@/components/ui/FadeInUpH2";
+import Card from "@/components/ui/Card";
+import Avatar from "@/components/ui/Avatar";
+import CardAction from "@/components/ui/CardAction";
+import Badge from "@/components/ui/Badge";
 
 
 
@@ -153,7 +158,9 @@ const About = () => {
             translation={translation}
         />
         <SkillsSection />
-        <Experience />
+        <Experience
+            translation={translation}
+        />
       <ServiceCarouselSection
         header={translation("section2.header")}
         linkButton={translation("section2.action-button")}
@@ -272,7 +279,7 @@ const SkillsSection = ()=>{
 
     return(
         <div className="section-grid section-padding bg-slate-50 ">
-            <FadeInUpDiv className="col-span-12 relative overflow-hidden center-elements rounded-[20px] ">
+            <FadeInUpDiv className="col-span-4 md:col-span-12 relative overflow-hidden center-elements rounded-[20px] ">
                 <StarsBackground className="absolute inset-0 w-full h-full" />
                 <div className="py-10 z-10 px-10 md:px-20 w-full md:w-fit rounded-[20px] flex flex-wrap md:flex-row gap-10 md:gap-20" >
                     {techs.map((Tech, index) => {
@@ -292,70 +299,90 @@ const SkillsSection = ()=>{
 }
 
 
-const Experience = () =>{
+const Experience = (
+    {
+        translation,
+    }: {
+        translation: ReturnType<typeof useTranslations>;
+    }
+) =>{
+
+    const experiences = [
+        {
+            companyImage:{
+                src:"/logos/omnilink-logo.png",
+                alt:"omnilink-logo.png",
+                width: 52,
+                height:45,
+            },
+            workTitle:"Software Engineer",
+            companyName:"omnilink",
+            location:"tunisia",
+            workMode:"on site",
+            dateFrom:new Date("2023-11-12"),
+            dateTo:new Date("2024-11-12"),
+            bulletPoints:[
+                "worked in an agile team collaborating in retrospective ",
+                "understanding user stories and designing interfaces based on the requirements using figma",
+                "building components a frontend prototype interface using React and Material UI",
+            ]
+        },
+        {
+            companyImage:{
+                src:"/logos/omnilink-logo.png",
+                alt:"omnilink-logo.png",
+                width: 52,
+                height:45,
+            },
+            workTitle:"Software Engineer",
+            companyName:"omnilink",
+            location:"tunisia",
+            workMode:"on site",
+            dateFrom:new Date("2023-11-12"),
+            dateTo:new Date("2024-11-12"),
+            bulletPoints:[
+                "worked in an agile team collaborating in retrospective ",
+                "understanding user stories and designing interfaces based on the requirements using figma",
+                "building components a frontend prototype interface using React and Material UI",
+            ]
+        },
+    ]
+
+    const formatDateExperience = (dateFrom: Date, dateTo:Date): string => {
+        const dateFromFormated  = dateFrom.toLocaleString("en-US", { month: "short", year: "numeric" });
+        const dateToFormated = dateTo.toLocaleString("en-US", { month: "short", year: "numeric" })
+        const monthsBetween =  (dateTo.getFullYear() - dateFrom.getFullYear()) * 12 +( dateTo.getMonth() - dateFrom.getMonth()) + 1; // +1 to include start month
+        return `${dateFromFormated} - ${dateToFormated} . ${monthsBetween} mos`;
+    }
+
     return(
-        <div className="section-grid section-padding">
-            <h2 className="col-span-12 text-[3rem] font-[700]">Experience</h2>
-                <div className="col-span-12 md:col-span-4 card w-full bg-base-100 shadow-sm">
-                    <div className="card-body">
-                        <div className="flex flex-row items-start gap-4">
-                            <div className="avatar">
-                                <div className="w-16 rounded-full p-2 shadow-sm">
-                                    <Image src="/logos/omnilink-logo.png" alt="omnilink-logo" width={52} height={45} className="object-contain" />
+        <section className="section-grid section-padding">
+            <FadeInUpH2 className="col-span-4 md:col-span-12 text-[3rem] font-[700]">{translation("section3.header")}</FadeInUpH2>
+            <FadeInUpDiv className="section-grid col-span-4 md:col-span-12">
+                {experiences.map((experience, index) => {
+                    return (
+                        <Card className="col-span-4 transition-transform transition-shadow duration-300 hover:scale-105 hover:shadow-md" key={index}>
+                            <div className="flex flex-row items-start gap-4">
+                                <Avatar
+                                    avatarSize={16}
+                                    imageSrc={experience.companyImage.src}
+                                    imageAlt={experience.companyImage.alt}
+                                    imageWidth={experience.companyImage.width}
+                                    imageHeight={experience.companyImage.height}
+                                />
+                                <div className="flex flex-col items-left gap-0 p-0 m-0 ">
+                                    <h2 className="card-title m-0! text-[16px]">{experience.workTitle}</h2>
+                                    <Badge>@{experience.companyName}</Badge>
+                                    <p className="m-0! leading-normal!">{formatDateExperience(experience.dateFrom,experience.dateTo)}</p>
+                                    <p className="m-0! leading-normal!">{`${experience.location} - ${experience.workMode}`}</p>
                                 </div>
                             </div>
-                            <div className="flex flex-col items-left gap-0 p-0 m-0 ">
-                                <h2 className="card-title m-0! text-[16px]">Software engineer, internship</h2>
-                                <span className="badge badge-sm badge-primary">@omnilink</span>
-                                <p className="m-0! leading-normal!">Feb 2024 - may 2020 . 4 mos</p>
-                                <p className="m-0! leading-normal!">Tunisia - on site</p>
-                            </div>
-                        </div>
-                        <div className="justify-end card-actions">
-                            <div className="badge badge-outline badge-primary"><div>View details</div><IoIosArrowForward /> </div>
-                        </div>
-                    </div>
-                </div>
-            <div className="col-span-12 md:col-span-4 card w-full bg-base-100 shadow-sm">
-                <div className="card-body">
-                    <div className="flex flex-row items-start gap-4">
-                        <div className="avatar">
-                            <div className="w-16 rounded-full p-2 shadow-sm">
-                                <Image src="/logos/omnilink-logo.png" alt="omnilink-logo" width={52} height={45} className="object-contain" />
-                            </div>
-                        </div>
-                        <div className="flex flex-col items-left gap-0 p-0 m-0 ">
-                            <h2 className="card-title m-0! text-[16px]">Software engineer, internship</h2>
-                            <span className="badge badge-sm badge-primary">@omnilink</span>
-                            <p className="m-0! leading-normal!">Feb 2024 - may 2020 . 4 mos</p>
-                            <p className="m-0! leading-normal!">Tunisia - on site</p>
-                        </div>
-                    </div>
-                    <div className="justify-end card-actions">
-                        <div className="badge badge-outline badge-primary"><div>View details</div><IoIosArrowForward /> </div>
-                    </div>
-                </div>
-            </div><div className="col-span-12 md:col-span-4 card w-full bg-base-100 shadow-sm">
-            <div className="card-body">
-                <div className="flex flex-row items-start gap-4">
-                    <div className="avatar">
-                        <div className="w-16 rounded-full p-2 shadow-sm">
-                            <Image src="/logos/omnilink-logo.png" alt="omnilink-logo" width={52} height={45} className="object-contain" />
-                        </div>
-                    </div>
-                    <div className="flex flex-col items-left gap-0 p-0 m-0 ">
-                        <h2 className="card-title m-0! text-[16px]">Software engineer, internship</h2>
-                        <span className="badge badge-sm badge-primary">@omnilink</span>
-                        <p className="m-0! leading-normal!">Feb 2024 - may 2020 . 4 mos</p>
-                        <p className="m-0! leading-normal!">Tunisia - on site</p>
-                    </div>
-                </div>
-                <div className="justify-end card-actions">
-                    <div className="badge badge-outline badge-primary"><div>View details</div><IoIosArrowForward /> </div>
-                </div>
-            </div>
-        </div>
+                            <CardAction>View details</CardAction>
+                        </Card>
+                    )
+                })}
+            </FadeInUpDiv>
 
-        </div>
+        </section>
     )
 }
