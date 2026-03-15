@@ -5,7 +5,7 @@ import LinkButton from "@/components/ui/LinkButton";
 import HeroSection from "@/components/Sections/HeroSection";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import React, {ReactElement} from "react";
+import React, {Fragment, ReactElement} from "react";
 import Button from "@/components/ui/Button";
 import { BiLogoSpringBoot } from "react-icons/bi";
 import { RiNextjsFill } from "react-icons/ri";
@@ -13,13 +13,14 @@ import { DiDjango } from "react-icons/di";
 import { RiTailwindCssFill } from "react-icons/ri";
 import { DiPostgresql } from "react-icons/di";
 import StarsBackground from "@/components/ui/StarsBackground";
-import { IoIosArrowForward } from "react-icons/io";
 import FadeInUpDiv from "@/components/ui/FadeInUpDiv";
 import FadeInUpH2 from "@/components/ui/FadeInUpH2";
 import Card from "@/components/ui/Card";
 import Avatar from "@/components/ui/Avatar";
 import CardAction from "@/components/ui/CardAction";
 import Badge from "@/components/ui/Badge";
+import Modal from "@/components/ui/Modal";
+import { TbPointFilled } from "react-icons/tb";
 
 
 
@@ -284,11 +285,10 @@ const SkillsSection = ()=>{
                 <div className="py-10 z-10 px-10 md:px-20 w-full md:w-fit rounded-[20px] flex flex-wrap md:flex-row gap-10 md:gap-20" >
                     {techs.map((Tech, index) => {
                         return (
-                            <div key={index} className="flex flex-col items-center justify-center group gap-2 pt-2" >
+                            <div key={index} className="flex flex-col items-center justify-center group gap-2 md:pt-10" >
                                 <Tech.icon color="var(--white)"  className="transition-transform duration-300 group-hover:scale-125" size={60}/>
                                 <span className="text-text-inverse opacity-100 md:opacity-0 transition-opacity duration-300 group-hover:opacity-100">{Tech.name}</span>
                             </div>
-
                         )
                     })}
                 </div>
@@ -322,9 +322,12 @@ const Experience = (
             dateFrom:new Date("2023-11-12"),
             dateTo:new Date("2024-11-12"),
             bulletPoints:[
-                "worked in an agile team collaborating in retrospective ",
-                "understanding user stories and designing interfaces based on the requirements using figma",
-                "building components a frontend prototype interface using React and Material UI",
+                "Worked in an agile team collaborating in retrospective ",
+                "Understanding user stories and designing interfaces based on the requirements using figma",
+                "Building components a frontend prototype interface using React and Material UI",
+            ],
+            skills:[
+                "Next.js","Spring Boot","Tailwind CSS"
             ]
         },
         {
@@ -341,9 +344,12 @@ const Experience = (
             dateFrom:new Date("2023-11-12"),
             dateTo:new Date("2024-11-12"),
             bulletPoints:[
-                "worked in an agile team collaborating in retrospective ",
-                "understanding user stories and designing interfaces based on the requirements using figma",
-                "building components a frontend prototype interface using React and Material UI",
+                "Worked in an agile team collaborating in retrospective ",
+                "Understanding user stories and designing interfaces based on the requirements using figma",
+                "Building components a frontend prototype interface using React and Material UI",
+            ],
+            skills:[
+                "Next.js","Spring Boot","Tailwind CSS"
             ]
         },
     ]
@@ -357,28 +363,69 @@ const Experience = (
 
     return(
         <section className="section-grid section-padding">
-            <FadeInUpH2 className="col-span-4 md:col-span-12 text-[3rem] font-[700]">{translation("section3.header")}</FadeInUpH2>
+            <FadeInUpH2 className="col-span-4 md:col-span-12 text-[3rem] font-[700] text-center md:text-left">{translation("section3.header")}</FadeInUpH2>
             <FadeInUpDiv className="section-grid col-span-4 md:col-span-12">
                 {experiences.map((experience, index) => {
                     return (
-                        <Card className="col-span-4 transition-transform transition-shadow duration-300 hover:scale-105 hover:shadow-md" key={index}>
-                            <div className="flex flex-row items-start gap-4">
-                                <Avatar
-                                    avatarSize={16}
-                                    imageSrc={experience.companyImage.src}
-                                    imageAlt={experience.companyImage.alt}
-                                    imageWidth={experience.companyImage.width}
-                                    imageHeight={experience.companyImage.height}
-                                />
-                                <div className="flex flex-col items-left gap-0 p-0 m-0 ">
-                                    <h2 className="card-title m-0! text-[16px]">{experience.workTitle}</h2>
+                        <Fragment key={index}>
+                            <Card
+                                className="col-span-4 transition-transform transition-shadow duration-300 hover:scale-105 hover:shadow-md"
+                                modalId={`experience_${index}`}
+                            >
+                                <div className="flex flex-row items-start gap-4">
+                                    <Avatar
+                                        avatarSize={16}
+                                        imageSrc={experience.companyImage.src}
+                                        imageAlt={experience.companyImage.alt}
+                                        imageWidth={experience.companyImage.width}
+                                        imageHeight={experience.companyImage.height}
+                                    />
+                                    <div className="flex flex-col items-left gap-0 p-0 m-0 ">
+                                        <h3 className="card-title m-0! text-[16px]">{experience.workTitle}</h3>
+                                        <Badge>@{experience.companyName}</Badge>
+                                        <p className="m-0! leading-normal!">{formatDateExperience(experience.dateFrom,experience.dateTo)}</p>
+                                        <p className="m-0! leading-normal!">{`${experience.location} - ${experience.workMode}`}</p>
+                                    </div>
+                                </div>
+                                <CardAction>View details</CardAction>
+                            </Card>
+                            <Modal modalId={`experience_${index}`} className="section-grid p-3">
+                                <div className="col-span-4 flex flex-col items-center justify-center">
+                                    <Avatar
+                                        avatarSize={20}
+                                        imageSrc={experience.companyImage.src}
+                                        imageAlt={experience.companyImage.alt}
+                                        imageWidth={experience.companyImage.width}
+                                        imageHeight={experience.companyImage.height}
+                                    />
+                                </div>
+                                <div className="col-span-8 flex flex-col items-left gap-0 p-0 m-0 ">
+                                    <h3 className="card-title m-0! text-[16px]">{experience.workTitle}</h3>
                                     <Badge>@{experience.companyName}</Badge>
                                     <p className="m-0! leading-normal!">{formatDateExperience(experience.dateFrom,experience.dateTo)}</p>
                                     <p className="m-0! leading-normal!">{`${experience.location} - ${experience.workMode}`}</p>
                                 </div>
-                            </div>
-                            <CardAction>View details</CardAction>
-                        </Card>
+                                <hr  className="col-span-12 opacity-10 " />
+                                <div className="col-span-12 flex flex-col items-left">
+                                    {experience.bulletPoints.map((bulletPoint, index) => {
+                                        return (
+                                            <div key={index} className="flex flex-row gap-1 items-start">
+                                                <div>
+                                                    <TbPointFilled size={16} className="mt-2.5 opacity-50"/>
+                                                </div>
+                                                <p>{bulletPoint}</p>
+                                            </div>
+                                        )
+                                    })}
+                                </div>
+                                <hr  className="col-span-12 opacity-10 " />
+                                <div className="col-span-12 flex flex-wrap gap-2">
+                                    {experience.skills.map((skill, index) => {
+                                        return <Badge key={index}>{skill}</Badge>
+                                    })}
+                                </div>
+                            </Modal>
+                        </Fragment>
                     )
                 })}
             </FadeInUpDiv>
