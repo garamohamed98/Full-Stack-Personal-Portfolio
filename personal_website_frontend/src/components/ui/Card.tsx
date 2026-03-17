@@ -4,6 +4,7 @@ import React, {HTMLAttributes, ReactElement, ReactNode} from "react";
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
     children: ReactNode;
     className?: string;
+    bodyClassName?: string;
     modalId?: string;
 }
 
@@ -11,6 +12,7 @@ const Card = (
     {
         children,
         className,
+        bodyClassName,
         modalId,
         ...props
     }: CardProps
@@ -25,7 +27,7 @@ const Card = (
                 }
             }}
         >
-            <div className="card-body">
+            <div className={`card-body ${bodyClassName}`}>
                 {children}
             </div>
         </div>

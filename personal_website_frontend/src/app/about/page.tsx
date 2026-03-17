@@ -21,6 +21,10 @@ import CardAction from "@/components/ui/CardAction";
 import Badge from "@/components/ui/Badge";
 import Modal from "@/components/ui/Modal";
 import { TbPointFilled } from "react-icons/tb";
+import { RiGraduationCapFill } from "react-icons/ri";
+import { LuGraduationCap } from "react-icons/lu";
+
+
 
 
 
@@ -162,6 +166,9 @@ const About = () => {
         <Experience
             translation={translation}
         />
+        <Education
+            translation={translation}
+        />
       <ServiceCarouselSection
         header={translation("section2.header")}
         linkButton={translation("section2.action-button")}
@@ -256,12 +263,13 @@ const AboutMeSection = (
                     <Button className="w-32">{translation("section1.call-to-action-2")}</Button>
                 </div>
             </FadeInUpDiv>
-            <FadeInUpDiv className="md:col-span-6 hidden md:block ">
+            <FadeInUpDiv className="md:col-span-6 hidden md:block">
                 <Image
                     width={750}
                     height={500}
                     src="/images/space-programming.svg"
                     alt="space programming image"
+
                 />
             </FadeInUpDiv>
         </CurvedSection>
@@ -430,6 +438,30 @@ const Experience = (
                 })}
             </FadeInUpDiv>
 
+        </section>
+    )
+}
+
+const Education = (
+    {
+        translation
+    }:{
+        translation: ReturnType<typeof useTranslations>;
+    }
+) : ReactElement=>{
+    return(
+        <section className="section-padding section-grid bg-slate-50">
+            <FadeInUpH2 className="col-span-4 md:col-span-12 text-[3rem] font-[700] text-center md:text-left">
+                {translation("section4.header")}
+            </FadeInUpH2>
+            <FadeInUpDiv className="col-span-4 md:col-span-12 flex flex-col items-center justify-center text-center">
+                <Card className="w-fit!" bodyClassName="flex flex-col items-center jutify-center gap-2">
+                    <RiGraduationCapFill size={60} className="text-primary" />
+                    <h3 className="">Bachelor’s in Software Engineering</h3>
+                    <p className=" m-0! leading-normal!">Higher Institute of Computer Science of Mahdia</p>
+                    <p className=" m-0! leading-normal! text-primary opacity-100!">Graduated 2024 - 2025</p>
+                </Card>
+            </FadeInUpDiv>
         </section>
     )
 }
