@@ -20,7 +20,7 @@ const Card = (
     return (
         <div
             {...props}
-            className={`card cursor-pointer w-full bg-base-100 shadow-sm ${className}`}
+            className={`card w-full bg-base-100 shadow-sm ${className}`}
             onClick={()=>{
                 if (modalId) {
                     (document.getElementById(modalId) as HTMLDialogElement)?.showModal()

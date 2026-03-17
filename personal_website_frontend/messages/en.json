@@ -48,8 +48,14 @@
         },
         "section4":{
             "header":"Education",
+            "education-title": "Bachelor’s in Software Engineering",
             "description":"Discutons ensemble de la façon dont nous pouvons aider votre activité à prospérer en ligne. Contactez-nous dès aujourd’hui pour une consultation gratuite et découvrez tout ce qui est possible lorsque la créativité rencontre la stratégie.",
             "action-button":"Contacter-nous"
+        },
+        "section5": {
+            "header": "Let's work together",
+            "description": "Whether you’re looking for a developer or need help building a project, feel free to reach out",
+            "call-to-action": "contact-me"
         },
         "about-paragraph": "I’m passionate about building scalable, production-ready web applications. I enjoy turning ideas into reliable systems that solve real problems. With experience in Spring Boot and Django, I focus on clean architecture, secure APIs, and maintainable code built for long-term growth.",
 
