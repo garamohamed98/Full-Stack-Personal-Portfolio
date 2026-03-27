@@ -1,7 +1,7 @@
 import CurvedSection from "@/components/Sections/CurvedSection";
 import HeroSection from "@/components/Sections/HeroSection";
 import { useTranslations } from "next-intl";
-import {FaFacebookSquare, FaInstagram, FaLinkedinIn, FaPhoneAlt, FaYoutube} from "react-icons/fa";
+import {FaFacebookSquare, FaInstagram, FaLinkedinIn, FaYoutube} from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { FaLocationDot } from "react-icons/fa6";
 import React, {ElementType, ReactElement} from "react";

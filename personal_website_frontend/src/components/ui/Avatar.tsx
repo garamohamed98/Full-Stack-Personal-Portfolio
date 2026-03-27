@@ -9,6 +9,7 @@ const Avatar = (
         imageWidth,
         imageHeight,
         className,
+        bodyClassName,
     }:{
         avatarSize:number
         imageSrc:string;
@@ -16,11 +17,12 @@ const Avatar = (
         imageWidth: number;
         imageHeight: number;
         className?: string;
+        bodyClassName?: string;
     }
 ): ReactElement=>{
     return (
         <div className={`avatar ${className} w-fit`}>
-            <div className="rounded-full p-2 shadow-sm" style={{ width: avatarSize, height: avatarSize }}>
+            <div className={"rounded-full p-2 shadow-sm " + bodyClassName} style={{ width: avatarSize, height: avatarSize }}>
                 <Image src={imageSrc} alt={imageAlt} width={imageWidth} height={imageHeight} className="object-contain w-full h-full" />
             </div>
         </div>

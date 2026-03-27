@@ -1,6 +1,4 @@
 "use client";
-import Image from "next/image";
-import Link from "next/link";
 import { FaFacebookSquare } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa";
@@ -8,18 +6,21 @@ import { FaYoutube } from "react-icons/fa";
 import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { GiHamburgerMenu } from "react-icons/gi";
-import { MouseEvent, useEffect, useState } from "react";
+import {MouseEvent, useEffect, useRef, useState} from "react";
 import { RxCross2 } from "react-icons/rx";
+import Avatar from "@/components/ui/Avatar";
+import { useLenis } from "lenis/react";
+import Link from "next/link";
 
 const NavItems = ({
-  onItemClick,
-}: {
+                    onItemClick,
+                  }: {
   onItemClick?: () => void;
 }): React.ReactElement => {
   const pathname = usePathname();
   const t = useTranslations("topbar");
   const itemStyle =
-    "text-white hover:text-active-red active:text-red h-10 md:h-auto py-2 md:py-0";
+      "text-white hover:text-active-red active:text-red h-10 md:h-auto py-2 md:py-0";
   const items = [
     { id: 1, href: "/", label: "home" },
     { id: 2, href: "/about", label: "about" },
@@ -32,70 +33,124 @@ const NavItems = ({
   };
 
   return (
-    <>
-      {items.map((item) => {
-        const isActive = pathname === item.href;
+      <>
+        {items.map((item) => {
+          const isActive = pathname === item.href;
 
-        return (
-          <li key={item.id}>
-            <Link
-              href={item.href}
-              className={`${itemStyle} ${isActive ? "!text-active-red" : ""}`}
-              onClick={handleOnClick}
-            >
-              {t(item.label)}
-            </Link>
-          </li>
-        );
-      })}
-    </>
+          return (
+              <li key={item.id}>
+                <Link
+                    href={item.href}
+                    className={`${itemStyle} ${isActive ? "!text-active-red" : ""}`}
+                    onClick={handleOnClick}
+                >
+                  {t(item.label)}
+                </Link>
+              </li>
+          );
+        })}
+      </>
   );
 };
 
 const SocialLinks = (): React.ReactElement => {
   return (
-    <>
-      <a href="#">
-        <FaFacebookSquare size={20} color="var(--white)" />
-      </a>
-      <a href="#">
-        <FaInstagram size={20} color="var(--white)" />
-      </a>
-      <a href="#">
-        <FaLinkedinIn size={20} color="var(--white)" />
-      </a>
-      <a href="#">
-        <FaYoutube size={20} color="var(--white)" />
-      </a>
-    </>
+      <>
+        <a href="#">
+          <FaFacebookSquare size={20} color="var(--white)" />
+        </a>
+        <a href="#">
+          <FaInstagram size={20} color="var(--white)" />
+        </a>
+        <a href="#">
+          <FaLinkedinIn size={20} color="var(--white)" />
+        </a>
+        <a href="#">
+          <FaYoutube size={20} color="var(--white)" />
+        </a>
+      </>
   );
 };
 
 const TopBar = ({
-  onMenuClick,
-}: {
+                  onMenuClick,
+                }: {
   onMenuClick: () => void;
 }): React.ReactElement => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const minMargin = 0;
+  const maxMargin = 10;
+  const [margin, setMargin] = useState(10);
+  const topMin = 0; // rem
+  const topMax = 3; // rem
+  const [topMargin,setTopMargin] = useState(topMax)
+  const roundedMin = 0;
+  const roundedMax = 40;
+  const [rounded,setRounded] = useState(roundedMax);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0);
-    };
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
   }, []);
 
+  useLenis(({scroll, velocity}) => {
+    const isMoving = Math.abs(velocity) > 0;
+
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+
+    if (isMoving ) {
+      setIsScrolled(prev => prev ? prev : true);
+    } else if (!isMoving) {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+
+      timeoutRef.current = setTimeout(() => {
+        setIsScrolled(scroll > 40);
+      }, 100);
+    }
+
+
+    if (isMobile) return;
+    console.log(velocity);
+    console.log(scroll);
+    const newMargin = Math.max(
+        minMargin,
+        Math.min(maxMargin, maxMargin - (scroll / 200) * (maxMargin - minMargin )),
+    );
+    const newTopMargin = Math.max(
+        topMin,
+        Math.min(topMax - (scroll / 200) * (topMax - topMin))
+    );
+    const newRounded = Math.max(
+        roundedMin,
+        Math.min(roundedMax - (scroll / 200) * (roundedMax - roundedMin))
+    );
+    if(newMargin != margin){
+      setMargin(newMargin);
+    }
+    if(newTopMargin != topMargin){
+      setTopMargin(newTopMargin);
+    }
+    if(newRounded != rounded){
+      setRounded(newRounded)
+    }
+  })
+
+
+
   const navbarStyle = `
-  px-6 py-4 md:my-12 mx-[var(--page-margin-x)] my-0 
+  py-4 md:my-12 my-0 
   flex justify-between align-items items-center 
+  transition-colors duration-800 ease-in-out
   ${
-    isScrolled
-      ? "bg-[rgb(25_27_31_/_70%)]  backdrop-blur-[4.5px] drop-shadow-[0_5px_5px_rgba(0,0,0,0.25)]"
-      : "bg-transparent"
+      isScrolled
+          ? "bg-[rgb(11_8_9_/_70%)]  backdrop-blur-[4.5px] drop-shadow-[0_5px_5px_rgba(0,0,0,0.25)]"
+          : "bg-transparent md:border md:border-white"
   }
-  md:border md:border-white md:rounded-[40px] `;
+  md:rounded-[40px] `;
 
   const hamburgerButtonStyle = `block md:hidden w-10 h-10 flex justify-center py-2 active:bg-white-shadow rounded-[50%]`;
 
@@ -107,36 +162,55 @@ const TopBar = ({
     onMenuClick();
   };
 
+  const padding = 1.5 + (maxMargin - 1.5) * (1 - margin / maxMargin)
+
   return (
-    <div className={`${navbarStyle}`}>
-      <div className={hamburgerButtonStyle} onClick={handleOnHamburgerClick}>
-        <GiHamburgerMenu size={20} color="var(--white)" />
+      <div className={`${navbarStyle}`} style={
+        isMobile?{
+          marginLeft: "0rem",
+          marginRight: "0rem",
+          paddingLeft: `1.5rem`,
+          paddingRight: `1.5rem`,
+          marginTop: `0rem`,
+          borderRadius: "0px"
+        }:{
+          marginLeft: `${margin}rem`,
+          marginRight: `${margin}rem`,
+          paddingLeft: `${padding}rem`,
+          paddingRight: `${padding}rem`,
+          marginTop: `${topMargin}rem`,
+          borderRadius: `${rounded}px`,
+        }
+      }>
+        <div className={hamburgerButtonStyle} onClick={handleOnHamburgerClick}>
+          <GiHamburgerMenu size={20} color="var(--white)" />
+        </div>
+        <Link href="/" className="transition-transform duration-300 hover:scale-125 p-1">
+          <Avatar
+              avatarSize={40}
+              imageSrc={"/images/personal-pro-image.png"}
+              imageAlt="Personal Image"
+              imageWidth={259}
+              imageHeight={247}
+              bodyClassName="p-0!"
+          />
+        </Link>
+        <ul className={navItemStyle}>
+          <NavItems />
+        </ul>
+        <div className={socialLinkStyle}>
+          <SocialLinks />
+        </div>
       </div>
-      <Link href="/">
-        <Image
-          src="/logo-tneventsandpub.svg"
-          alt="tnEventsAndPub logo"
-          width={68}
-          height={47}
-          priority
-        />
-      </Link>
-      <ul className={navItemStyle}>
-        <NavItems />
-      </ul>
-      <div className={socialLinkStyle}>
-        <SocialLinks />
-      </div>
-    </div>
   );
 };
 
 const SideBar = ({
-  isOpen,
-  onCrossClick,
-  onItemClick,
-}: {
-  isOpen: Boolean;
+                   isOpen,
+                   onCrossClick,
+                   onItemClick,
+                 }: {
+  isOpen: boolean;
   onCrossClick: () => void;
   onItemClick: () => void;
 }): React.ReactElement => {
@@ -149,26 +223,26 @@ const SideBar = ({
   };
 
   return (
-    <div
-      className={` fixed bg-neutral flex flex-col justify-between top-0 left-0 h-[100%] w-[80%] p-10 transition-all duration-500 ease-in-out  ${
-        isOpen ? " translate-x-0" : "-translate-x-full"
-      }`}
-    >
-      <div className="w-[100%] flex justify-end">
-        <div
-          className="w-10 h-10 flex justify-center py-1 active:bg-white-shadow rounded-[50%]"
-          onClick={onCrossClick}
-        >
-          <RxCross2 size={30} color="var(--white)" />
+      <div
+          className={` fixed bg-neutral flex flex-col justify-between top-0 left-0 h-[100%] w-[80%] p-10 transition-all duration-500 ease-in-out  ${
+              isOpen ? " translate-x-0" : "-translate-x-full"
+          }`}
+      >
+        <div className="w-[100%] flex justify-end">
+          <div
+              className="w-10 h-10 flex justify-center py-1 active:bg-white-shadow rounded-[50%]"
+              onClick={onCrossClick}
+          >
+            <RxCross2 size={30} color="var(--white)" />
+          </div>
+        </div>
+        <ul className="flex flex-col gap-8 grow py-10">
+          <NavItems onItemClick={handleOnItemCLick} />
+        </ul>
+        <div className="flex flex-raw justify-between items-centers">
+          <SocialLinks />
         </div>
       </div>
-      <ul className="flex flex-col gap-8 grow py-10">
-        <NavItems onItemClick={handleOnItemCLick} />
-      </ul>
-      <div className="flex flex-raw justify-between items-centers">
-        <SocialLinks />
-      </div>
-    </div>
   );
 };
 
@@ -187,14 +261,14 @@ const Navigation = (): React.ReactElement => {
     setBarIsOpen(false);
   };
   return (
-    <header className="z-[9999] fixed left-0 right-0 ">
-      <TopBar onMenuClick={handleOnMenuClick} />
-      <SideBar
-        isOpen={barIsOpen}
-        onItemClick={handleOnItemClick}
-        onCrossClick={handleOnCrossClick}
-      />
-    </header>
+      <header className="z-[9999] fixed left-0 right-0 ">
+        <TopBar onMenuClick={handleOnMenuClick} />
+        <SideBar
+            isOpen={barIsOpen}
+            onItemClick={handleOnItemClick}
+            onCrossClick={handleOnCrossClick}
+        />
+      </header>
   );
 };
 export default Navigation;
