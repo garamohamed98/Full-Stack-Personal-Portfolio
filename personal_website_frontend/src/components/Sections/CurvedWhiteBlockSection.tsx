@@ -1,18 +1,21 @@
 import {ReactElement, ReactNode} from "react";
+import FadeInUpDiv from "@/components/ui/FadeInUpDiv";
 
 const CurvedWhiteBlockSection = (
     {
         children,
+        bodyClassName,
         className
     }:
     {
         children:ReactNode;
+        bodyClassName?:string;
         className?:string;
     }
 ):ReactElement => {
     return (
-        <section
-            className="section-padding"
+        <FadeInUpDiv
+            className={className}
             style={{ filter: "drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1))"}}
         >
             <svg width="0" height="0" style={{ position: "absolute" }}>
@@ -53,10 +56,10 @@ const CurvedWhiteBlockSection = (
             md:[clip-path:url(#clip-curved-white-block-section-desktop)]
             w-full h-[100px]
             mb-[-2px]" />
-            <div className={className +" bg-white-base text-black p-8 rounded-b-[18px]"}>
+            <div className={bodyClassName +" bg-white-base text-black p-8 rounded-b-[18px]"}>
                 {children}
             </div>
-        </section>
+        </FadeInUpDiv>
     );
 }
 

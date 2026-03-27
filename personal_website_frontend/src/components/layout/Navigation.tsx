@@ -150,7 +150,7 @@ const SideBar = ({
 
   return (
     <div
-      className={` fixed bg-background flex flex-col justify-between top-0 left-0 h-[100%] w-[80%] p-10 transition-all duration-500 ease-in-out  ${
+      className={` fixed bg-neutral flex flex-col justify-between top-0 left-0 h-[100%] w-[80%] p-10 transition-all duration-500 ease-in-out  ${
         isOpen ? " translate-x-0" : "-translate-x-full"
       }`}
     >

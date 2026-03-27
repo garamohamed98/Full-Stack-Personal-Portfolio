@@ -40,7 +40,7 @@ const CurvedSection = ({
                 </defs>
             </svg>
             <div
-                className="w-full h-[50px] md:h-[100px] bg-white absolute -top-10 md:-top-15 left-0
+                className="w-full h-[50px] md:h-[100px] bg-base-100 absolute -top-10 md:-top-15 left-0
         [clip-path:url(#clip-mobile)]
         md:[clip-path:url(#clip-desktop)]
         "

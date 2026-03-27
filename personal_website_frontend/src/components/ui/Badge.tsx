@@ -8,7 +8,7 @@ const Badge = (
     }
 ): ReactElement=>{
     return(
-        <span className="badge badge-sm badge-primary">{children}</span>
+        <span className="badge badge-sm badge-soft badge-primary">{children}</span>
     )
 }
 

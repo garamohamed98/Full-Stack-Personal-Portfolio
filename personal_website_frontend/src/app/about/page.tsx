@@ -1,6 +1,4 @@
-import { ServiceCarousel } from "@/components/features";
 import CurvedSection from "@/components/Sections/CurvedSection";
-import CurvedCard from "@/components/ui/CurvedCard";
 import LinkButton from "@/components/ui/LinkButton";
 import HeroSection from "@/components/Sections/HeroSection";
 import { useTranslations } from "next-intl";
@@ -61,25 +59,16 @@ const IntroductionSection = (
     }
 ): ReactElement =>{
     return(
-        <HeroSection>
-            <div className="section-grid text-center md:text-left animate-fadeIn items-center gap-10 ">
-                <div className="col-span-4 md:col-span-8 flex flex-col gap-4">
-                    <h1 className="animate-fadeUp flex flex-col gap-4 md:gap-10 md:font-bold! leading-none text-[4rem] md:text-[5.5rem]!">
-                        <span className="text-text-inverse">{translation("salutation")}</span>
-                        <span className="text-primary">{translation("introducing-name")}</span>
-                    </h1>
-                    <div className="flex justify-center  md:hidden animate-fadeUp">
-                        <Image src={"/images/personal-image.png"} width={400} height={450} alt={"personal -image"} />
-                    </div>
-                    <div className="w-full h-[1.5px] bg-primary animate-grow opacity-30!" />
-                    <div className="flex w-full justify-end">
-                        <p className="text-text-inverse font-[400]! opacity-100! text-[1.5rem]! mb-0! animate-fadeDown">A software engineer</p>
-                    </div>
-                </div>
-                <div className="col-span-4 justify-end hidden md:block ">
-                    <Image src={"/images/personal-image.png"} width={400} height={450} alt={"personal -image"} />
-                </div>
-            </div>
+        <HeroSection page={translation("page")} className="flex flex-col text-center items-center animate-fadeIn gap-10 pt-40! pb-50! md:pb-35! md:pt-60! ">
+            <h1 className="animate-fadeUp flex flex-col md:flex-row gap-10 md:gap-4 md:font-bold! leading-none text-[4rem] md:text-[5rem]!">
+                <span>{translation("salutation")}</span>
+                <span className="text-primary">{translation("introducing-name")}</span>
+            </h1>
+            <p className="text-text-inverse font-[400]! opacity-100! text-[1.5rem]! mb-0! animate-fadeUp">{translation("introducing-job-description")}</p>
+            <div className="w-full h-[1.5px] bg-base-200 animate-grow opacity-10!" />
+            <p className="opacity-100 text-center  font-[400]! animate-fadeDown">
+                {translation("description")}
+            </p>
         </HeroSection>
     )
 }
@@ -141,10 +130,10 @@ const SkillsSection = ()=>{
     ]
 
     return(
-        <div className="section-grid section-padding bg-slate-50 ">
+        <div className="section-grid section-padding bg-base-200 ">
             <FadeInUpDiv className="col-span-4 md:col-span-12 relative overflow-hidden center-elements rounded-[20px] ">
                 <StarsBackground className="absolute inset-0 w-full h-full" />
-                <div className="py-10 z-10 px-10 md:px-20 w-full md:w-fit rounded-[20px] flex flex-wrap md:flex-row gap-10 md:gap-20" >
+                <div className="py-4 z-10 px-10 md:px-20 w-full md:w-fit rounded-[20px] flex flex-wrap md:flex-row gap-10 md:gap-20" >
                     {techs.map((Tech, index) => {
                         return (
                             <div key={index} className="flex flex-col items-center justify-center group gap-2 md:pt-10" >
@@ -233,28 +222,35 @@ const ExperiencesSection = (
                             <Card
                                 className="col-span-4 cursor-pointer transition-transform transition-shadow duration-300 hover:scale-105 hover:shadow-md"
                                 modalId={`experience_${index}`}
+                                bodyClassName="flex flex-col gap-3"
                             >
                                 <div className="flex flex-row items-start gap-4">
                                     <Avatar
-                                        avatarSize={16}
+                                        avatarSize={60}
                                         imageSrc={experience.companyImage.src}
                                         imageAlt={experience.companyImage.alt}
                                         imageWidth={experience.companyImage.width}
                                         imageHeight={experience.companyImage.height}
                                     />
                                     <div className="flex flex-col items-left gap-0 p-0 m-0 ">
-                                        <h3 className="card-title m-0! text-[16px]">{experience.workTitle}</h3>
-                                        <Badge>@{experience.companyName}</Badge>
+                                        <h3 className="card-title m-0! text-[18 px] font-[600]">{experience.workTitle}</h3>
+                                        <p className="text-primary p-0 m-0 opacity-100">@{experience.companyName}</p>
                                         <p className="m-0! leading-normal!">{formatDateExperience(experience.dateFrom,experience.dateTo)}</p>
                                         <p className="m-0! leading-normal!">{`${experience.location} - ${experience.workMode}`}</p>
                                     </div>
                                 </div>
+                                <hr className="opacity-10"/>
+                                <div className="flex flex-wrap gap-2">
+                                    {experience.skills.map((skill, index) => {
+                                        return <Badge key={index}>{skill}</Badge>
+                                    })}
+                                </div>
                                 <CardAction />
                             </Card>
-                            <Modal modalId={`experience_${index}`} className="section-grid p-3">
+                            <Modal modalId={`experience_${index}`} bodyClassName="section-grid" >
                                 <div className="col-span-4 flex flex-col items-center justify-center">
                                     <Avatar
-                                        avatarSize={20}
+                                        avatarSize={80}
                                         imageSrc={experience.companyImage.src}
                                         imageAlt={experience.companyImage.alt}
                                         imageWidth={experience.companyImage.width}
@@ -262,8 +258,8 @@ const ExperiencesSection = (
                                     />
                                 </div>
                                 <div className="col-span-8 flex flex-col items-left gap-0 p-0 m-0 ">
-                                    <h3 className="card-title m-0! text-[16px]">{experience.workTitle}</h3>
-                                    <Badge>@{experience.companyName}</Badge>
+                                    <h3 className="card-title m-0! text-[25px] font-[100]">{experience.workTitle}</h3>
+                                    <p className="text-primary p-0 m-0 opacity-100">@{experience.companyName}</p>
                                     <p className="m-0! leading-normal!">{formatDateExperience(experience.dateFrom,experience.dateTo)}</p>
                                     <p className="m-0! leading-normal!">{`${experience.location} - ${experience.workMode}`}</p>
                                 </div>
@@ -273,9 +269,9 @@ const ExperiencesSection = (
                                         return (
                                             <div key={index} className="flex flex-row gap-1 items-start">
                                                 <div>
-                                                    <TbPointFilled size={16} className="mt-2.5 opacity-50"/>
+                                                    <TbPointFilled size={13} className="mt-[11px] opacity-30"/>
                                                 </div>
-                                                <p>{bulletPoint}</p>
+                                                <p className="p-0 m-0 opacity-100">{bulletPoint}</p>
                                             </div>
                                         )
                                     })}
