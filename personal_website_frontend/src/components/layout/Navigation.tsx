@@ -1,8 +1,6 @@
 "use client";
-import { FaFacebookSquare } from "react-icons/fa";
-import { FaInstagram } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
 import { FaLinkedinIn } from "react-icons/fa";
-import { FaYoutube } from "react-icons/fa";
 import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { GiHamburgerMenu } from "react-icons/gi";
@@ -19,8 +17,6 @@ const NavItems = ({
 }): React.ReactElement => {
   const pathname = usePathname();
   const t = useTranslations("topbar");
-  const itemStyle =
-      "text-white hover:text-active-red active:text-red h-10 md:h-auto py-2 md:py-0";
   const items = [
     { id: 1, href: "/", label: "home" },
     { id: 2, href: "/about", label: "about" },
@@ -41,10 +37,15 @@ const NavItems = ({
               <li key={item.id}>
                 <Link
                     href={item.href}
-                    className={`${itemStyle} ${isActive ? "!text-active-red" : ""}`}
+                    className={
+                  `text-white transition-colors duration-300 hover:text-primary active:text-primary h-10 md:h-auto py-2 md:py-0
+                  flex flex-col items-center
+                  group
+                  ${isActive ? "!text-primary" : ""}`}
                     onClick={handleOnClick}
                 >
-                  {t(item.label)}
+                  <span>{t(item.label)}</span>
+                  <div className="transition-[width,opacity] opacity-0 duration-300 w-[1px] bg-primary h-[1px] group-hover:w-full group-hover:opacity-100" />
                 </Link>
               </li>
           );
@@ -56,17 +57,11 @@ const NavItems = ({
 const SocialLinks = (): React.ReactElement => {
   return (
       <>
-        <a href="#">
-          <FaFacebookSquare size={20} color="var(--white)" />
+        <a href="https://github.com/garamohamed98" className="transition-transform duration-300 hover:scale-125">
+          <FaGithub size={20} color="var(--white)" />
         </a>
-        <a href="#">
-          <FaInstagram size={20} color="var(--white)" />
-        </a>
-        <a href="#">
+        <a href="https://www.linkedin.com/in/gara-mohamed-62516419a/" className="hover:scale-125">
           <FaLinkedinIn size={20} color="var(--white)" />
-        </a>
-        <a href="#">
-          <FaYoutube size={20} color="var(--white)" />
         </a>
       </>
   );
@@ -114,8 +109,6 @@ const TopBar = ({
 
 
     if (isMobile) return;
-    console.log(velocity);
-    console.log(scroll);
     const newMargin = Math.max(
         minMargin,
         Math.min(maxMargin, maxMargin - (scroll / 200) * (maxMargin - minMargin )),
@@ -156,7 +149,7 @@ const TopBar = ({
 
   const navItemStyle = `hidden md:flex gap-8`;
 
-  const socialLinkStyle = `hidden md:flex items-center gap-3`;
+  const socialLinkStyle = `hidden md:flex items-center md:flex-row md:gap-5`;
 
   const handleOnHamburgerClick = () => {
     onMenuClick();
@@ -239,7 +232,7 @@ const SideBar = ({
         <ul className="flex flex-col gap-8 grow py-10">
           <NavItems onItemClick={handleOnItemCLick} />
         </ul>
-        <div className="flex flex-raw justify-between items-centers">
+        <div className="flex flex-raw gap-10 justify-center items-centers">
           <SocialLinks />
         </div>
       </div>
