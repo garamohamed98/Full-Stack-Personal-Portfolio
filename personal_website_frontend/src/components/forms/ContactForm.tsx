@@ -4,7 +4,7 @@ import Textarea from "../ui/Textarea";
 import {ReactElement} from "react";
 import {useTranslations} from "next-intl";
 
-const PartialContactForm = (): ReactElement => {
+const ContactForm = (): ReactElement => {
     const translation = useTranslations("contact_form");
     return (
         <form className="grid grid-cols-12 md:grid-rows-4 gap-4 md:gap-6">
@@ -18,4 +18,4 @@ const PartialContactForm = (): ReactElement => {
     );
 };
 
-export default PartialContactForm;
+export default ContactForm;

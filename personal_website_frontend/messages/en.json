@@ -112,6 +112,30 @@
         "phone": "phone number",
         "callToAction": "Send"
     },
+    "footer": {
+        "section1": {
+            "title": "Quick links"
+        },
+        "section2": {
+            "title" : "Contact me",
+            "email" : "email",
+            "address": "address"
+        },
+        "section3": {
+            "title" : "Follow me",
+            "github" : "github",
+            "LinkedIn": "LinkedIn"
+        },
+        "section4":{
+            "title": "Write directly"
+        }
+    },
+    "routes": {
+        "home": "Home",
+        "about_me": "About Me",
+        "services": "Services",
+        "contact": "Contact"
+    },
     "service_packages":{
         "page": "service packages",
         "section1": {

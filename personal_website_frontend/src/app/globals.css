@@ -63,6 +63,22 @@
 
 }
 
+@plugin "daisyui/theme" {
+  name: "dark";
+
+  --color-primary: var(--chrome-yellow);
+  --color-primary-content: var(--white);
+
+  --color-base-100: var(--black);
+  --color-base-200: #1a1a1a;
+  --color-base-content: var(--white);
+
+  --color-neutral: var(--white);
+  --color-neutral-content: var(--black);
+
+  --color-accent: var(--blue);
+}
+
 @media (max-width: 640px) {
   :root {
     --page-margin-x: 0rem;

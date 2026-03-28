@@ -39,13 +39,16 @@ const NavItems = ({
                     href={item.href}
                     className={
                   `text-white transition-colors duration-300 hover:text-primary active:text-primary h-10 md:h-auto py-2 md:py-0
-                  flex flex-col items-center
+                  
                   group
                   ${isActive ? "!text-primary" : ""}`}
                     onClick={handleOnClick}
                 >
-                  <span>{t(item.label)}</span>
-                  <div className="transition-[width,opacity] opacity-0 duration-300 w-[1px] bg-primary h-[1px] group-hover:w-full group-hover:opacity-100" />
+                  <div className="flex flex-col items-center w-fit">
+                    <span>{t(item.label)}</span>
+                    <div className="transition-[width,opacity] opacity-0 duration-300 w-[1px] bg-primary h-[1px] group-hover:w-full group-hover:opacity-100" />
+                  </div>
+
                 </Link>
               </li>
           );
