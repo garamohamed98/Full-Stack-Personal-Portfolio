@@ -79,7 +79,8 @@
         },
         "section3": {
             "title": "Forfaits Entreprise Complets"
-        }
+        },
+        "no-service": "No Service Are Chosen"
     },
     "contact":{
         "page": "Contact",
@@ -102,6 +103,111 @@
         },
         "section3":{
             "title": "Keep in Touch"
+        }
+    },
+    "service-details": {
+        "header": {
+            "call-to-action-1": "Back To Services",
+            "call-to-action-2": "Request"
+        },
+        "section1": {
+            "title": {
+                "part1": "what",
+                "part2": "this service is"
+            }
+        },
+        "section2": {
+            "title": {
+                "part1": "Turning Problems",
+                "part2": "Into Solutions"
+            },
+            "description": "Many businesses struggle with managing their operations online efficiently. We turn these challenges into complete digital systems.",
+            "card1-title": "problems",
+            "card2-title": "solutions"
+        },
+        "section3": {
+            "title": {
+                "part1": "Use",
+                "part2": "cases"
+            },
+            "description": "Here are some real-world solutions we can build using full-stack web application development:"
+        },
+        "section4": {
+            "title": "Technologies Used"
+        },
+        "section5": {
+            "title": {
+                "part1": "Development",
+                "part2": "Process"
+            }
+        }
+    },
+    "service_form": {
+        "header" : {
+            "part1" : "Tell me about ",
+            "part2" : "your project",
+            "part3" : "and I’ll get back to you within 24 hours."
+        },
+        "steps" : {
+            "step1": "Service Needed",
+            "step2": "Contact Information",
+            "step3": "Project Details",
+            "step4": "Booking",
+            "step5": "Review & Send"
+        },
+        "form": {
+            "step1": {
+                "title": "What do you need help with ?",
+                "service_needed": {
+                    "placeholder": "Service Needed",
+                    "other": "other"
+                },
+                "project_type": {
+                    "placeholder": "Project type",
+                    "startup": "Startup",
+                    "company": "Company",
+                    "personal": "Personal"
+                }
+            },
+            "step2": {
+                "title": "Contact Information",
+                "first_name": {
+                    "placeholder": "First Name*",
+                    "error": "First Name is required"
+                },
+                "last_name": {
+                    "placeholder": "Last Name*",
+                    "error": "Last Name is required"
+                },
+                "email": {
+                    "placeholder": "Email*",
+                    "error": "Valid email is required"
+                },
+                "company_name": {
+                    "placeholder": "Company Name"
+                },
+                "country": {
+                    "placeholder": "Country"
+                }
+            },
+            "step3": {
+                "title": "Tell me about your project",
+                "project_description": {
+                    "placeholder": "Project Description"
+                }
+            },
+            "step4": {
+                "title": "When you want us to meet?",
+                "booking_date":{
+                    "placeholder": "Booking date"
+                },
+                "booking_time": {
+                    "placeholder": "Booking Time"
+                }
+            },
+            "step5": {
+                "title": "Review Your Request"
+            }
         }
     },
     "contact_form": {
@@ -128,6 +234,11 @@
         },
         "section4":{
             "title": "Write directly"
+        }
+    },
+    "ui":{
+        "date_picker": {
+            "date_selected": "DateSelected"
         }
     },
     "routes": {

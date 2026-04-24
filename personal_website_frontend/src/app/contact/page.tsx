@@ -47,8 +47,8 @@ const ContactInfoItem = ({
                 <Icon size={30} />
             </div>
             <div className="w-[200px">
-                <h3 className="font-normal text-[1rem] opacity-50">{title}</h3>
-                <p className="font-extrabold uppercase text-[1rem] opacity-100">
+                <h3 className="font-normal text-[1rem] opacity-50 ">{title}</h3>
+                <p className="font-extrabold  text-[1rem] opacity-100">
                     {info}
                 </p>
             </div>
@@ -81,7 +81,7 @@ const ContactDetailsSection = (
                 <span className="text-primary">{translation("section1.title").split(' ')[0] + " "}</span>
                 <span>{translation("section1.title").split(' ')[1]}</span>
             </FadeInUpH2>
-            <FadeInUpDiv className="col-span-4 md:col-span-8">
+            <FadeInUpDiv className="col-span-4 md:col-span-8 text-center md:text-left">
                 <p>{translation("section1.description")}</p>
             </FadeInUpDiv>
             <FadeInUpDiv className="col-span-4 md:col-span-4">
@@ -109,14 +109,8 @@ const ContactFormSection  = (
 ): ReactElement=>{
     return(
         <section className="section-padding bg-base-200 flex flex-col gap-8">
-            <FadeInUpH2 className="text-[3rem] font-[700] text-center md:text-left">
-                <span className="text-primary">{translation("section2.title").split(' ')[0] + " "}</span>
-                <span>
-                    {translation("section2.title").split(' ')[1] + " "}
-                    {translation("section2.title").split(' ')[2]}
-                </span>
-            </FadeInUpH2>
-            <CurvedWhiteBlockSection >
+            <CurvedWhiteBlockSection bodyClassName="flex flex-col gap-4 " >
+                <h2 className="text[1rem] text-center md:text-left " >{translation("section2.title")}</h2>
                 <ContactForm />
             </CurvedWhiteBlockSection>
         </section>

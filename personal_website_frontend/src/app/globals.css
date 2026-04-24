@@ -147,7 +147,7 @@ body {
     @apply font-bold  uppercase text-[1.5rem];
   }
   p {
-    @apply font-[300]  text-[1rem]  opacity-50 leading-8 mb-2;
+    @apply font-[300]  text-[1rem]  opacity-81 leading-8 mb-2;
   }
   :root[data-theme="mytheme"] {
     --p: 0 100% 50%;

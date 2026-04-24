@@ -5,19 +5,53 @@ const CurvedWhiteBlockSection = (
     {
         children,
         bodyClassName,
-        className
+        className,
+        animate = true
     }:
     {
         children:ReactNode;
         bodyClassName?:string;
         className?:string;
+        animate?:boolean;
     }
 ):ReactElement => {
+    if(!animate){
+        return (
+            <div
+                className={className}
+                style={{ filter: "drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1))"}}
+            >
+                <Content bodyClassName={bodyClassName}>
+                    {children}
+                </Content>
+            </div>
+        )
+    }
     return (
         <FadeInUpDiv
             className={className}
             style={{ filter: "drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1))"}}
         >
+            <Content bodyClassName={bodyClassName}>
+                {children}
+            </Content>
+        </FadeInUpDiv>
+    );
+}
+
+export default CurvedWhiteBlockSection;
+
+const Content = (
+    {
+        children,
+        bodyClassName,
+    }:{
+        children:ReactNode;
+        bodyClassName?:string;
+    }
+):ReactElement=>{
+    return (
+        <>
             <svg width="0" height="0" style={{ position: "absolute" }}>
                 <defs>
                     <clipPath id="clip-curved-white-block-section-desktop" clipPathUnits="objectBoundingBox">
@@ -56,11 +90,9 @@ const CurvedWhiteBlockSection = (
             md:[clip-path:url(#clip-curved-white-block-section-desktop)]
             w-full h-[100px]
             mb-[-2px]" />
-            <div className={bodyClassName +" bg-white-base text-black p-8 rounded-b-[18px]"}>
+            <div className={bodyClassName +" bg-white-base text-black !pt-0 p-8 rounded-b-[18px] -mt-4"}>
                 {children}
             </div>
-        </FadeInUpDiv>
-    );
+        </>
+    )
 }
-
-export default CurvedWhiteBlockSection;

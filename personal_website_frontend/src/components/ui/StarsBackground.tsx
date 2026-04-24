@@ -54,19 +54,15 @@ export default function StarsBackground(
 
     // adapting render and camera to the screen size
 
-    const handleResize = () => {
+    const resizeObserver = new ResizeObserver(() => {
       if (!mountRef.current) return
-
       const width = mountRef.current.clientWidth
       const height = mountRef.current.clientHeight
       renderer.setSize(width, height)
-
       camera.aspect = width / height
       camera.updateProjectionMatrix()
-
-    }
-
-    window.addEventListener("resize", handleResize)
+    })
+    resizeObserver.observe(mountRef.current)
 
 
     //######################################################################################################
@@ -173,7 +169,7 @@ export default function StarsBackground(
     return () => {
       cancelAnimationFrame(animationId)
       document.removeEventListener('mousemove', handleMouseMovement)
-      window.removeEventListener("resize", handleResize)
+      resizeObserver.disconnect()
 
       particlesGeometry.dispose()
       renderer.dispose()

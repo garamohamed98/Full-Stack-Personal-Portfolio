@@ -83,7 +83,7 @@ const AboutMeSection = (
     }
 ): ReactElement => {
     return (
-        <CurvedSection className="section-grid section-padding items-center">
+        <CurvedSection className="section-grid section-padding items-center ">
             <FadeInUpDiv className="flex flex-col text-center md:text-left col-span-4 md:col-span-6 gap-5 ">
                 <h2 className="text-center md:text-left">
                     <span className="text-black">{translation("section1.header").split(' ')[0] + " "}</span>
@@ -213,7 +213,7 @@ const ExperiencesSection = (
     }
 
     return(
-        <section className="section-grid section-padding">
+        <section className="section-grid section-padding ">
             <FadeInUpH2 className="col-span-4 md:col-span-12 text-[3rem] font-[700] text-center md:text-left">{translation("section3.header")}</FadeInUpH2>
             <FadeInUpDiv className="section-grid col-span-4 md:col-span-12">
                 {experiences.map((experience, index) => {

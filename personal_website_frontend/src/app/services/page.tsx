@@ -10,10 +10,18 @@ import CardAction from "@/components/ui/CardAction";
 import Modal from "@/components/ui/Modal";
 import Button from "@/components/ui/Button";
 import { FaCheck } from "react-icons/fa6";
+import Link from "next/link";
+import {getServices} from "@/data/services";
 
 
 
-const Services = () => {
+const Services = (
+    {
+        params
+    }:{
+        params:{locale:string}
+    }
+) => {
   const translation = useTranslations("services");
   return (
     <main>
@@ -22,7 +30,7 @@ const Services = () => {
         header={translation("header")}
         description={translation("description")}
       />
-      <ServicesSection translation={translation}/>
+      <ServicesSection translation={translation} locale={params.locale}/>
     </main>
   );
 };
@@ -33,114 +41,15 @@ export default Services;
 const ServicesSection = (
     {
         translation,
+        locale,
     }:
     {
         translation: ReturnType<typeof useTranslations>;
+        locale:string;
     }
 ) : ReactElement =>{
 
-    const services = [
-        {
-            title: "Full-Stack Web Applications",
-            description: "Build complete web applications from backend architecture to modern frontend interfaces.",
-            clearDescription: "I design and develop complete web applications from backend architecture" +
-    "to modern user interfaces. This includes database design, secure APIs," +
-    "and scalable frontend applications.",
-            techs: [
-                "Next.js","Spring Boot","Tailwind CSS"
-            ],
-            theHelp:[
-                "SaaS platforms",
-                "Internal business tools",
-                "Community or social platforms",
-                "Dashboards and admin panels",
-                "Custom web applications",
-            ],
-            serviceIncludes:[
-                "Backend API development",
-                "Database architecture",
-                "Authentication systems",
-                "Frontend application",
-                "Deployment setup"
-            ],
-
-        },
-        {
-            title: "Full-Stack Web Applications",
-            description: "Build complete web applications from backend architecture to modern frontend interfaces.",
-            clearDescription: "I design and develop complete web applications from backend architecture" +
-                "to modern user interfaces. This includes database design, secure APIs," +
-                "and scalable frontend applications.",
-            techs: [
-                "Next.js","Spring Boot","Tailwind CSS"
-            ],
-            theHelp:[
-                "SaaS platforms",
-                "Internal business tools",
-                "Community or social platforms",
-                "Dashboards and admin panels",
-                "Custom web applications",
-            ],
-            serviceIncludes:[
-                "Backend API development",
-                "Database architecture",
-                "Authentication systems",
-                "Frontend application",
-                "Deployment setup"
-            ],
-
-        },
-        {
-            title: "Full-Stack Web Applications",
-            description: "Build complete web applications from backend architecture to modern frontend interfaces.",
-            clearDescription: "I design and develop complete web applications from backend architecture" +
-                "to modern user interfaces. This includes database design, secure APIs," +
-                "and scalable frontend applications.",
-            techs: [
-                "Next.js","Spring Boot","Tailwind CSS"
-            ],
-            theHelp:[
-                "SaaS platforms",
-                "Internal business tools",
-                "Community or social platforms",
-                "Dashboards and admin panels",
-                "Custom web applications",
-            ],
-            serviceIncludes:[
-                "Backend API development",
-                "Database architecture",
-                "Authentication systems",
-                "Frontend application",
-                "Deployment setup"
-            ],
-
-        },
-        {
-            title: "Full-Stack Web Applications",
-            description: "Build complete web applications from backend architecture to modern frontend interfaces.",
-            clearDescription: "I design and develop complete web applications from backend architecture" +
-                "to modern user interfaces. This includes database design, secure APIs," +
-                "and scalable frontend applications.",
-            techs: [
-                "Next.js","Spring Boot","Tailwind CSS"
-            ],
-            theHelp:[
-                "SaaS platforms",
-                "Internal business tools",
-                "Community or social platforms",
-                "Dashboards and admin panels",
-                "Custom web applications",
-            ],
-            serviceIncludes:[
-                "Backend API development",
-                "Database architecture",
-                "Authentication systems",
-                "Frontend application",
-                "Deployment setup"
-            ],
-
-        },
-    ]
+    const services = getServices(locale);
 
     return (
         <CurvedSection className="section-grid section-padding items-center">
@@ -151,9 +60,9 @@ const ServicesSection = (
             <FadeInUpDiv className="col-span-4 md:col-span-12 section-grid ">
                 {
                     services.map((service, index) => (
-                        <Fragment key={index}>
+                        <Link href={`/services/${service.slug}`} key={index} className="col-span-4">
                             <Card
-                                className="col-span-4 cursor-pointer transition-transform transition-shadow duration-300 hover:scale-105 hover:shadow-md"
+                                className="cursor-pointer transition-transform transition-shadow duration-300 hover:scale-105 hover:shadow-md"
                                 modalId={`service_${index}`}
                             >
                                 <h3 className="card-title m-0! text-[18px] font-[600]">{service.title}</h3>
@@ -168,43 +77,7 @@ const ServicesSection = (
                                 </div>
                                 <CardAction />
                             </Card>
-                            <Modal modalId={`service_${index}`} bottomContent={
-                                <div className="w-full flex flex-row justify-center pt-4">
-                                    <Button>{translation("section1.modal.call-to-action")}</Button>
-                                </div>
-                            } >
-                                <h3 className="card-title m-0! text-[25px] font-[100]">{service.title}</h3>
-                                <p >{service.clearDescription}</p>
-                                <h4 className="font-[500] mt-4 mb-2">{translation("section1.modal.title1")}</h4>
-                                {service.theHelp.map((help, index) => (
-                                    <div className="flex flex-row gap-2 " key={index}>
-                                        <FaCheck className="opacity-30 mt-[10px]" />
-                                        <p className="m-0!" >
-                                            {help}
-                                        </p>
-                                    </div>
-
-                                ))}
-                                <h4 className="font-[500] mt-4 mb-2">{translation("section1.modal.title2")}</h4>
-                                {service.serviceIncludes.map((include, index) => (
-                                    <div className="flex flex-row gap-2 " key={index}>
-                                        <FaCheck className="opacity-30 mt-[10px]" />
-                                        <p className="m-0!" >
-                                            {include}
-                                        </p>
-                                    </div>
-                                ))}
-                                <h4 className="font-[500] mt-4 mb-2">{translation("section1.modal.title3")}</h4>
-                                {service.techs.map((tech, index) => (
-                                    <div className="flex flex-row gap-2 " key={index}>
-                                        <FaCheck className="opacity-30 mt-[10px]" />
-                                        <p className="m-0!" >
-                                            {tech}
-                                        </p>
-                                    </div>
-                                ))}
-                            </Modal>
-                        </Fragment>
+                        </Link>
                     ))
                 }
             </FadeInUpDiv>
