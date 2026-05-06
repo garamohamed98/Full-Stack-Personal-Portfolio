@@ -1,0 +1,293 @@
+{
+    "topbar":{
+        "home":"Home",
+        "about":"About Me",
+        "services":"Services",
+        "contact":"contact"
+    },
+
+    "about": {
+        "page": "About Me",
+        "salutation": "Hi, I'm",
+        "introducing-name": "Mohamed Gara",
+        "introducing-job-description": "A Software Engineer",
+        "description": "Learn more about my software engineering, technical skills, experience, and the journey that shaped me as a backend developer.",
+        "section1": {
+            "header": "About Me",
+            "description": {
+                "p1": "I’m a Backend Developer passionate about building scalable, clean, and production-ready web applications.",
+                "p2": "I enjoy transforming ideas into reliable systems that solve real-world problems. With experience in Spring Boot and Django, I focus on writing maintainable code, designing efficient database structures, and building secure APIs. I value clean architecture, performance optimization, and long-term scalability."
+            },
+            "call-to-action-1": "View my work",
+            "call-to-action-2": "Contact me"
+        },
+        "section3": {
+            "header": "Experiences",
+            "employer1": {
+                "name": "Mohmad Gara",
+                "title": "Dévelopeure logiciel"
+            },
+            "employer2": {
+                "name": "Sarah Ben Ali",
+                "title": "Cheffe de Projet"
+            },
+            "employer3": {
+                "name": "Youssef Trabelsi",
+                "title": "Designer UI/UX"
+            },
+            "employer4": {
+                "name": "Amina Khemiri",
+                "title": "Développeuse Front-End"
+            },
+            "employer5": {
+                "name": "Anis Derbel",
+                "title": "Ingénieur DevOps"
+            },
+            "employer6": {
+                "name": "Nadia Chourabi",
+                "title": "Responsable Marketing"
+            }
+        },
+        "section4":{
+            "header":"Education",
+            "education-title": "Bachelor’s in Software Engineering",
+            "description":"Discutons ensemble de la façon dont nous pouvons aider votre activité à prospérer en ligne. Contactez-nous dès aujourd’hui pour une consultation gratuite et découvrez tout ce qui est possible lorsque la créativité rencontre la stratégie.",
+            "action-button":"Contacter-nous"
+        },
+        "section5": {
+            "header": "Let's work together",
+            "description": "Whether you’re looking for a developer or need help building a project, feel free to reach out",
+            "call-to-action": "contact-me"
+        }
+    },
+    "services":{
+        "page": "Services",
+        "header": "How I Can Help You Build Your Next Project",
+        "description": "Explore the services I provide to help businesses and startups build scalable web applications, backend systems, and digital products.",
+        "section1": {
+            "header": "My Services",
+            "description": "Solutions digitales complètes pour élever votre présence d'entreprise et stimuler la croissance",
+            "modal": {
+                "title1": "What I Can Help You Build",
+                "title2": "What This Service Includes",
+                "title3": "Technologies I Use",
+                "call-to-action": "Request"
+            }
+        },
+        "section2": {
+            "title": "Services Individuels"
+        },
+        "section3": {
+            "title": "Forfaits Entreprise Complets"
+        },
+        "no-service": "No Service Are Chosen"
+    },
+    "contact":{
+        "page": "Contact",
+        "header": "Let's Work Together",
+        "description": "If you'd like to discuss a project or opportunity, feel free to send me a message.",
+        "section1":{
+            "title":"Contact details",
+            "description":"If you'd like to discuss a project, a freelance opportunity, or a job position, feel free to reach out. You can contact me by email, and I'll get back to you as soon as possible.",
+            "contact1":{
+                "title":"email",
+                "info":"garamohamed9@gmail.com"
+            },
+            "contact2":{
+                "title":"address",
+                "info":"Tunisia"
+            }
+        },
+        "section2":{
+            "title": "Write to Me"
+        },
+        "section3":{
+            "title": "Keep in Touch"
+        }
+    },
+    "service-details": {
+        "header": {
+            "call-to-action-1": "Back To Services",
+            "call-to-action-2": "Request"
+        },
+        "section1": {
+            "title": {
+                "part1": "what",
+                "part2": "this service is"
+            }
+        },
+        "section2": {
+            "title": {
+                "part1": "Turning Problems",
+                "part2": "Into Solutions"
+            },
+            "description": "Scaling a product is difficult when technical bottlenecks slow you down. I help teams ship faster by building clean, reliable solutions that are easy to maintain and ready for production.",
+            "card1-title": "problems",
+            "card2-title": "solutions"
+        },
+        "section3": {
+            "title": {
+                "part1": "Use",
+                "part2": "cases"
+            },
+            "description": "Here are the core functional modules I can build and integrate into your application:"
+        },
+        "section4": {
+            "title": "Technologies Used"
+        },
+        "section5": {
+            "title": {
+                "part1": "Development",
+                "part2": "Process"
+            }
+        }
+    },
+    "service_form": {
+        "header" : {
+            "part1" : "Tell me about ",
+            "part2" : "your project",
+            "part3" : "and I’ll get back to you within 24 hours."
+        },
+        "steps" : {
+            "step1": "Service Needed",
+            "step2": "Contact Information",
+            "step3": "Project Details",
+            "step4": "Booking",
+            "step5": "Review & Send"
+        },
+        "form": {
+            "step1": {
+                "title": "What do you need help with ?",
+                "service_needed": {
+                    "placeholder": "Service Needed",
+                    "other": "other"
+                },
+                "project_type": {
+                    "placeholder": "Project type",
+                    "startup": "Startup",
+                    "company": "Company",
+                    "personal": "Personal"
+                }
+            },
+            "step2": {
+                "title": "Contact Information",
+                "first_name": {
+                    "placeholder": "First Name*",
+                    "error": "First Name is required"
+                },
+                "last_name": {
+                    "placeholder": "Last Name*",
+                    "error": "Last Name is required"
+                },
+                "email": {
+                    "placeholder": "Email*",
+                    "error": "Valid email is required"
+                },
+                "company_name": {
+                    "placeholder": "Company Name"
+                },
+                "country": {
+                    "placeholder": "Country"
+                }
+            },
+            "step3": {
+                "title": "Tell me about your project",
+                "project_description": {
+                    "placeholder": "Project Description"
+                }
+            },
+            "step4": {
+                "title": "When you want us to meet?",
+                "booking_date":{
+                    "placeholder": "Booking date"
+                },
+                "booking_time": {
+                    "placeholder": "Booking Time"
+                }
+            },
+            "step5": {
+                "title": "Review Your Request"
+            }
+        }
+    },
+    "contact_form": {
+        "name": "name",
+        "lastName": "last name",
+        "message": "message",
+        "email": "email",
+        "phone": "phone number",
+        "callToAction": "Send"
+    },
+    "footer": {
+        "section1": {
+            "title": "Quick links"
+        },
+        "section2": {
+            "title" : "Contact me",
+            "email" : "email",
+            "address": "address"
+        },
+        "section3": {
+            "title" : "Follow me",
+            "github" : "github",
+            "LinkedIn": "LinkedIn"
+        },
+        "section4":{
+            "title": "Write directly"
+        }
+    },
+    "ui":{
+        "date_picker": {
+            "date_selected": "DateSelected"
+        }
+    },
+    "routes": {
+        "home": "Home",
+        "about_me": "About Me",
+        "services": "Services",
+        "contact": "Contact"
+    },
+    "service_packages":{
+        "page": "service packages",
+        "section1": {
+            "title": "Production & Montage Vidéo",
+            "description":"Donnez vie à votre marque avec des vidéos captivantes !\nCe que nous faisons pour vous :\nCréation de vidéos promotionnelles mettant en valeur votre entreprise\nProduction de témoignages clients\nCaptation de coulisses et contenus exclusifs pour les réseaux sociaux\nConception de vidéos explicatives animées\nMontage du contenu brut pour des vidéos professionnelles et percutantes\nOptimisation des vidéos pour chaque plateforme (Instagram Reels, TikTok, YouTube, Facebook)\nIdéal pour :\nRestaurants souhaitant montrer la préparation des plats et l’ambiance\nBoutiques et commerces mettant en avant les caractéristiques et avantages des produits\nPrestataires de services expliquant leurs processus et expertises\nToute entreprise cherchant à augmenter l’engagement et la portée de sa communication\nCe qui est inclus :\nTournage vidéo professionnel sur site\nMontage complet avec musique et graphismes\nVersions adaptées à chaque plateforme sociale\nOptimisation des miniatures et titres\nRéférencement vidéo pour YouTube et réseaux sociaux\nLivraison des rushes pour vos archives"
+        }
+    },
+    "package_form": {
+        "page": "package form"
+    },
+    "pack_order_form": {
+        "title": "Demander",
+        "group1": {
+            "title": "Informations sur l’Entreprise"
+        },
+        "group2": {
+            "title": "Informations sur le Contact"
+        },
+        "group3": {
+            "title": "Détails du Projet",
+            "group": {
+                "title": "Plateformes / canaux privilégiés :",
+                "label1": "Facebook",
+                "label2": "Instagram",
+                "label3": "Linkedin",
+                "label4": "Tiktok",
+                "label5": "Youtube",
+                "label6": "Site web",
+                "label7": "Autre"
+            }
+        },
+        "group4":{
+            "title": "Délais"
+        },
+        "group5": {
+            "title": "Notes / Exigences Supplémentaires"
+        }
+    },
+    "form-success": {
+        "page": "success",
+        "header": "Votre demande a bien été envoyer",
+        "description": "Notre équipe va l’analyser et vous contactera par téléphone dans les 24 à 48 heures afin de confirmer les détails de votre demande.\u2028En attendant, n’hésitez pas à consulter nos services ou à nous joindre directement à : \nemail: garamohamed9@gmail.com\ntéléphone: 216 53 447 620"
+    }
+}

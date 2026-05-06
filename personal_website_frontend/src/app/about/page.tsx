@@ -1,0 +1,340 @@
+import CurvedSection from "@/components/Sections/CurvedSection";
+import LinkButton from "@/components/ui/LinkButton";
+import HeroSection from "@/components/Sections/HeroSection";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import React, {Fragment, ReactElement} from "react";
+import Button from "@/components/ui/Button";
+import { BiLogoSpringBoot } from "react-icons/bi";
+import { RiNextjsFill } from "react-icons/ri";
+import { DiDjango } from "react-icons/di";
+import { RiTailwindCssFill } from "react-icons/ri";
+import { DiPostgresql } from "react-icons/di";
+import StarsBackground from "@/components/ui/StarsBackground";
+import FadeInUpDiv from "@/components/ui/FadeInUpDiv";
+import FadeInUpH2 from "@/components/ui/FadeInUpH2";
+import Card from "@/components/ui/Card";
+import Avatar from "@/components/ui/Avatar";
+import CardAction from "@/components/ui/CardAction";
+import Badge from "@/components/ui/Badge";
+import Modal from "@/components/ui/Modal";
+import { TbPointFilled } from "react-icons/tb";
+import { RiGraduationCapFill } from "react-icons/ri";
+
+
+
+
+const About = () => {
+  const translation = useTranslations("about");
+
+  return (
+    <main>
+        <IntroductionSection
+            translation={translation}
+        />
+        <AboutMeSection
+            translation={translation}
+        />
+        <SkillsSection />
+        <ExperiencesSection
+            translation={translation}
+        />
+        <EducationSection
+            translation={translation}
+        />
+        <CallToActionSection
+            translation={translation}
+        />
+    </main>
+  );
+};
+
+export default About;
+
+const IntroductionSection = (
+    {
+        translation,
+    }:{
+        translation: ReturnType<typeof useTranslations>;
+    }
+): ReactElement =>{
+    return(
+        <HeroSection page={translation("page")} className="flex flex-col text-center items-center animate-fadeIn gap-10 pt-40! pb-50! md:pb-35! md:pt-60! ">
+            <h1 className="animate-fadeUp flex flex-col md:flex-row gap-10 md:gap-4 md:font-bold! leading-none text-[4rem] md:text-[5rem]!">
+                <span>{translation("salutation")}</span>
+                <span className="text-primary">{translation("introducing-name")}</span>
+            </h1>
+            <p className="text-text-inverse font-[400]! opacity-100! text-[1.5rem]! mb-0! animate-fadeUp">{translation("introducing-job-description")}</p>
+            <div className="w-full h-[1.5px] bg-base-200 animate-grow opacity-10!" />
+            <p className="opacity-100 text-center  font-[400]! animate-fadeDown">
+                {translation("description")}
+            </p>
+        </HeroSection>
+    )
+}
+
+
+
+const AboutMeSection = (
+    {
+        translation,
+    }: {
+        translation: ReturnType<typeof useTranslations>;
+    }
+): ReactElement => {
+    return (
+        <CurvedSection className="section-grid section-padding items-center ">
+            <FadeInUpDiv className="flex flex-col text-center md:text-left col-span-4 md:col-span-6 gap-5 ">
+                <h2 className="text-center md:text-left">
+                    <span className="text-black">{translation("section1.header").split(' ')[0] + " "}</span>
+                    <span className="text-primary">{translation("section1.header").split(' ')[1]}</span>
+                </h2>
+                <div className="block md:hidden ">
+                    <Image
+                        width={750}
+                        height={500}
+                        src="/images/space-programming.svg"
+                        alt="space programming image"
+                    />
+                </div>
+                <div>
+                    <p>{translation("section1.description.p1")}</p>
+                    <p>{translation("section1.description.p2")}</p>
+                </div>
+                <div className="flex flex-row gap-8 animate-fadeIn justify-center md:justify-start">
+                    <Button className="btn-outline w-32">{translation("section1.call-to-action-1")}</Button>
+                    <Button className="w-32">{translation("section1.call-to-action-2")}</Button>
+                </div>
+            </FadeInUpDiv>
+            <FadeInUpDiv className="md:col-span-6 hidden md:block">
+                <Image
+                    width={750}
+                    height={500}
+                    src="/images/space-programming.svg"
+                    alt="space programming image"
+
+                />
+            </FadeInUpDiv>
+        </CurvedSection>
+    );
+};
+
+const SkillsSection = ()=>{
+
+    const techs = [
+        {"name": "Spring Boot","icon":BiLogoSpringBoot,},
+        {"name": "Next.js","icon":RiNextjsFill},
+        {"name": "Django","icon":DiDjango},
+        {"name": "Tailwind CSS","icon":RiTailwindCssFill},
+        {"name": "Postgresql","icon":DiPostgresql}
+    ]
+
+    return(
+        <div className="section-grid section-padding bg-base-200 ">
+            <FadeInUpDiv className="col-span-4 md:col-span-12 relative overflow-hidden center-elements rounded-[20px] ">
+                <StarsBackground className="absolute inset-0 w-full h-full" />
+                <div className="py-4 z-10 px-10 md:px-20 w-full md:w-fit rounded-[20px] flex flex-wrap md:flex-row gap-10 md:gap-20" >
+                    {techs.map((Tech, index) => {
+                        return (
+                            <div key={index} className="flex flex-col items-center justify-center group gap-2 md:pt-10" >
+                                <Tech.icon color="var(--white)"  className="transition-transform duration-300 group-hover:scale-125" size={60}/>
+                                <span className="text-text-inverse opacity-100 md:opacity-0 transition-opacity duration-300 group-hover:opacity-100">{Tech.name}</span>
+                            </div>
+                        )
+                    })}
+                </div>
+            </FadeInUpDiv>
+        </div>
+
+    )
+}
+
+
+const ExperiencesSection = (
+    {
+        translation,
+    }: {
+        translation: ReturnType<typeof useTranslations>;
+    }
+) =>{
+
+    const experiences = [
+        {
+            companyImage:{
+                src:"/logos/omnilink-logo.png",
+                alt:"omnilink-logo.png",
+                width: 52,
+                height:45,
+            },
+            workTitle:"Software Engineer",
+            companyName:"omnilink",
+            location:"tunisia",
+            workMode:"on site",
+            dateFrom:new Date("2023-11-12"),
+            dateTo:new Date("2024-11-12"),
+            bulletPoints:[
+                "Worked in an agile team collaborating in retrospective ",
+                "Understanding user stories and designing interfaces based on the requirements using figma",
+                "Building components a frontend prototype interface using React and Material UI",
+            ],
+            skills:[
+                "Next.js","Spring Boot","Tailwind CSS"
+            ]
+        },
+        {
+            companyImage:{
+                src:"/logos/omnilink-logo.png",
+                alt:"omnilink-logo.png",
+                width: 52,
+                height:45,
+            },
+            workTitle:"Software Engineer",
+            companyName:"omnilink",
+            location:"tunisia",
+            workMode:"on site",
+            dateFrom:new Date("2023-11-12"),
+            dateTo:new Date("2024-11-12"),
+            bulletPoints:[
+                "Worked in an agile team collaborating in retrospective ",
+                "Understanding user stories and designing interfaces based on the requirements using figma",
+                "Building components a frontend prototype interface using React and Material UI",
+            ],
+            skills:[
+                "Next.js","Spring Boot","Tailwind CSS"
+            ]
+        },
+    ]
+
+    const formatDateExperience = (dateFrom: Date, dateTo:Date): string => {
+        const dateFromFormated  = dateFrom.toLocaleString("en-US", { month: "short", year: "numeric" });
+        const dateToFormated = dateTo.toLocaleString("en-US", { month: "short", year: "numeric" })
+        const monthsBetween =  (dateTo.getFullYear() - dateFrom.getFullYear()) * 12 +( dateTo.getMonth() - dateFrom.getMonth()) + 1; // +1 to include start month
+        return `${dateFromFormated} - ${dateToFormated} . ${monthsBetween} mos`;
+    }
+
+    return(
+        <section className="section-grid section-padding ">
+            <FadeInUpH2 className="col-span-4 md:col-span-12 text-[3rem] font-[700] text-center md:text-left">{translation("section3.header")}</FadeInUpH2>
+            <FadeInUpDiv className="section-grid col-span-4 md:col-span-12">
+                {experiences.map((experience, index) => {
+                    return (
+                        <Fragment key={index}>
+                            <Card
+                                className="col-span-4 cursor-pointer transition-transform transition-shadow duration-300 hover:scale-105 hover:shadow-md"
+                                modalId={`experience_${index}`}
+                                bodyClassName="flex flex-col gap-3"
+                            >
+                                <div className="flex flex-row items-start gap-4">
+                                    <Avatar
+                                        avatarSize={60}
+                                        imageSrc={experience.companyImage.src}
+                                        imageAlt={experience.companyImage.alt}
+                                        imageWidth={experience.companyImage.width}
+                                        imageHeight={experience.companyImage.height}
+                                    />
+                                    <div className="flex flex-col items-left gap-0 p-0 m-0 ">
+                                        <h3 className="card-title m-0! text-[18 px] font-[600]">{experience.workTitle}</h3>
+                                        <p className="text-primary p-0 m-0 opacity-100">@{experience.companyName}</p>
+                                        <p className="m-0! leading-normal!">{formatDateExperience(experience.dateFrom,experience.dateTo)}</p>
+                                        <p className="m-0! leading-normal!">{`${experience.location} - ${experience.workMode}`}</p>
+                                    </div>
+                                </div>
+                                <hr className="opacity-10"/>
+                                <div className="flex flex-wrap gap-2">
+                                    {experience.skills.map((skill, index) => {
+                                        return <Badge key={index}>{skill}</Badge>
+                                    })}
+                                </div>
+                                <CardAction />
+                            </Card>
+                            <Modal modalId={`experience_${index}`} bodyClassName="section-grid" >
+                                <div className="col-span-4 flex flex-col items-center justify-center">
+                                    <Avatar
+                                        avatarSize={80}
+                                        imageSrc={experience.companyImage.src}
+                                        imageAlt={experience.companyImage.alt}
+                                        imageWidth={experience.companyImage.width}
+                                        imageHeight={experience.companyImage.height}
+                                    />
+                                </div>
+                                <div className="col-span-8 flex flex-col items-left gap-0 p-0 m-0 ">
+                                    <h3 className="card-title m-0! text-[25px] font-[100]">{experience.workTitle}</h3>
+                                    <p className="text-primary p-0 m-0 opacity-100">@{experience.companyName}</p>
+                                    <p className="m-0! leading-normal!">{formatDateExperience(experience.dateFrom,experience.dateTo)}</p>
+                                    <p className="m-0! leading-normal!">{`${experience.location} - ${experience.workMode}`}</p>
+                                </div>
+                                <hr  className="col-span-12 opacity-10 " />
+                                <div className="col-span-12 flex flex-col items-left">
+                                    {experience.bulletPoints.map((bulletPoint, index) => {
+                                        return (
+                                            <div key={index} className="flex flex-row gap-1 items-start">
+                                                <div>
+                                                    <TbPointFilled size={13} className="mt-[11px] opacity-30"/>
+                                                </div>
+                                                <p className="p-0 m-0 opacity-100">{bulletPoint}</p>
+                                            </div>
+                                        )
+                                    })}
+                                </div>
+                                <hr  className="col-span-12 opacity-10 " />
+                                <div className="col-span-12 flex flex-wrap gap-2">
+                                    {experience.skills.map((skill, index) => {
+                                        return <Badge key={index}>{skill}</Badge>
+                                    })}
+                                </div>
+                            </Modal>
+                        </Fragment>
+                    )
+                })}
+            </FadeInUpDiv>
+
+        </section>
+    )
+}
+
+const EducationSection = (
+    {
+        translation
+    }:{
+        translation: ReturnType<typeof useTranslations>;
+    }
+) : ReactElement=>{
+    return(
+        <section className="section-padding section-grid bg-slate-50">
+            <FadeInUpH2 className="col-span-4 md:col-span-12 text-[3rem] font-[700] text-center md:text-left">
+                {translation("section4.header")}
+            </FadeInUpH2>
+            <FadeInUpDiv className="col-span-4 md:col-span-12 flex flex-col items-center justify-center text-center">
+                <Card className="w-fit!" bodyClassName="flex flex-col items-center jutify-center gap-2">
+                    <RiGraduationCapFill size={60} className="text-primary" />
+                    <h3 className="">Bachelor’s in Software Engineering</h3>
+                    <p className=" m-0! leading-normal!">Higher Institute of Computer Science of Mahdia</p>
+                    <p className=" m-0! leading-normal! text-primary opacity-100!">Graduated 2024 - 2025</p>
+                </Card>
+            </FadeInUpDiv>
+        </section>
+    )
+}
+
+const CallToActionSection = (
+    {
+        translation
+    }:{
+        translation: ReturnType<typeof useTranslations>;
+    }
+):ReactElement =>{
+    return(
+        <section className="section-grid section-padding">
+            <FadeInUpDiv className="col-span-4 md:col-span-12 relative overflow-hidden center-elements p-8 md:p-30 rounded-[50px] text-white">
+                <StarsBackground className="absolute inset-0 w-full h-full" />
+                <h2 className="z-10">{translation("section5.header")}</h2>
+                <p className="font-[100] opacity-100 z-10">
+                    {translation("section5.description")}
+                </p>
+                <div className="flex justify-center z-10">
+                    <LinkButton href="/contact">{translation("section5.call-to-action")}</LinkButton>
+                </div>
+            </FadeInUpDiv>
+        </section>
+    )
+}
