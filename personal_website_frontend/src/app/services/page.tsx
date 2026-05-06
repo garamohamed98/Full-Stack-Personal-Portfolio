@@ -7,9 +7,6 @@ import FadeInUpH2 from "@/components/ui/FadeInUpH2";
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import CardAction from "@/components/ui/CardAction";
-import Modal from "@/components/ui/Modal";
-import Button from "@/components/ui/Button";
-import { FaCheck } from "react-icons/fa6";
 import Link from "next/link";
 import {getServices} from "@/data/services";
 

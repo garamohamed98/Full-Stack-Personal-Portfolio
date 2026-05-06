@@ -9,6 +9,7 @@ import { RxCross2 } from "react-icons/rx";
 import Avatar from "@/components/ui/Avatar";
 import { useLenis } from "lenis/react";
 import Link from "next/link";
+import {Routes} from "@/lib/routes";
 
 const NavItems = ({
                     onItemClick,
@@ -17,12 +18,6 @@ const NavItems = ({
 }): React.ReactElement => {
   const pathname = usePathname();
   const t = useTranslations("topbar");
-  const items = [
-    { id: 1, href: "/", label: "home" },
-    { id: 2, href: "/about", label: "about" },
-    { id: 3, href: "/services", label: "services" },
-    { id: 4, href: "/contact", label: "contact" },
-  ];
 
   const handleOnClick = (event: MouseEvent<HTMLAnchorElement>): void => {
     onItemClick?.();
@@ -30,11 +25,11 @@ const NavItems = ({
 
   return (
       <>
-        {items.map((item) => {
+        {Routes.map((item,index) => {
           const isActive = pathname === item.href;
 
           return (
-              <li key={item.id}>
+              <li key={index}>
                 <Link
                     href={item.href}
                     className={

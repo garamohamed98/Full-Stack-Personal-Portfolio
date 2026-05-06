@@ -3,7 +3,8 @@
         "home":"Home",
         "about":"About Me",
         "services":"Services",
-        "contact":"contact"
+        "projects": "Projects",
+        "contact":"Contact"
     },
 
     "about": {
@@ -60,27 +61,21 @@
             "call-to-action": "contact-me"
         }
     },
+    "projects": {
+        "page": "Projects",
+        "header": "Projects I’ve Brought to Life",
+        "description": "From idea to deployment, these projects showcase how I turn concepts into working products using modern technologies and solid engineering practices.",
+        "section1": {
+            "header": "My Projects"
+        }
+    },
     "services":{
         "page": "Services",
         "header": "How I Can Help You Build Your Next Project",
         "description": "Explore the services I provide to help businesses and startups build scalable web applications, backend systems, and digital products.",
         "section1": {
-            "header": "My Services",
-            "description": "Solutions digitales complètes pour élever votre présence d'entreprise et stimuler la croissance",
-            "modal": {
-                "title1": "What I Can Help You Build",
-                "title2": "What This Service Includes",
-                "title3": "Technologies I Use",
-                "call-to-action": "Request"
-            }
-        },
-        "section2": {
-            "title": "Services Individuels"
-        },
-        "section3": {
-            "title": "Forfaits Entreprise Complets"
-        },
-        "no-service": "No Service Are Chosen"
+            "header": "My Services"
+        }
     },
     "contact":{
         "page": "Contact",
