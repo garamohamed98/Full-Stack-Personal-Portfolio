@@ -6,342 +6,397 @@ export const services_en: serviceType[] = [
         id: 1,
         slug: "full-stack-web-applications",
         title: "Full-Stack Web Applications",
-        description:
-            "Build complete web applications from backend architecture to modern frontend interfaces.",
+        description: "Delivering high-impact, production-ready features through collaborative engineering.",
         clearDescription:
-        "Full-stack web application development means building the entire web application from start to finish. This includes everything users see and interact with on the website (the interface and user experience), as well as the systems behind the scenes that make the application work, such as the server, database, and application logic. I develop both parts together to ensure the application is reliable, secure, and easy to maintain. Whether you need a custom dashboard, a platform for managing users and data, or a complete online product, I can design and build a complete solution that works smoothly and can grow as your business grows.\n",
-        problems:[
-            "No centralized system to manage business data",
-            "Manual work slowing down daily operations",
-            "No online platform for customers or users",
-            "Difficult to scale business processes",
-            "Lack of automation and integrations"
+            "Are you searching for an engineer who can take a task from the backlog and own it from the database to the UI? I specialize in bridging the gap between frontend and backend, reducing the 'hand-off' friction that slows teams down. I focus on writing clean, documented code that fits into your existing architecture, ensuring that the features I build today don't become the technical debt of tomorrow.",
+        problems: [
+            "Your development velocity has slowed down because your team is missing a versatile 'all-rounder'.",
+            "You have a growing backlog of high-priority features but not enough hands to ship them.",
+            "Your codebase has become difficult to maintain, making every new update risky and slow.",
+            "There is a constant bottleneck between your UI and API development cycles.",
+            "You need an engineer who can jump into an existing stack and be productive from day one.",
         ],
-        solutions:[
-            "Custom full-stack web applications built for your business",
-            "Centralized dashboards to manage everything in one place",
-            "Automation of repetitive tasks and workflows",
-            "Secure backend systems with databases and APIs",
-            "Scalable architecture that grows with your business",
-            "Clean, responsive frontend interfaces for users"
+        solutions: [
+            "Full-stack ownership of features, reducing the need for constant cross-team coordination.",
+            "Clean, modular implementation (SOLID) that integrates seamlessly with your current codebase.",
+            "Fast, responsive frontends built to match high-fidelity designs with technical precision.",
+            "Scalable backend logic that handles business requirements with security and stability.",
+            "Self-documented code that any member of your engineering team can easily pick up.",
         ],
-        useCases:[
+        useCases: [
             {
-                title:"E-commerce Platforms",
-                icon:"cart",
-                description:"Complete online stores with product management, shopping cart, secure checkout, and admin dashboard to manage orders and inventory."
+                title: "End-to-End Feature Implementation",
+                icon: "package",
+                description: "Translating business requirements into functional modules, owning the logic from the database schema to the final UI components.",
             },
             {
-                title:"Business Dashboards",
-                icon:"dashboard",
-                description:"Custom dashboards to visualize data, track performance, and manage business operations in real time with clear analytics and insights."
+                title: "AI Implementation & Integration",
+                icon: "brain",
+                description: "Enhancing applications with AI capabilities, including LLM integration (OpenAI/Gemini), automated content processing, and intelligent data analysis.",
             },
             {
-                title:"Booking & Appointment Systems",
-                icon:"calendar",
-                description:"Automated scheduling platforms for services, allowing users to book, manage, and track appointments easily."
+                title: "Authentication & Identity Management",
+                icon: "shield",
+                description: "Implementing secure user flows, including JWT/OAuth2 authentication, role-based access control (RBAC), and multi-factor security.",
             },
             {
-                title:"Customer Management Systems (CRM)",
-                icon:"users",
-                description:"Tools to manage customers, leads, and interactions in one place to improve organization and sales efficiency."
+                title: "Third-Party & API Orchestration",
+                icon: "terminal",
+                description: "Connecting platforms with external services like Stripe for payments, AWS for storage, or custom RESTful integrations.",
             },
             {
-                title:"Internal Business Tools",
-                icon:"tool",
-                description:"Custom systems that replace spreadsheets and manual processes with automated workflows tailored to your business needs."
+                title: "System Optimization & Refactoring",
+                icon: "code-2",
+                description: "Modernizing legacy codebases and optimizing database queries to improve performance and ensure long-term scalability.",
             },
             {
-                title:"Authentication & User Management Systems",
-                icon:"shield",
-                description:"Secure login systems with roles, permissions, and user profiles for platforms that require controlled access."
+                title: "Database Architecture & Optimization",
+                icon: "database",
+                description: "Designing scalable relational schemas (PostgreSQL) and optimizing complex queries to ensure data integrity and high-speed performance.",
             },
             {
-                title:"SaaS & Web Platforms",
-                icon:"cloud",
-                description:"Scalable web applications where users can register, use features online, and manage their accounts through a subscription-based model."
-            },
-        ],
-        techsUsed:[
-            {
-            title: "Next.js",
-            icon: "nextdotjs"
-            },
-            {
-                title: "Spring",
-                icon:"spring"
-            },
-            {
-                title:"Django",
-                icon: "django"
-            },
-            {
-                title: "CSS",
-                icon: "css"
-            },
-            {
-                title: "HTML",
-                icon: "html"
-            },
-            {
-                title:"Typescript",
-                icon:"typescript"
-            },
-            {
-                title:"JavaScript",
-                icon:"javascript"
-            }
-           ],
-        developmentProcesses:[
-            {
-                title:"Discovery & Requirements",
-                description:"We start by understanding your business, goals, and technical needs. This includes defining the core features, user roles, and the overall scope of the web application."
-            },
-            {
-                title:"Planning & Architecture",
-                description:"Next, we design the structure of the application, including the system architecture, database models, and API structure to ensure the platform is scalable and efficient."
-            },
-            {
-                title:"UI & Frontend Development",
-                description:"We build a clean, responsive user interface that provides a smooth experience across devices, ensuring users can interact with the platform easily."
-            },
-            {
-                title:"Backend Development",
-                description:"The server-side logic, APIs, and database systems are implemented to power the application, handle data securely, and manage all business processes."
-            },
-            {
-                title:"Testing & Optimization",
-                description:"Before launch, the application is tested for performance, security, and reliability to ensure everything works smoothly."
-            },
-            {
-                title:"Deployment & Launch",
-                description:"Finally, the web application is deployed to a production environment, making it accessible to users while ensuring stability and scalability."
+                title: "DevOps & Cloud Deployment",
+                icon: "cloud-upload",
+                description: "Managing the full deployment lifecycle using Docker containerization and CI/CD pipelines to ensure seamless, automated releases to the cloud.",
             },
         ],
-        theHelp: [
-            "SaaS platforms",
-            "Internal business tools",
-            "Community or social platforms",
-            "Dashboards and admin panels",
-            "Custom web applications",
+        techsUsed: [
+            { title: "Next.js", icon: "nextdotjs" },
+            { title: "Spring Boot", icon: "spring" },
+            { title: "Django", icon: "django" },
+            { title: "TypeScript", icon: "typescript" },
+            { title: "JavaScript", icon: "javascript" },
+            { title: "PostgreSQL", icon: "postgresql" },
+            { title: "Docker", icon: "docker" },
+            { title: "Git", icon: "git" },
+            {title: "Figma", icon: "figma" },
         ],
-        serviceIncludes: [
-            "Backend API development",
-            "Database architecture",
-            "Authentication systems",
-            "Frontend application",
-            "Deployment setup",
+        developmentProcesses: [
+            {
+                title: "1. Vision Alignment & Backlog Refinement",
+                description:
+                    "Defining or redefining the project vision through collaborative planning. Requirements are broken down into a prioritized backlog of user stories to ensure every cycle focuses on high-impact objectives.",
+            },
+            {
+                title: "2. Technical Design & Architecture",
+                description:
+                    "Architecting the technical solution by designing database schemas, defining API contracts, and mapping UI flows. This establishes a scalable foundation and technical agreement before development begins.",
+            },
+            {
+                title: "3. Iterative Full-Stack Development",
+                description:
+                    "Implementing features in 'vertical slices' by developing frontend and backend components in tandem. This approach delivers functional, testable software early and often throughout the cycle.",
+            },
+            {
+                title: "4. Continuous Integration & Deployment",
+                description:
+                    "Automating code verification and production releases using Docker and CI/CD pipelines. This ensures a reliable release rhythm with minimal risk and eliminates manual deployment overhead.",
+            },
+            {
+                title: "5. Sprint Review & Feedback Loop",
+                description:
+                    "Analyzing iteration results and gathering stakeholder feedback. These insights are funneled directly back into the refinement stage, closing the loop for continuous product growth and evolution.",
+            },
         ],
-        techs: ["Next.js", "Spring Boot", "PostgreSQL", "Tailwind CSS", "Docker"],
+        techs: ["Next.js", "Spring Boot","Django","Java","Python", "PostgreSQL","HTML","Typescript","javascript", "Tailwind CSS", "Docker"],
     },
     {
         id: 2,
-        slug: "saas-application-development",
-        title: "SaaS Application Development",
-        description:
-            "Build subscription-based software products with multi-tenancy, billing, and user management.",
+        slug: "frontend-development",
+        title: "Frontend Development",
+        description: "Building high-performance, responsive user interfaces with technical precision.",
         clearDescription:
-            "I build production-ready SaaS platforms from the ground up. This includes subscription billing, tenant isolation, user onboarding, and the admin dashboards you need to manage your product and customers.",
-        problems:[],
-        solutions:[],
-        useCases:[],
-        techsUsed:[],
-        developmentProcesses:[],
-        theHelp: [
-            "Subscription-based web products",
-            "B2B software for multiple clients",
-            "White-label platforms",
-            "Monetized indie tools",
-            "Multi-tenant applications",
+            "Are you looking for an engineer who can bridge the gap between design and implementation? I specialize in building fast, accessible, and responsive interfaces that match your high-fidelity mockups exactly. I focus on writing clean, modular UI code that integrates seamlessly with your APIs, ensuring your users have a smooth experience on every device.",
+        problems: [
+            "Your backend team is shipping APIs, but you're missing a frontend engineer to actually build the features.",
+            "Your frontend development has become a bottleneck, leaving your backend team waiting with nothing to connect to.",
+            "Designs are sitting in Figma because you don't have the hands to turn them into functional code.",
+            "You have a great product, but the UI feels unpolished and 'broken' on mobile devices.",
+            "You need a frontend specialist who can jump into your React or Next.js stack and start shipping today.",
         ],
-        serviceIncludes: [
-            "Multi-tenant architecture",
-            "Subscription and billing integration",
-            "User onboarding and account management",
-            "Admin and analytics dashboard",
-            "Email notifications",
-            "Scalable deployment setup",
+        solutions: [
+            "Pixel-perfect implementation of designs using modern frameworks like React and Next.js.",
+            "Mobile-first, responsive development that ensures visual consistency across all screen sizes.",
+            "Component-driven architecture (atomic design) to promote reusability and speed up development.",
+            "Optimization for Core Web Vitals to improve performance, SEO, and user retention.",
+            "Clean state management logic that connects efficiently to your existing backend APIs.",
         ],
-        techs: ["Next.js", "Spring Boot", "PostgreSQL", "Redux", "Docker", "REST API"],
+        useCases: [
+            {
+                title: "Dynamic Web Applications",
+                icon: "layout",
+                description: "Building complex, interactive interfaces ranging from data dashboards to feature-rich SaaS platforms.",
+            },
+            {
+                title: "Design System Implementation",
+                icon: "palette",
+                description: "Translating brand identities into libraries of reusable UI components to ensure consistency across the entire product.",
+            },
+            {
+                title: "E-commerce & Landing Pages",
+                icon: "shopping-cart",
+                description: "Developing high-conversion, SEO-optimized pages that provide a seamless shopping or onboarding experience.",
+            },
+            {
+                title: "Performance & SEO Optimization",
+                icon: "zap",
+                description: "Improving load times and accessibility to ensure your application is fast, searchable, and inclusive.",
+            },
+        ],
+        techsUsed: [
+            { title: "Next.js", icon: "nextdotjs" },
+            { title: "React", icon: "react" },
+            { title: "TypeScript", icon: "typescript" },
+            { title: "Tailwind CSS", icon: "tailwindcss" },
+            { title: "Redux", icon: "redux" },
+            { title: "Figma", icon: "figma" },
+        ],
+        developmentProcesses: [
+            {
+                title: "1. Vision Alignment & Backlog Refinement",
+                description: "Defining or redefining the UI vision through collaborative planning. Requirements are broken down into a prioritized backlog of user stories to ensure the focus remains on high-impact visual features.",
+            },
+            {
+                title: "2. Technical Design & Architecture",
+                description: "Architecting the frontend solution by mapping component structures, state logic, and UI flows. This ensures a scalable foundation before the first line of code is written.",
+            },
+            {
+                title: "3. Iterative Frontend Development",
+                description: "Implementing UI features in small, functional increments. By focusing on modular components, I deliver testable visual software early and often throughout the cycle.",
+            },
+            {
+                title: "4. Continuous Integration & Deployment",
+                description: "Automating code verification and production releases using modern CI/CD pipelines. This ensures a reliable release rhythm that maintains visual stability without manual overhead.",
+            },
+            {
+                title: "5. Sprint Review & Feedback Loop",
+                description: "Analyzing the UI results and gathering stakeholder feedback. These insights are funneled directly back into Step 1 to refine the next iteration, closing the loop for continuous product growth.",
+            },
+        ],
+        techs: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Redux Toolkit", "React Query", "Framer Motion"],
     },
     {
         id: 3,
-        slug:"e-commerce-store-development",
-        title: "E-Commerce Store Development",
-        description:
-            "Build fast, modern online stores with product management, cart, payments, and an admin panel.",
+        slug: "backend-api-engineering",
+        title: "Backend & API Engineering",
+        description: "Architecting secure, scalable server-side logic and robust API ecosystems.",
         clearDescription:
-            "I design and develop complete e-commerce experiences tailored to your brand. From product catalogs and checkout flows to order management and payment integrations, I deliver everything you need to start selling online.",
-        problems:[],
-        solutions:[],
-        useCases:[],
-        techsUsed:[],
-        developmentProcesses:[],
-        theHelp: [
-            "Online stores for physical or digital products",
-            "Custom storefronts beyond generic templates",
-            "Multi-vendor marketplaces",
-            "Businesses migrating from outdated platforms",
-            "Brands needing a unique shopping experience",
+            "Do you need a stable, secure backbone for your application that can handle high traffic? I specialize in building robust APIs and server-side logic that stay performant under pressure. I focus on clean architecture and data integrity, ensuring that your backend is documented, scalable, and easy for frontend teams to integrate with.",
+        problems: [
+            "Your frontend team is ready to build, but you're missing a backend engineer to design the APIs.",
+            "Your system is a 'black box'—features are delayed because nobody owns the server-side logic.",
+            "You have a growing list of business requirements but no one to translate them into secure database logic.",
+            "Your frontend developers are wasting time hard-coding data because the backend isn't ready.",
+            "You need a backend engineer who can jump into an existing Spring Boot or Django stack immediately.",
         ],
-        serviceIncludes: [
-            "Product catalog and inventory management",
-            "Shopping cart and checkout flow",
-            "Payment gateway integration",
-            "Order tracking and customer accounts",
-            "Admin dashboard",
-            "SEO and performance optimization",
+        solutions: [
+            "High-performance API development using enterprise-grade frameworks like Spring Boot or Django.",
+            "Secure identity management using OAuth2 and JWT to protect your data and user privacy.",
+            "Standardized API contracts (OpenAPI/Swagger) that allow frontend teams to work without friction.",
+            "Optimized server-side logic designed for high concurrency and system stability.",
+            "Clean, testable code following SOLID principles for long-term maintainability.",
         ],
-        techs: ["Next.js", "React", "PostgreSQL", "REST API", "Tailwind CSS", "Docker"],
+        useCases: [
+            {
+                title: "Core Feature Implementation",
+                icon: "package",
+                description: "Developing modular business logic and robust service layers to power your application's core functionality.",
+            },
+            {
+                title: "Authentication & Identity Management",
+                icon: "shield",
+                description: "Implementing secure user authentication flows, role-based access control (RBAC), and multi-factor security protocols.",
+            },
+            {
+                title: "AI Implementation & Integration",
+                icon: "brain",
+                description: "Integrating intelligent capabilities like Large Language Models (LLMs), automated data processing, and predictive analysis into your backend.",
+            },
+            {
+                title: "Third-Party & API Orchestration",
+                icon: "terminal",
+                description: "Connecting your platform with essential external services like Stripe for payments, AWS for storage, or custom RESTful integrations.",
+            },
+            {
+                title: "Real-time Data Processing",
+                icon: "refresh-cw",
+                description: "Building live systems using WebSockets or message queues for instant updates, notifications, and high-volume data handling.",
+            },
+            {
+                title: "Search & Filtering Systems",
+                icon: "search",
+                description: "Designing advanced search algorithms and filtering logic to help users find information quickly across large datasets.",
+            },
+        ],
+        techsUsed: [
+            { title: "Spring Boot", icon: "spring" },
+            { title: "Django", icon: "django" },
+            { title: "PostgreSQL", icon: "postgresql" },
+            { title: "Java", icon: "java" },
+            { title: "Python", icon: "python" },
+            { title: "Docker", icon: "docker" },
+        ],
+        developmentProcesses: [
+            {
+                title: "1. Vision Alignment & Backlog Refinement",
+                description: "Defining or redefining the backend vision through collaborative planning. We break down complex logic into a prioritized backlog to ensure the focus remains on the most critical data flows.",
+            },
+            {
+                title: "2. Technical Design & Architecture",
+                description: "Architecting the technical solution by designing database schemas and defining API contracts. This establishes a scalable foundation and technical agreement before development begins.",
+            },
+            {
+                title: "3. Iterative Backend Development",
+                description: "Implementing server-side logic in small, modular increments. I deliver functional API endpoints that can be reviewed and tested early in the cycle.",
+            },
+            {
+                title: "4. Continuous Integration & Deployment",
+                description: "Automating code verification and production releases using Docker and CI/CD pipelines. This ensures a reliable release rhythm that maintains system stability.",
+            },
+            {
+                title: "5. Sprint Review & Feedback Loop",
+                description: "Analyzing the backend performance and gathering stakeholder feedback. These insights are funneled directly back into Step 1 to refine the next iteration.",
+            },
+        ],
+        techs: ["Spring Boot", "Django", "PostgreSQL", "Java", "Python", "GraphQL", "Redis", "Docker"],
     },
     {
         id: 4,
-        slug:"api-design-&-development",
-        title: "API Design & Development",
-        description:
-            "Design and build robust REST or GraphQL APIs and integrate third-party services into your product.",
+        slug: "database-design-optimization",
+        title: "Database Design & Optimization",
+        description: "Structuring and tuning data layers for maximum integrity and speed.",
         clearDescription:
-            "I design and build clean, well-documented APIs that power your frontend, mobile app, or third-party integrations. Whether you need a new backend layer or want to connect existing services, I deliver secure and reliable APIs built to scale.",
-        problems:[],
-        solutions:[],
-        useCases:[],
-        techsUsed:[],
-        developmentProcesses:[],
-        theHelp: [
-            "Frontends that need a backend",
-            "Mobile apps requiring an API layer",
-            "Third-party service integrations",
-            "Data exchange between platforms",
-            "Microservices architecture",
+            "Scaling a product is difficult when technical bottlenecks slow you down. I help teams ship faster by building clean, reliable database solutions that are easy to maintain and ready for production.",
+        problems: [
+            "Your backend team is ready to build new features, but no one understands how to structure the database to support them.",
+            "Your developers are afraid to touch the database because it’s a 'black box'—one wrong change could crash the whole system.",
+            "New features are stuck in the backlog because your current schema is too messy and unoptimized to expand.",
+            "Your business is losing users because queries are taking seconds instead of milliseconds, and nobody knows how to fix the performance.",
+            "You have a team of great coders, but you're missing a data specialist to ensure your information stays secure, consistent, and scalable.",
         ],
-        serviceIncludes: [
-            "REST or GraphQL API design",
-            "Authentication and authorization",
-            "Third-party service integrations",
-            "Rate limiting and error handling",
-            "API documentation",
-            "Testing and deployment",
+        solutions: [
+            "Full ownership of the data architecture, providing your backend team with a clear, documented schema to build upon.",
+            "Safe, professional database management that removes the fear of system crashes during updates or migrations.",
+            "Advanced query optimization that restores system speed, allowing your team to focus on features instead of fixing lag.",
+            "Scalable data modeling that turns your messy 'black box' into a clean, modular foundation for future growth.",
+            "Expert data integrity and security implementation, ensuring your most valuable asset is protected and consistent.",
         ],
-        techs: ["Spring Boot", "Java", "GraphQL", "REST API", "PostgreSQL", "Docker"],
+        useCases: [
+            {
+                title: "Relational Schema Design",
+                icon: "database",
+                description: "Designing and refactoring complex relational structures (PostgreSQL) to support scalable business logic.",
+            },
+            {
+                title: "Query Performance Tuning",
+                icon: "zap",
+                description: "Identifying and fixing slow 'N+1' queries and missing indexes that are bottlenecking your application.",
+            },
+            {
+                title: "Data Migration & Integration",
+                icon: "refresh-cw",
+                description: "Implementing safe, automated scripts to migrate data between systems or modernize legacy structures.",
+            },
+            {
+                title: "Caching & Read Optimization",
+                icon: "activity",
+                description: "Setting up Redis layers and read replicas to ensure your data stays available during high-traffic peaks.",
+            }
+        ],
+        techsUsed: [
+            { title: "PostgreSQL", icon: "postgresql" },
+            { title: "Redis", icon: "redis" },
+            { title: "Docker", icon: "docker" },
+        ],
+        developmentProcesses: [
+            {
+                title: "1. Vision Alignment & Backlog Refinement",
+                description: "Defining or redefining the data vision through collaborative planning. We prioritize the most critical entities to ensure the database supports upcoming business goals.",
+            },
+            {
+                title: "2. Technical Design & Architecture",
+                description: "Architecting the relational schema and indexing strategy. This ensures we have a technical agreement on data flow and integrity before any tables are created.",
+            },
+            {
+                title: "3. Iterative Schema Development",
+                description: "Implementing changes in small, reversible migrations. I deliver a clean data layer that can be tested and verified incrementally.",
+            },
+            {
+                title: "4. Continuous Verification & Stress Testing",
+                description: "Automating schema validation and running performance benchmarks. This ensures a reliable rhythm of data updates without risking production uptime.",
+            },
+            {
+                title: "5. Review & Tuning Loop",
+                description: "Analyzing query performance in production and gathering feedback. These insights are funneled back into Step 1 to continuously optimize the system.",
+            },
+        ],
+        techs: ["PostgreSQL", "MySQL", "Redis", "MongoDB", "SQL Optimization", "Prisma", "Hibernate"],
     },
     {
         id: 5,
-        slug:"website-redesign",
-        title: "Website Redesign",
-        description:
-            "Modernize your existing website with a new UI, improved performance, and full responsiveness.",
+        slug: "debugging-maintenance",
+        title: "Debugging & Maintenance",
+        description: "Identifying critical issues and ensuring long-term system stability.",
         clearDescription:
-            "I take outdated or underperforming websites and transform them into fast, modern, and visually polished experiences. Every redesign focuses on performance, accessibility, and making a strong first impression on any device.",
-        problems:[],
-        solutions:[],
-        useCases:[],
-        techsUsed:[],
-        developmentProcesses:[],
-        theHelp: [
-            "Businesses with an outdated website",
-            "Sites with poor mobile experience",
-            "Brands that have outgrown their original design",
-            "Companies losing users due to slow load times",
-            "Anyone whose site looks unprofessional",
+            "Scaling a product is difficult when technical bottlenecks slow you down. I help teams ship faster by identifying and fixing critical bugs to ensure your system is stable and ready for production.",
+        problems: [
+            "Your system is crashing in production and you don't have the hands to find the root cause.",
+            "Your developers are too busy fixing bugs to work on new features, stopping your product's growth.",
+            "You're missing critical monitoring—errors are happening but you have no idea why.",
+            "You have a legacy codebase that nobody wants to touch because it's too fragile.",
+            "You need someone to dive into the 'messy' parts of the code and restore stability immediately.",
         ],
-        serviceIncludes: [
-            "Full UI/UX overhaul",
-            "Mobile-first responsive design",
-            "Performance optimization",
-            "SEO improvements",
-            "Accessibility compliance",
-            "Content migration",
+        solutions: [
+            "Rapid identification and resolution of production-critical bugs across the full stack.",
+            "Implementation of modern logging and monitoring tools (Sentry/ELK) for real-time visibility.",
+            "Targeted refactoring of 'fragile' code to improve system stability and long-term health.",
+            "Creation of regression test suites to ensure that once a bug is fixed, it stays fixed forever.",
+            "Safe dependency updates and platform maintenance to keep your system secure and modern.",
         ],
-        techs: ["Next.js", "React", "Tailwind CSS", "Figma", "Three.js", "TypeScript"],
-    },
-    {
-        id: 6,
-        slug:"custom-automations-&-tools",
-        title: "Custom Automations & Tools",
-        description:
-            "Automate repetitive workflows and build purpose-built tools tailored to how your business actually works.",
-        clearDescription:
-            "I build custom automations and internal tools that eliminate manual work and fill the gaps no off-the-shelf software covers. From event-triggered workflows and scheduled jobs to internal dashboards and data processors, I deliver solutions designed around your exact needs.",
-        problems:[],
-        solutions:[],
-        useCases:[],
-        techsUsed:[],
-        developmentProcesses:[],
-        theHelp: [
-            "Teams wasting time on manual or repetitive tasks",
-            "Businesses that need tools to connect their existing platforms",
-            "Companies that need internal dashboards or data processors",
-            "Workflows that need to trigger automatically on events or schedules",
-            "Operations that need to scale without adding more headcount",
+        useCases: [
+            {
+                title: "Emergency Bug Fixing",
+                icon: "bug",
+                description: "Rapidly finding and fixing crashes or errors that stop your users from using the app.",
+            },
+            {
+                title: "System Stabilization",
+                icon: "wrench",
+                description: "Cleaning up and updating old, messy code so it’s easy to manage and doesn't break when adding new features.",
+            }
         ],
-        serviceIncludes: [
-            "Workflow design and mapping",
-            "Third-party tool and API integrations",
-            "Trigger-based and scheduled automation",
-            "Internal dashboards and data processors",
-            "Error handling and monitoring",
-            "Documentation and maintenance guide",
+        techsUsed: [
+            { title: "Next.js", icon: "nextdotjs" },
+            { title: "Spring Boot", icon: "spring" },
+            { title: "Django", icon: "django" },
+            { title: "TypeScript", icon: "typescript" },
+            { title: "JavaScript", icon: "javascript" },
+            { title: "PostgreSQL", icon: "postgresql" },
+            { title: "Docker", icon: "docker" },
+            { title: "Git", icon: "git" },
         ],
-        techs: ["Python", "Django", "JavaScript", "TypeScript", "REST API", "Docker"],
-    },
-    {
-        id: 7,
-        slug:"ui-ux-design-&-development",
-        title: "UI/UX Design & Development",
-        description:
-            "Design and build polished, user-centered interfaces — from first wireframe to fully coded and deployed.",
-        clearDescription:
-            "I handle the full design-to-development pipeline. Starting from wireframes and user flow mapping in Figma, I translate every design decision into a clean, responsive, and performant frontend. You get a product that looks great and works flawlessly.",
-        problems:[],
-        solutions:[],
-        useCases:[],
-        techsUsed:[],
-        developmentProcesses:[],
-        theHelp: [
-            "Founders who want design and development from one person",
-            "Products that need a consistent design system and coded components",
-            "Teams that want to go from idea to working UI without gaps between design and dev",
-            "Businesses that want a professional, modern look and feel",
-            "Projects where the UI is a core part of the product value",
+        developmentProcesses: [
+            {
+                title: "1. Problem Alignment & Backlog Refinement",
+                description: "Defining or redefining the root cause of issues through collaborative analysis. We prioritize the most critical bugs to ensure the system returns to stability quickly.",
+            },
+            {
+                title: "2. Technical Design & Diagnosis",
+                description: "Architecting a reproduction environment and diagnostic tools. This ensures we have a technical agreement on the fix before code changes begin.",
+            },
+            {
+                title: "3. Iterative Resolution",
+                description: "Implementing targeted fixes in small increments. By handling the root cause specifically, I deliver stable updates that don't introduce new side effects.",
+            },
+            {
+                title: "4. Continuous Verification",
+                description: "Automating regression tests using CI/CD. This ensures a reliable rhythm of stability and prevents fixed issues from ever reaching production again.",
+            },
+            {
+                title: "5. Review & System Hardening",
+                description: "Analyzing the fix and gathering feedback to prevent similar issues. These insights are funneled back into Step 1 to continuously harden the application.",
+            },
         ],
-        serviceIncludes: [
-            "Wireframes and user flow mapping",
-            "High-fidelity UI design in Figma",
-            "Responsive frontend development",
-            "Design system and reusable component library",
-            "Animations and micro-interactions",
-            "Cross-browser and accessibility testing",
-        ],
-        techs: ["Figma", "Next.js", "React", "Tailwind CSS", "TypeScript", "Three.js"],
-    },
-    {
-        id: 8,
-        slug:"maintenance-&-support",
-        title: "Maintenance & Support",
-        description:
-            "Ongoing bug fixes, feature additions, and performance monitoring for your live product.",
-        clearDescription:
-            "I offer retainer-based support for existing applications. Whether you need regular feature additions, security patches, or the peace of mind of having a developer on call, I keep your product healthy and moving forward.",
-        problems:[],
-        solutions:[],
-        useCases:[],
-        techsUsed:[],
-        developmentProcesses:[],
-        theHelp: [
-            "Live products that need ongoing development",
-            "Teams between hires needing a temporary technical partner",
-            "Founders who want to hand off maintenance",
-            "Apps built by someone else needing a new caretaker",
-            "Products that need regular updates and monitoring",
-        ],
-        serviceIncludes: [
-            "Bug fixes and patches",
-            "Performance monitoring",
-            "Security and dependency updates",
-            "Feature additions",
-            "Code review and refactoring",
-            "Priority response support",
-        ],
-        techs: ["Spring Boot", "Next.js", "PostgreSQL", "Docker", "Java", "TypeScript"],
-    },
+        techs: ["Next.js", "Spring Boot","Django","Java","Python", "PostgreSQL","HTML","Typescript","javascript", "Tailwind CSS", "Docker"],
+    }
 ];

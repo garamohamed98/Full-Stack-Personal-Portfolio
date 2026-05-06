@@ -26,6 +26,4 @@ export type serviceType = {
     useCases: useCase[];
     techsUsed: techUsed[];
     developmentProcesses: developmentProcess[];
-    theHelp: string[];
-    serviceIncludes: string[];
 }
