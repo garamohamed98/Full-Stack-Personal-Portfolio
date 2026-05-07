@@ -60,7 +60,6 @@ const ServicesSection = (
                         <Link href={`/services/${service.slug}`} key={index} className="col-span-4">
                             <Card
                                 className="cursor-pointer transition-transform transition-shadow duration-300 hover:scale-105 hover:shadow-md"
-                                modalId={`service_${index}`}
                             >
                                 <h3 className="card-title m-0! text-[18px] font-[600]">{service.title}</h3>
                                 <p className="m-0 ">{service.description}</p>
