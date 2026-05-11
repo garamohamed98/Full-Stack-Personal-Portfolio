@@ -208,6 +208,46 @@
             }
         }
     },
+    "project_details": {
+        "github_cta": "source code",
+        "live_cta": "Open Live",
+        "section1": {
+            "title": {
+                "part1": "project",
+                "part2": "overview"
+            }
+        },
+        "section2": {
+            "title": {
+                "part1": "Problem",
+                "part2": "Statement"
+            },
+            "description": "Here is the problem this project was designed to solve and the approach used to build the solution",
+            "subtitle1": "problems",
+            "subtitle2": "solutions"
+        },
+        "section3": {
+            "title": "Features"
+        },
+        "section4": {
+            "title": "tech stack"
+        },
+        "section5": {
+            "title": {
+                "part1": "Architecture",
+                "part2": "& system design"
+            }
+        },
+        "section6": {
+            "title1": "results",
+            "title2": "future improvements"
+        },
+        "section7": {
+            "question": "Interested in building a similar platform?",
+            "invitation": "Let’s work together.",
+            "call-to-action": "contact me"
+        }
+    },
     "contact_form": {
         "name": "name",
         "lastName": "last name",
@@ -243,6 +283,7 @@
         "home": "Home",
         "about_me": "About Me",
         "services": "Services",
+        "projects": "Projects",
         "contact": "Contact"
     },
     "service_packages":{

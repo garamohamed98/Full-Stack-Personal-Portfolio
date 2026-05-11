@@ -60,7 +60,7 @@ const ProjectsSection = (
                                 key={index}
                                 className="col-span-4  transition-transform transition-shadow duration-300 hover:scale-105 hover:shadow-md"
                             >
-                                <Link href={`/`} className="flex flex-col gap-2 cursor-pointer">
+                                <Link href={`/projects/${project.slug}`} className="flex flex-col gap-2 cursor-pointer">
                                 {project.image_url && (
                                     <>
                                         <div className="relative w-full h-40">
@@ -85,7 +85,7 @@ const ProjectsSection = (
                                     }
                                 </div>
                                 </Link>
-                                <div className="flex flex-row gap-4 justify-end p-2 ">
+                                <div className="flex flex-row gap-4 justify-end p-2" >
                                     {
                                         project.github_url && (
                                             <a href={project.github_url} className="transition-transform duration-300 hover:scale-125 cursor-pointer">

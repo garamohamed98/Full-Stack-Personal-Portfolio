@@ -18,6 +18,7 @@ type architectType = {
 
 export type projectType ={
     id: number;
+    slug: string;
     title: string;
     description: string;
     github_url?: string;

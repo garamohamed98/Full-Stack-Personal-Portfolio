@@ -3,6 +3,7 @@ import {projectType} from "@/types/project";
 export const project_en: projectType[] = [
     {
         id: 1,
+        slug : "personal_portfolio_nextjs_website",
         title: "Personal Portfolio NextJs Website",
         description:
             "A modern personal portfolio website built with Next.js to showcase my projects, services, and engineering experience.",
@@ -42,7 +43,13 @@ export const project_en: projectType[] = [
                 title: "Frontend Architecture",
                 description:
                     "Implemented modular frontend architecture with reusable components and feature-based structure.",
-                url_image: "images/projects/frontend-architecture.png",
+                url_image: "/images/projects/personal-portfolio.png",
+            },
+            {
+                title: "Backend Architecture",
+                description:
+                    "Implemented modular frontend architecture with reusable components and feature-based structure.",
+                url_image: "/images/projects/personal-portfolio.png",
             },
         ],
         result: [
@@ -57,6 +64,7 @@ export const project_en: projectType[] = [
 
     {
         id: 2,
+        slug : "personal_portfolio_nextjs_website",
         title: "AI Teaching Platform",
         description:
             "An AI-powered learning platform for generating lessons, quizzes, and personalized learning experiences.",
@@ -111,6 +119,7 @@ export const project_en: projectType[] = [
 
     {
         id: 3,
+        slug : "personal_portfolio_nextjs_website",
         title: "E-Commerce Management Dashboard",
         description:
             "A scalable admin dashboard for managing products, orders, users, and analytics.",
@@ -165,6 +174,7 @@ export const project_en: projectType[] = [
 
     {
         id: 4,
+        slug : "personal_portfolio_nextjs_website",
         title: "Real-Time Chat Application",
         description:
             "A real-time messaging platform with authentication, private chats, and notifications.",
@@ -219,6 +229,7 @@ export const project_en: projectType[] = [
 
     {
         id: 5,
+        slug : "personal_portfolio_nextjs_website",
         title: "Freelance Booking Platform",
         description:
             "A platform that allows clients to book freelance services and manage appointments online.",
@@ -273,6 +284,7 @@ export const project_en: projectType[] = [
 
     {
         id: 6,
+        slug : "personal_portfolio_nextjs_website",
         title: "Queue Analytics AI System",
         description:
             "An AI system that detects queues and visualizes analytics through a dashboard.",

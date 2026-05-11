@@ -16,3 +16,7 @@ export const getProjects = (locale: string): projectType[]=>{
 
     return projectsMap[safeLocale];
 }
+
+export const getProjectBySlag = (locale:string, slug:string)=>{
+    return getProjects(locale).find(project => project.slug === slug);
+}

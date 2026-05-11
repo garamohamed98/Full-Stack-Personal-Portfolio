@@ -17,9 +17,6 @@ import { FaCheckCircle } from "react-icons/fa";
 import Link from "next/link";
 
 
-
-
-
 export default async function ServiceDetails (
     {
         params

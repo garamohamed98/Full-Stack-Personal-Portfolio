@@ -1,7 +1,15 @@
-const CurvedCard = ({ children }: { children: React.ReactNode }) => {
+const CurvedCard = (
+    {
+      children,
+        className,
+    }: {
+      children: React.ReactNode
+      className?: string
+    }) => {
   return (
     <div
       style={{ filter: "drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1))" }}
+      className={className}
     >
       <svg width="0" height="0" style={{ position: "absolute" }}>
         <defs>

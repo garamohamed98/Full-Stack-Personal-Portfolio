@@ -1,18 +1,18 @@
 import Image from "next/image";
 
 const CurvedImage = ({
-  width,
   height,
   src,
   alt,
+    className,
 }: {
-  width: number;
   height: number;
   src: string;
   alt: string;
+  className?: string;
 }): React.ReactElement => {
   return (
-    <>
+    <div className={className}>
       <svg width="0" height="0" style={{ position: "absolute" }}>
         <defs>
           <clipPath id="clip-image" clipPathUnits="objectBoundingBox">
@@ -34,19 +34,17 @@ const CurvedImage = ({
         </defs>
       </svg>
       <div className="h-[450px] [filter:drop-shadow(0px_3px_2px_rgba(0,0,0,0.2))]">
-        <div className=" bg-[#ffffff] [clip-path:url(#clip-image)]">
+        <div className=" bg-[#ffffff] [clip-path:url(#clip-image)]" style={{ height: height }}>
           <Image
               src={src}
               alt={alt}
-              width={width}
-              height={height}
-              className="h-full w-auto "
-              priority
+              className="object-contain object-top "
+              fill
           />
         </div>
       </div>
 
-    </>
+    </div>
   );
 };
 
