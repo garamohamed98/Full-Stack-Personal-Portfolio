@@ -105,13 +105,13 @@ const ProjectOverviewSection = (
                     {translation("section1.title.part2")}
                 </span>
                 </h2>
-                <p>
+                <p className="text-center md:text-left">
                     {project?.project_overview}
                 </p>
             </FadeInUpDiv>
             {
                 project?.image_url && (
-                    <FadeInUpDiv className="col-span-4 md:col-span-6 h-80 relative">
+                    <FadeInUpDiv className="col-span-4 md:col-span-6 h-40 md:h-80 relative">
                         <Image src={project.image_url} alt={"project_image"} fill className="object-contain object-top "  />
                     </FadeInUpDiv>
                 )
@@ -140,7 +140,7 @@ const ProblemAndSolutionSection = (
                     {translation("section2.title.part2")}
                 </span>
             </FadeInUpH2>
-            <FadeInUpDiv className="grid grid-cols-4 md:grid-cols-12 gap-5 ">
+            <FadeInUpDiv className="grid grid-cols-4 md:grid-cols-12 gap-5  ">
                 <Card className="col-span-4 md:col-span-6">
                     <h3 className="card-title m-0! text-[1.5rem] font-[600]">
                         {translation("section2.subtitle1")}
@@ -246,7 +246,7 @@ const ArchitectureSection = (
     }
 )=>{
     return(
-        <section className="section-padding grid grid-cols-12 gap-9">
+        <section className="section-padding grid grid-cols-4 md:grid-cols-12 gap-5 md:gap-9">
             <FadeInUpH2 className="text-[2.5rem] capitalize text-center md:text-left col-span-4 md:col-span-12">
                 <span >
                     {translation("section5.title.part1") + " "}
@@ -259,7 +259,7 @@ const ArchitectureSection = (
                 return(
                     <Fragment key={index}>
                         {index % 2 !== 0 && (
-                            <FadeInUpDiv className="col-span-4 md:col-span-6 h-80 relative">
+                            <FadeInUpDiv className="col-span-4 md:col-span-6 h-80 relative hidden md:block">
                                 <Image src={architect.url_image} alt={"project_image"} fill className="object-contain object-top "  />
                             </FadeInUpDiv>
                         )}
@@ -267,10 +267,15 @@ const ArchitectureSection = (
                             <h3 className="col-span-4 md:col-span-12 text-[2rem] capitalize! text-center md:text-left">
                                 {architect.title}
                             </h3>
-                            <p className="m-0!">{architect.description}</p>
+                            <p className="m-0! text-center md:text-left">{architect.description}</p>
                         </FadeInUpDiv>
                         {index % 2 !== 1 && (
-                            <FadeInUpDiv className="col-span-4 md:col-span-6 h-80 relative">
+                            <FadeInUpDiv className="col-span-4 md:col-span-6 h-60 md:h-80 relative">
+                                <Image src={architect.url_image} alt={"project_image"} fill className="object-contain object-top "  />
+                            </FadeInUpDiv>
+                        )}
+                        {index % 2 !== 0 && (
+                            <FadeInUpDiv className="col-span-4 md:col-span-6 h-60 md:h-80 relative block md:hidden">
                                 <Image src={architect.url_image} alt={"project_image"} fill className="object-contain object-top "  />
                             </FadeInUpDiv>
                         )}
