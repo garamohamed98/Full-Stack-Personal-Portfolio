@@ -1,103 +1,162 @@
 import Image from "next/image";
+import HeroSection from "@/components/Sections/HeroSection";
+import FadeInUpH2 from "@/components/ui/FadeInUpH2";
+import Button from "@/components/ui/Button";
+import {ReactElement} from "react";
+import {useTranslations} from "next-intl";
+import Link from "next/link";
+import CurvedSection from "@/components/Sections/CurvedSection";
+import Icon from "@/components/ui/Icon";
+import FadeInUpDiv from "@/components/ui/FadeInUpDiv";
+import Card from "@/components/ui/Card";
+import LinkButton from "@/components/ui/LinkButton";
 
 export default function Home() {
+  const translation = useTranslations("home");
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+    <main>
+        <HeaderSection translation={translation} />
+        <AboutPreviewSection translation={translation} />
+        <ServicesSection translation={translation} />
+    </main>
   );
+}
+
+const HeaderSection = (
+    {
+      translation,
+    }:{
+      translation:ReturnType<typeof useTranslations>;
+    }
+):ReactElement=>{
+  const techs = [
+      {"title":"Spring Boot","icon":"spring"},
+      {"title": "Next.js","icon":"nextdotjs"},
+      {"title": "Django","icon":"django"},
+      {"title": "Tailwind CSS","icon":"tailwindcss"},
+      {"title": "Postgresql","icon":"postgresql"},
+      {"title": "Docker","icon":"docker"},
+  ]
+  return (
+      <HeroSection className="grid grid-cols-4 md:grid-cols-12 gap-10 md:gap-3" >
+        <div className="col-span-4 md:col-span-8 flex flex-col justify-center gap-5 text-center md:text-left" >
+          <h1 className="text-[3.5rem] font-[600]">
+            <span>
+              {translation("header.part1") + " "}
+            </span>
+            <span className="text-primary">
+              {translation("header.part2")}
+            </span>
+          </h1>
+          <div className="col-span-4 md:col-span-4 h-120 relative block md:hidden">
+            <Image src="/software-architecture-image.svg" alt="software-architecture-image" fill className="object-contain"  />
+          </div>
+          <p>
+            {translation("description")}
+          </p>
+          <div className="flex flex-row justify-center md:justify-start gap-5">
+            <Link href={"/services"}>
+              <Button className="btn-outline w-35">
+                {translation("call-to-action1")}
+              </Button>
+            </Link>
+            <Link href={"/projects"}>
+              <Button className="w-35">
+                {translation("call-to-action2")}
+              </Button>
+            </Link>
+          </div>
+        </div>
+        <div className="col-span-4 md:col-span-4 h-120 relative hidden md:block">
+          <Image src="/software-architecture-image.svg" alt="software-architecture-image" fill className="object-contain"  />
+        </div>
+        <div
+            className="flex flex-wrap md:flex-row gap-x-10 gap-y-5 justify-center col-span-4 md:col-span-12 "
+
+        >
+          {techs.map((tech,index)=>{
+            return(
+                <div className="flex flex-col items-center gap-5 group" key={index}>
+                    <Icon query={tech.icon} prefix="simple-icons" width={40} className="transition-transform duration-300 group-hover:scale-125" />
+                    <p className="m-0! p-0! opacity-100 md:opacity-0 transiton-opacity duration-300 group-hover:opacity-100">{tech.title}</p>
+                </div>
+
+            )
+          })}
+        </div>
+      </HeroSection>
+  )
+}
+
+const AboutPreviewSection = (
+    {
+      translation,
+    }:{
+      translation:ReturnType<typeof useTranslations>;
+    }
+)=>{
+
+  return(
+      <CurvedSection className="section-padding text-center flex flex-col gap-5">
+          <FadeInUpH2 className="text-[2.5rem] capitalize " >
+              <span>
+                  {translation("section1.title.part1") + " "}
+              </span>
+              <span className={"text-primary"}>
+                  {translation("section1.title.part2")}
+              </span>
+          </FadeInUpH2>
+          <FadeInUpDiv className="grid grid-cols-4 md:grid-cols-12 gap-5">
+              <p className="col-span-4 md:col-span-12">
+                  {translation("section1.about")}
+              </p>
+              <Card className="col-span-4 " bodyClassName="flex flex-col gap-5 items-center">
+                  <div className="bg-primary/10 rounded-full p-4 text-primary">
+                    <Icon query="star" prefix="lucide" width={25} />
+                  </div>
+                  <h3 className="card-title m-0! text-[1.5rem] font-[600] capitalize">{translation("section1.card1")}</h3>
+              </Card>
+              <Card className="col-span-4 " bodyClassName="flex flex-col gap-5 items-center">
+                  <div className="bg-primary/10 rounded-full p-4 text-primary">
+                      <Icon query="check" prefix="lucide" width={25} />
+                  </div>
+                  <h3 className="card-title m-0! text-[1.5rem] font-[600] capitalize">{translation("section1.card2")}</h3>
+              </Card>
+              <Card className="col-span-4 " bodyClassName="flex flex-col gap-5 items-center">
+                  <div className="bg-primary/10 rounded-full p-4 text-primary">
+                      <Icon query="laptop" prefix="lucide" width={25} />
+                  </div>
+                  <h3 className="card-title m-0! text-[1.5rem] font-[600] capitalize">{translation("section1.card3")}</h3>
+              </Card>
+          </FadeInUpDiv>
+          <FadeInUpDiv className="flex flex-row justify-end pt-5">
+              <LinkButton href={"/about"} >
+                  {translation("section1.call-to-action")}
+              </LinkButton>
+          </FadeInUpDiv>
+
+      </CurvedSection>
+  )
+}
+
+
+const ServicesSection = (
+    {
+        translation,
+    }:{
+        translation:ReturnType<typeof useTranslations>;
+    }
+):ReactElement =>{
+    return(
+        <section className="section-padding bg-base-200">
+            <FadeInUpH2 className="text-[2.5rem] capitalize text-center" >
+              <span>
+                  {translation("section2.title.part1") + " "}
+              </span>
+                <span className={"text-primary"}>
+                  {translation("section2.title.part2")}
+              </span>
+            </FadeInUpH2>
+        </section>
+    )
 }

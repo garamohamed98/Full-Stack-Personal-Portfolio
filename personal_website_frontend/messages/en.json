@@ -328,5 +328,31 @@
         "page": "success",
         "header": "Votre demande a bien été envoyer",
         "description": "Notre équipe va l’analyser et vous contactera par téléphone dans les 24 à 48 heures afin de confirmer les détails de votre demande.\u2028En attendant, n’hésitez pas à consulter nos services ou à nous joindre directement à : \nemail: garamohamed9@gmail.com\ntéléphone: 216 53 447 620"
+    },
+    "home": {
+        "header": {
+            "part1": "Helping Startups and Businesses",
+            "part2": "Build Modern Software Solutions"
+        },
+        "description": "From backend architecture to modern frontend experiences, I build scalable web applications designed for performance, maintainability, and growth.",
+        "call-to-action1": "View My Work",
+        "call-to-action2": "Contact Me",
+        "section1": {
+            "title": {
+                "part1": "About",
+                "part2": "Me"
+            },
+            "about": "Passionate about building scalable backend systems, modern user experiences, and digital products designed for performance and long-term maintainability.",
+            "card1": "1 year experience",
+            "card2": "3 completed projects",
+            "card3": "Full-Stack development",
+            "call-to-action": "See Details"
+        },
+        "section2": {
+            "title": {
+                "part1": "Services",
+                "part2": "I Provide"
+            }
+        }
     }
 }
