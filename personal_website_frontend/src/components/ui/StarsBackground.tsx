@@ -172,15 +172,16 @@ export default function StarsBackground(
       resizeObserver.disconnect()
 
       particlesGeometry.dispose()
+      material.dispose()
+
+      renderer.forceContextLoss()
       renderer.dispose()
 
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement)
       }
-      scene.children.map(child => {
-        scene.remove(child)
-      })
 
+      scene.clear()
     }
   }, [])
 

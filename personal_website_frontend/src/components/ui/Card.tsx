@@ -20,14 +20,14 @@ const Card = (
     return (
         <div
             {...props}
-            className={`card w-full bg-base-100 shadow-sm ${className}`}
+            className={`card w-full h-full bg-base-100 shadow-sm ${className}`}
             onClick={()=>{
                 if (modalId) {
                     (document.getElementById(modalId) as HTMLDialogElement)?.showModal()
                 }
             }}
         >
-            <div className={`card-body ${bodyClassName}`}>
+            <div className={`card-body  ${bodyClassName}`}>
                 {children}
             </div>
         </div>

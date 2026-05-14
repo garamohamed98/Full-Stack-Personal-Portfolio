@@ -352,7 +352,19 @@
             "title": {
                 "part1": "Services",
                 "part2": "I Provide"
+            },
+            "call-to-action": "See More"
+        },
+        "section3": {
+            "title": {
+                "part1": "Featured",
+                "part2": "Projects"
             }
+        },
+        "section4": {
+            "header": "Let’s Build Something Great Together",
+            "description": "Looking for a developer to build scalable and modern web applications?",
+            "call-to-action": "Contact Me"
         }
     }
 }
