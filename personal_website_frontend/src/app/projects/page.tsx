@@ -72,7 +72,7 @@ const ProjectsSection = (
                                 <h3 className="card-title m-0 text-[18px] font-[600]">{project.title}</h3>
                                 <p className="m-0">{project.description}</p>
                                 <hr className="opacity-10" />
-                                <div className="flex flex-row gap-4 p-2">
+                                <div className="flex flex-wrap gap-4 p-2">
                                     {
                                         project.techs.map((tech, index)=>{
                                             return(

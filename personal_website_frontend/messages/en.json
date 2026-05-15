@@ -11,43 +11,19 @@
         "page": "About Me",
         "salutation": "Hi, I'm",
         "introducing-name": "Mohamed Gara",
-        "introducing-job-description": "A Software Engineer",
-        "description": "Learn more about my software engineering, technical skills, experience, and the journey that shaped me as a backend developer.",
+        "introducing-job-description": "A full stack Engineer",
+        "description": "This page showcases my projects, technical skills, services, and professional experience as a full stack engineer.",
         "section1": {
             "header": "About Me",
             "description": {
-                "p1": "I’m a Backend Developer passionate about building scalable, clean, and production-ready web applications.",
-                "p2": "I enjoy transforming ideas into reliable systems that solve real-world problems. With experience in Spring Boot and Django, I focus on writing maintainable code, designing efficient database structures, and building secure APIs. I value clean architecture, performance optimization, and long-term scalability."
+                "p1": "I’m a Full Stack Engineer passionate about building scalable, modern, and production-ready web applications, from database architecture to responsive frontend experiences.",
+                "p2": "I enjoy transforming ideas into complete digital products by designing secure APIs, building efficient backend systems, and creating clean, interactive user interfaces. With experience in modern technologies, I focus on performance, maintainability, and delivering reliable solutions."
             },
             "call-to-action-1": "View my work",
             "call-to-action-2": "Contact me"
         },
         "section3": {
-            "header": "Experiences",
-            "employer1": {
-                "name": "Mohmad Gara",
-                "title": "Dévelopeure logiciel"
-            },
-            "employer2": {
-                "name": "Sarah Ben Ali",
-                "title": "Cheffe de Projet"
-            },
-            "employer3": {
-                "name": "Youssef Trabelsi",
-                "title": "Designer UI/UX"
-            },
-            "employer4": {
-                "name": "Amina Khemiri",
-                "title": "Développeuse Front-End"
-            },
-            "employer5": {
-                "name": "Anis Derbel",
-                "title": "Ingénieur DevOps"
-            },
-            "employer6": {
-                "name": "Nadia Chourabi",
-                "title": "Responsable Marketing"
-            }
+            "header": "Experiences"
         },
         "section4":{
             "header":"Education",
@@ -243,7 +219,7 @@
             "title2": "future improvements"
         },
         "section7": {
-            "question": "Interested in building a similar platform?",
+            "question": "Interested in building a similar product?",
             "invitation": "Let’s work together.",
             "call-to-action": "contact me"
         }

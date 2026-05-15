@@ -166,19 +166,21 @@ const ExperiencesSection = (
                 width: 52,
                 height:45,
             },
-            workTitle:"Software Engineer",
-            companyName:"omnilink",
-            location:"tunisia",
+            workTitle:"Full Stack Engineer",
+            companyName:"Omnilink",
+            location:"Tunisia",
             workMode:"on site",
-            dateFrom:new Date("2023-11-12"),
-            dateTo:new Date("2024-11-12"),
+            dateFrom:new Date("2025-02-12"),
+            dateTo:new Date("2025-05-12"),
             bulletPoints:[
-                "Worked in an agile team collaborating in retrospective ",
-                "Understanding user stories and designing interfaces based on the requirements using figma",
-                "Building components a frontend prototype interface using React and Material UI",
+                "Built a dedicated AI queue tracking module as a continuation of an AI-powered store analytics platform.",
+                "Participated in requirement analysis with stakeholders using UML diagrams, and Agile methods (sprint review, sprint retrospective) to align product expectations",
+                "Developed a computer vision model using YOLO and OpenCV to detect queues and count people from camera",
+                "Developed a database and a backend system using Django and Postgresql and implemented RestfulAPi, JWT authentification, and role based access control",
+                "Developed the frontend using React.js, Material UI, and Chart.js, and implemented the backend API"
             ],
             skills:[
-                "Next.js","Spring Boot","Tailwind CSS"
+                "Figma","YOLO","OpenCV","Django","Postgresql","React.js","MaterialUI","Chart.js",
             ]
         },
         {
@@ -188,19 +190,41 @@ const ExperiencesSection = (
                 width: 52,
                 height:45,
             },
-            workTitle:"Software Engineer",
-            companyName:"omnilink",
-            location:"tunisia",
+            workTitle:"Frontend Engineer",
+            companyName:"Omnilink",
+            location:"Tunisia",
             workMode:"on site",
-            dateFrom:new Date("2023-11-12"),
-            dateTo:new Date("2024-11-12"),
+            dateFrom:new Date("2024-07-12"),
+            dateTo:new Date("2024-09-12"),
             bulletPoints:[
-                "Worked in an agile team collaborating in retrospective ",
-                "Understanding user stories and designing interfaces based on the requirements using figma",
-                "Building components a frontend prototype interface using React and Material UI",
+                "Designed UI screens in Figma based on product backlog for an AI-powered store analytics platform that displaying insights about customers and employees using camera and sensor data.",
+                "Developed reusable components,and frontend prototype using, React.js, Material UI and Char.js",
             ],
             skills:[
-                "Next.js","Spring Boot","Tailwind CSS"
+                "Figma","React.js","Material UI","Chart.js"
+            ]
+        },
+        {
+            companyImage:{
+                src:"/images/experiences-logo/megatel.png",
+                alt:"megatel-logo.png",
+                width: 95,
+                height:70,
+            },
+            workTitle:"Full Stack Engineer",
+            companyName:"Megatel",
+            location:"Bulgaria",
+            workMode:"Remote",
+            dateFrom:new Date("2024-01-01"),
+            dateTo:new Date("2024-07-01"),
+            bulletPoints:[
+                "Designed UI in Figma and defined database schemas for recruitment and quality evaluation modules. ",
+                "Built Rest API using Spring Boot and wrote unit and integration using Junit tests for every code that i wrote",
+                "Developed the frontend using Next.js and Tailwind CSS and integrated it with backend APIs",
+                "Participating in code reviews by creating and reviewing pull requests and giving feedback on team code"
+            ],
+            skills:[
+                "Spring Boot","Next.js","Tailwind CSS","Figma","JUnit","Git"
             ]
         },
     ]
