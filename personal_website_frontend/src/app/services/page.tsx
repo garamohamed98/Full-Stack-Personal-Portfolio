@@ -13,11 +13,7 @@ import {getServices} from "@/data/services";
 
 
 const Services = (
-    {
-        params
-    }:{
-        params:{locale:string}
-    }
+
 ) => {
   const translation = useTranslations("services");
   return (
@@ -27,7 +23,7 @@ const Services = (
         header={translation("header")}
         description={translation("description")}
       />
-      <ServicesSection translation={translation} locale={params.locale}/>
+      <ServicesSection translation={translation} locale={"en"}/>
     </main>
   );
 };
