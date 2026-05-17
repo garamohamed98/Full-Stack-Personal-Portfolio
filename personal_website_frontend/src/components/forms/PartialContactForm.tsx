@@ -8,9 +8,16 @@ const PartialContactForm = (): ReactElement => {
     const translation = useTranslations("contact_form");
     return (
         <div data-theme="dark">
-            <form className="flex flex-col gap-4">
-                <Input type="text" placeholder={translation("name")} className="w-full" />
-                <Textarea placeholder={translation("message")} className="w-full"></Textarea>
+            <form
+                name="partial-contact"
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+                className="flex flex-col gap-4">
+                <input type="hidden" name="form-name" value="contact" />
+                <input type="hidden" name="bot-field" value="" />
+                <Input name="email" type="email" placeholder={translation("email")} className="w-full" />
+                <Textarea name="message" placeholder={translation("message")} className="w-full"></Textarea>
                 <Button type="submit">{translation("callToAction")}</Button>
             </form>
         </div>

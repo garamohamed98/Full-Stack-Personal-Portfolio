@@ -7,12 +7,20 @@ import {useTranslations} from "next-intl";
 const ContactForm = (): ReactElement => {
     const translation = useTranslations("contact_form");
     return (
-        <form className="grid grid-cols-12 md:grid-rows-4 gap-4 md:gap-6">
-            <Input type="text" placeholder={translation("name")} className="w-full col-span-12 md:col-span-3 md:row-span-1 $$input $$input-ghost" />
-            <Input type="text" placeholder={translation("lastName")} className="w-full col-span-12 md:col-span-3 md:row-span-1" />
-            <Textarea placeholder={translation("message")} className="h-[100px] md:h-full w-full col-span-12 md:col-span-6 md:row-span-3 order-5 md:order-0"></Textarea>
-            <Input type="text" placeholder={translation("email")}className="w-full col-span-12 md:col-span-6 md:row-span-1" />
-            <Input type="text" placeholder={translation("phone")} className="w-full col-span-12 md:col-span-6 md:row-span-1" />
+        <form
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            className="grid grid-cols-12 md:grid-rows-4 gap-4 md:gap-6"
+        >
+            <input type="hidden" name="form-name" value="contact" />
+            <input type="hidden" name="bot-field" value="" />
+            <Input type="text" name="name" placeholder={translation("name")} className="w-full col-span-12 md:col-span-3 md:row-span-1 $$input $$input-ghost" />
+            <Input type="text" name="lastName" placeholder={translation("lastName")} className="w-full col-span-12 md:col-span-3 md:row-span-1" />
+            <Textarea name="message" placeholder={translation("message")} className="h-[100px] md:h-full w-full col-span-12 md:col-span-6 md:row-span-3 order-5 md:order-0"></Textarea>
+            <Input name="email" type="email" placeholder={translation("email")} className="w-full col-span-12 md:col-span-6 md:row-span-1" />
+            <Input name="phone" type="tel" placeholder={translation("phone")} className="w-full col-span-12 md:col-span-6 md:row-span-1" />
             <Button type="submit" className="col-span-12 md:col-span-2 md:col-start-11 order-6 md:order-0" >{translation("callToAction")}</Button>
         </form>
     );

@@ -95,6 +95,31 @@ const FormSection = (
     ];
 
     const stepsNumber = 5;
+    const onFinalSubmit = (data: FormValues) => {
+        const form = document.createElement("form");
+
+        form.method = "POST";
+        form.action = "/services/";
+        form.setAttribute("data-netlify", "true");
+        form.setAttribute("name", "service-form");
+
+        const fields = {
+            "form-name": "service-form",
+            "bot-field": "",
+            ...data,
+        };
+
+        Object.entries(fields).forEach(([key, value]) => {
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = key;
+            input.value = String(value ?? "");
+            form.appendChild(input);
+        });
+
+        document.body.appendChild(form);
+        form.submit();
+    };
     return(
         <CurvedSection className="section-padding ">
             <CurvedWhiteBlockSection bodyClassName="grid grid-cols-4 md:grid-cols-12 gap-10 md:gap-20" animate={false}>
@@ -107,14 +132,23 @@ const FormSection = (
                 </ul>
                 <ServiceChosen className="col-span-4 " service={serviceSelected} />
                 <FormProvider {...methods} >
-                    <form onSubmit={methods.handleSubmit((data)=> console.log(data))} className="col-span-4 md:col-span-8 flex flex-col gap-10">
+                    <form
+                        name="service-form"
+                        method="POST"
+                        data-netlify="true"
+                        netlify-honeypot="bot-field"
+                        onSubmit={methods.handleSubmit(onFinalSubmit)}
+                        className="col-span-4 md:col-span-8 flex flex-col gap-10"
+                    >
+                        <input type="hidden" name="form-name" value="service-form" />
+                        <input type="hidden" name="bot-field" value="" />
                         {stepNumber == 0 && <Step1Form translation={translation} serviceSelected={serviceSelected} setServiceSelected={setServiceSelected} locale={locale}  />}
                         {stepNumber == 1 && <Step2Form translation={translation} />}
                         {stepNumber == 2 && <Step3Form translation={translation}/>}
                         {stepNumber == 3 && <Step4Form translation={translation} />}
                         {stepNumber == 4 && <Step5Review translation={translation} />}
                         <div className="flex flex-row gap-4 justify-between">
-                            <Button className="btn-outline w-35" onClick={()=>{
+                            <Button type="button" className="btn-outline w-35" onClick={()=>{
                                 if(stepNumber > 0){
                                     setStepNumber(prv=>prv-1);
                                 }
@@ -122,14 +156,23 @@ const FormSection = (
                                     router.push("/services")
                                 }
                             }}>{stepNumber == 0?"Cancel":"Previous"}</Button>
-                            <Button type="submit" className="w-35" onClick={async ()=>{
-                                if(stepNumber < stepsNumber-1){
-                                    const valid = await methods.trigger(stepFields[stepNumber]);
-                                    if(valid){
-                                        setStepNumber(prv=>prv+1);
-                                    }
-                                }
-                            }}>{stepNumber == stepsNumber -1 ? "Send" : "Next"}</Button>
+                            {stepNumber < stepsNumber - 1 && (
+                                <Button
+                                    type="button"
+                                    className="w-35"
+                                    onClick={async () => {
+                                        const valid = await methods.trigger(stepFields[stepNumber]);
+                                        if (valid) setStepNumber((p) => p + 1);
+                                    }}
+                                >
+                                    Next
+                                </Button>
+                            )}
+                            {stepNumber === stepsNumber - 1 && (
+                                <Button type="submit" className="w-35">
+                                    Send
+                                </Button>
+                            )}
                         </div>
                     </form>
                 </FormProvider>
