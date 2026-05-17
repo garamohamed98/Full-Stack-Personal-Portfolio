@@ -9,9 +9,6 @@ import Input from "@/components/ui/Input";
 import Badge from "@/components/ui/Badge";
 import CardAction from "@/components/ui/CardAction";
 import Card from "@/components/ui/Card";
-import {FaCheck} from "react-icons/fa6";
-import Modal from "@/components/ui/Modal";
-import FieldSet from "@/components/ui/FieldSet";
 import Select from "@/components/ui/Select";
 import Textarea from "@/components/ui/Textarea";
 import DatePicker from "@/components/ui/DatePicker";
@@ -24,7 +21,7 @@ import {useParams, useRouter} from "next/dist/client/components/navigation";
 import {format} from "date-fns";
 
 const ServiceForm =  ():ReactElement=>{
-    const params = useParams<{ slug: string; locale: string }>();
+    const params = useParams<{ slug: string; }>();
     const translation = useTranslations("service_form")
 
     return (
@@ -38,7 +35,7 @@ const ServiceForm =  ():ReactElement=>{
                 </h1>
                 <p className="text-[1.5rem] font-[400] opacity-100 animate-fadeDown text-center">{translation("header.part3")}</p>
             </HeroSection>
-            <FormSection translation={translation} serviceSelectedTitle={params.slug} locale={params.locale}/>
+            <FormSection translation={translation} serviceSelectedTitle={params.slug} locale={"en"}/>
         </main>
     )
 }

@@ -12,11 +12,6 @@ import Icon from "@/components/ui/Icon";
 import Badge from "@/components/ui/Badge";
 
 const Projects =(
-    {
-        params
-    }:{
-        params:{locale:string}
-    }
 )=>{
     const translation = useTranslations("projects");
     return(
@@ -26,7 +21,7 @@ const Projects =(
                 header={translation("header")}
                 description={translation("description")}
             />
-            <ProjectsSection translation={translation} locale={params.locale} />
+            <ProjectsSection translation={translation} locale={"en"} />
         </main>
     )
 }

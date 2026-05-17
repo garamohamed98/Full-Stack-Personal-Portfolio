@@ -19,11 +19,11 @@ export default async function ProjectDetails (
     {
         params
     }:{
-        params: Promise<{slug:string,locale:string}>
+        params: Promise<{slug:string,}>
     }
 ):Promise<ReactElement> {
-    const {slug, locale} = await params;
-    const project = getProjectBySlag(locale,slug);
+    const {slug} = await params;
+    const project = getProjectBySlag("en",slug);
     const translation = await getTranslations("project_details");
     return (
         <main>

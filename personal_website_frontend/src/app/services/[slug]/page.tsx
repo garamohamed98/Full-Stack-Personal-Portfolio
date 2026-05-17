@@ -21,11 +21,11 @@ export default async function ServiceDetails (
     {
         params
     }:{
-        params: Promise<{slug:string,locale:string}>
+        params: Promise<{slug:string}>
     }
 ):Promise<ReactElement>{
-    const {slug, locale} = await params;
-    const service = getServiceBySlag(locale,slug)
+    const {slug, } = await params;
+    const service = getServiceBySlag("en",slug)
     const translation = await getTranslations("service-details")
     return (
         <main>

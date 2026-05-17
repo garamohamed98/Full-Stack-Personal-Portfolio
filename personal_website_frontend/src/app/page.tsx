@@ -17,19 +17,15 @@ import {getProjects} from "@/data/projects";
 import StarsBackground from "@/components/ui/StarsBackground";
 
 export default function Home(
-    {
-        params
-    }:{
-        params:{locale:string}
-    }
 ) {
   const translation = useTranslations("home");
+  const locale = "en"
   return (
     <main>
         <HeaderSection translation={translation} />
         <AboutPreviewSection translation={translation} />
-        <ServicesSection translation={translation} locale={params.locale}/>
-        <ProjectsSection translation={translation} locale={params.locale} />
+        <ServicesSection translation={translation} locale={locale}/>
+        <ProjectsSection translation={translation} locale={locale} />
         <CallToActionSection translation={translation} />
     </main>
   );
