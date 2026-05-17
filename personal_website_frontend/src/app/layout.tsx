@@ -25,7 +25,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="light">
+    <html lang="en" data-theme="mytheme">
       <body
         className={`${nunito.variable} antialiased p-0 m-0`}
       >

@@ -46,7 +46,7 @@
 }
 
 @plugin "daisyui/theme" {
-  name: "light";
+  name: "mytheme";
   default: true;
 
   --color-primary: var(--chrome-yellow); /* Buttons, main actions, highlights */
