@@ -92,30 +92,25 @@ const FormSection = (
     ];
 
     const stepsNumber = 5;
-    const onFinalSubmit = (data: FormValues) => {
-        const form = document.createElement("form");
-
-        form.method = "POST";
-        form.action = "/services/";
-        form.setAttribute("data-netlify", "true");
-        form.setAttribute("name", "service-form");
-
-        const fields = {
+    const onFinalSubmit = async (data: FormValues) => {
+        const formData = new URLSearchParams({
             "form-name": "service-form",
             "bot-field": "",
-            ...data,
-        };
+            ...Object.fromEntries(
+                Object.entries(data).map(([k, v]) => [k, String(v ?? "")])
+            ),
+        }).toString();
 
-        Object.entries(fields).forEach(([key, value]) => {
-            const input = document.createElement("input");
-            input.type = "hidden";
-            input.name = key;
-            input.value = String(value ?? "");
-            form.appendChild(input);
-        });
-
-        document.body.appendChild(form);
-        form.submit();
+        try {
+            await fetch("/__forms.html", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: formData,
+            });
+            router.push("/services"); // or a success page
+        } catch (error) {
+            console.error("Form submission error:", error);
+        }
     };
     return(
         <CurvedSection className="section-padding ">
@@ -131,9 +126,6 @@ const FormSection = (
                 <FormProvider {...methods} >
                     <form
                         name="service-form"
-                        method="POST"
-                        data-netlify="true"
-                        netlify-honeypot="bot-field"
                         onSubmit={methods.handleSubmit(onFinalSubmit)}
                         className="col-span-4 md:col-span-8 flex flex-col gap-10"
                     >
