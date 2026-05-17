@@ -3,12 +3,14 @@ import React, {ReactElement, ReactNode} from "react";
 const Badge = (
     {
         children,
+        badeType = "badge-soft"
     }:{
-        children: ReactNode
+        children: ReactNode,
+        badeType?: string
     }
 ): ReactElement=>{
     return(
-        <span className="badge badge-sm badge-soft badge-primary">{children}</span>
+        <span className={`badge badge-sm ${badeType} badge-primary`}>{children}</span>
     )
 }
 

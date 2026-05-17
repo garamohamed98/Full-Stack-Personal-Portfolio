@@ -160,6 +160,26 @@ const ExperiencesSection = (
 
     const experiences = [
         {
+            tag:"Freelance",
+            workTitle:"Backend Engineer",
+            companyName:"Vibeelo",
+            location:"Spain",
+            workMode:"Remote",
+            dateFrom:new Date("2025-11-12"),
+            bulletPoints:[
+                "Contributed to a social media platform focused on event sharing, working on core social features including friendship management, blocking system, and community modules.",
+                "Analyzed user stories from the backlog and designed UML diagrams and user flows to validate requirements with stakeholders before development.",
+                "Developed backend features using Django, implementing friendship logic (requests, acceptance, access control) and user blocking functionality.",
+                "Built community management features including group creation, invitations, membership control, and access rules.",
+                "Wrote unit and integration tests using Pytest to ensure reliability and maintainability of backend features.",
+                "Participated in code reviews through pull requests, reviewing team contributions and improving code quality."
+            ],
+            skills:[
+                "Django","Postgresql",
+            ]
+        },
+        {
+            tag:"Internship",
             companyImage:{
                 src:"/logos/omnilink-logo.png",
                 alt:"omnilink-logo.png",
@@ -184,6 +204,7 @@ const ExperiencesSection = (
             ]
         },
         {
+            tag:"Internship",
             companyImage:{
                 src:"/logos/omnilink-logo.png",
                 alt:"omnilink-logo.png",
@@ -205,6 +226,7 @@ const ExperiencesSection = (
             ]
         },
         {
+            tag:"Internship",
             companyImage:{
                 src:"/images/experiences-logo/megatel.png",
                 alt:"megatel-logo.png",
@@ -229,10 +251,15 @@ const ExperiencesSection = (
         },
     ]
 
-    const formatDateExperience = (dateFrom: Date, dateTo:Date): string => {
+    const formatDateExperience = (dateFrom: Date, dateTo:Date | undefined): string => {
         const dateFromFormated  = dateFrom.toLocaleString("en-US", { month: "short", year: "numeric" });
-        const dateToFormated = dateTo.toLocaleString("en-US", { month: "short", year: "numeric" })
-        const monthsBetween =  (dateTo.getFullYear() - dateFrom.getFullYear()) * 12 +( dateTo.getMonth() - dateFrom.getMonth()) + 1; // +1 to include start month
+        const dateToFormated = dateTo?dateTo.toLocaleString("en-US", { month: "short", year: "numeric" }):"Present";
+        const endDate = dateTo ?? new Date();
+
+        const monthsBetween =
+            (endDate.getFullYear() - dateFrom.getFullYear()) * 12 +
+            (endDate.getMonth() - dateFrom.getMonth()) +
+            1;
         return `${dateFromFormated} - ${dateToFormated} . ${monthsBetween} mos`;
     }
 
@@ -248,14 +275,22 @@ const ExperiencesSection = (
                                 modalId={`experience_${index}`}
                                 bodyClassName="flex flex-col gap-3"
                             >
+                                <Badge badeType="">{experience.tag}</Badge>
                                 <div className="flex flex-row items-start gap-4">
-                                    <Avatar
-                                        avatarSize={60}
-                                        imageSrc={experience.companyImage.src}
-                                        imageAlt={experience.companyImage.alt}
-                                        imageWidth={experience.companyImage.width}
-                                        imageHeight={experience.companyImage.height}
-                                    />
+                                    {
+                                        experience.companyImage ? (
+                                            <Avatar
+                                                avatarSize={60}
+                                                imageSrc={experience.companyImage.src}
+                                                imageAlt={experience.companyImage.alt}
+                                                imageWidth={experience.companyImage.width}
+                                                imageHeight={experience.companyImage.height}
+                                            />
+                                        ):
+                                        (<div className="bg-primary/10 rounded-full p-4 h-15 w-15 flex flex-col items-center justify-center">
+                                        <p className="!m-0 !p-0 text-[1.5rem] font-[600]">{experience.companyName.charAt(0)}</p>
+                                        </div>)
+                                    }
                                     <div className="flex flex-col items-left gap-0 p-0 m-0 ">
                                         <h3 className="card-title m-0! text-[18 px] font-[600]">{experience.workTitle}</h3>
                                         <p className="text-primary p-0 m-0 opacity-100">@{experience.companyName}</p>
@@ -269,17 +304,27 @@ const ExperiencesSection = (
                                         return <Badge key={index}>{skill}</Badge>
                                     })}
                                 </div>
-                                <CardAction />
+                                <CardAction className="flex-1 mt-auto"/>
                             </Card>
                             <Modal modalId={`experience_${index}`} bodyClassName="section-grid" >
                                 <div className="col-span-4 flex flex-col items-center justify-center">
-                                    <Avatar
-                                        avatarSize={80}
-                                        imageSrc={experience.companyImage.src}
-                                        imageAlt={experience.companyImage.alt}
-                                        imageWidth={experience.companyImage.width}
-                                        imageHeight={experience.companyImage.height}
-                                    />
+                                    {
+                                        experience.companyImage ?
+                                            (
+                                                <Avatar
+                                                    avatarSize={80}
+                                                    imageSrc={experience.companyImage.src}
+                                                    imageAlt={experience.companyImage.alt}
+                                                    imageWidth={experience.companyImage.width}
+                                                    imageHeight={experience.companyImage.height}
+                                                />
+                                            )
+                                            :
+                                            (<div className="bg-primary/10 rounded-full p-4 h-20 w-20 flex flex-col items-center justify-center">
+                                                <p className="!m-0 !p-0 text-[1.5rem] font-[600]">{experience.companyName.charAt(0)}</p>
+                                            </div>)
+
+                                    }
                                 </div>
                                 <div className="col-span-8 flex flex-col items-left gap-0 p-0 m-0 ">
                                     <h3 className="card-title m-0! text-[25px] font-[100]">{experience.workTitle}</h3>

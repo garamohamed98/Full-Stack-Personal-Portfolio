@@ -189,7 +189,9 @@ const FeaturesSection = (
                     project?.features?.map((feature, index)=>{
                         return(
                             <Card className="col-span-4 md:col-span-4" key={index} bodyClassName="flex flex-col items-center">
-                                <Icon query={feature.icon} prefix="lucide" width={35} className={`text-primary`}/>
+                                <div className="bg-primary/10 rounded-full p-4">
+                                    <Icon query={feature.icon} prefix="lucide" width={35} className={`text-primary`}/>
+                                </div>
                                 <h3 className="card-title m-0! text-[1.5rem] font-[600]">
                                     {feature.title}
                                 </h3>
