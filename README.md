@@ -23,12 +23,12 @@ A modern, full-stack personal portfolio website showcasing projects, services, a
 
 ### Desktop
 
-![Desktop Screenshot 1](personal_website_frontend/public/screenshots/screenshot1.png)
+![Desktop Screenshot 1](screenshots/screenshot1.png)
 
-![Desktop Screenshot 2](personal_website_frontend/public/screenshots/screenshot3.png)
+![Desktop Screenshot 2](screenshots/screenshot3.png)
 
 ### Mobile
-![Mobile Screenshot](personal_website_frontend/public/screenshots/screenshot2.png)
+![Mobile Screenshot](screenshots/screenshot2.png)
 
 
 
