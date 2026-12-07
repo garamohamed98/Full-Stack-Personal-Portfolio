@@ -4,7 +4,6 @@ import HeroSection from "@/components/Sections/HeroSection";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import React, {Fragment, ReactElement} from "react";
-import Button from "@/components/ui/Button";
 import { BiLogoSpringBoot } from "react-icons/bi";
 import { RiNextjsFill } from "react-icons/ri";
 import { DiDjango } from "react-icons/di";
@@ -20,6 +19,7 @@ import Badge from "@/components/ui/Badge";
 import Modal from "@/components/ui/Modal";
 import { TbPointFilled } from "react-icons/tb";
 import { RiGraduationCapFill } from "react-icons/ri";
+import {Button} from "@/components/ui/Button";
 
 
 

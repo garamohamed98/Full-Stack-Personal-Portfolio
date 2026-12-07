@@ -1,7 +1,6 @@
 import Image from "next/image";
 import HeroSection from "@/components/Sections/HeroSection";
 import FadeInUpH2 from "@/components/ui/FadeInUpH2";
-import Button from "@/components/ui/Button";
 import React, {ReactElement} from "react";
 import {useTranslations} from "next-intl";
 import Link from "next/link";
@@ -15,6 +14,8 @@ import Badge from "@/components/ui/Badge";
 import CardAction from "@/components/ui/CardAction";
 import {getProjects} from "@/data/projects";
 import StarsBackground from "@/components/ui/StarsBackground";
+import {Button} from "@/components/ui/Button";
+import FeatureCarousel from "@/components/ui/FeatureCarousel";
 
 export default function Home(
 ) {
@@ -47,53 +48,40 @@ const HeaderSection = (
       {"title": "Docker","icon":"docker"},
   ]
   return (
-      <HeroSection className="grid grid-cols-4 md:grid-cols-12 gap-10 md:gap-3" >
-        <div className="col-span-4 md:col-span-8 flex flex-col justify-center gap-5 text-center md:text-left" >
-          <h1 className="text-[3.5rem] font-[600]">
-            <span>
-              {translation("header.part1") + " "}
-            </span>
-            <span className="text-primary">
-              {translation("header.part2")}
-            </span>
-          </h1>
-          <div className="col-span-4 md:col-span-4 h-120 relative block md:hidden">
-            <Image src="/software-architecture-image.svg" alt="software-architecture-image" fill className="object-contain"  />
+      <section className="relative grid grid-cols-1 md:grid-cols-2  md:gap-8 gap-0 text-neutral-content hero-padding items-center section-padding text-center md:text-left" >
+          <StarsBackground className="absolute overflow-hidden inset-0 -z-1 w-full h-full" />
+          <div className="flex flex-col gap-4">
+              <h1 className="text-4xl font-bold md:text-6xl md:tracking-tight">
+                  <span>
+                    {translation("header.part1") + " "}
+                  </span>
+                  <span className="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+                    {translation("header.part2")}
+                  </span>
+              </h1>
+              <div className="md:hidden flex flex-col ">
+                  <FeatureCarousel />
+              </div>
+              <p className="md:text-lg text-muted-foreground leading-6 md:leading-8">
+                  {translation("description")}
+              </p>
+              <div className="flex flex-row justify-center md:justify-start gap-5">
+                  <Link href={"/services"}>
+                      <Button className="btn-outline w-35">
+                          {translation("call-to-action1")}
+                      </Button>
+                  </Link>
+                  <Link href={"/contact"}>
+                      <Button className="w-35">
+                          {translation("call-to-action2")}
+                      </Button>
+                  </Link>
+              </div>
           </div>
-          <p>
-            {translation("description")}
-          </p>
-          <div className="flex flex-row justify-center md:justify-start gap-5">
-            <Link href={"/services"}>
-              <Button className="btn-outline w-35">
-                {translation("call-to-action1")}
-              </Button>
-            </Link>
-            <Link href={"/contact"}>
-              <Button className="w-35">
-                {translation("call-to-action2")}
-              </Button>
-            </Link>
+          <div className="md:flex flex-col hidden">
+              <FeatureCarousel />
           </div>
-        </div>
-        <div className="col-span-4 md:col-span-4 h-120 relative hidden md:block">
-          <Image src="/software-architecture-image.svg" alt="software-architecture-image" fill className="object-contain"  />
-        </div>
-        <div
-            className="flex flex-wrap md:flex-row gap-x-10 gap-y-5 justify-center col-span-4 md:col-span-12 "
-
-        >
-          {techs.map((tech,index)=>{
-            return(
-                <div className="flex flex-col items-center gap-5 group" key={index}>
-                    <Icon query={tech.icon} prefix="simple-icons" width={40} className="transition-transform duration-300 group-hover:scale-125" />
-                    <p className="m-0! p-0! opacity-100 md:opacity-0 transiton-opacity duration-300 group-hover:opacity-100">{tech.title}</p>
-                </div>
-
-            )
-          })}
-        </div>
-      </HeroSection>
+      </section>
   )
 }
 
