@@ -166,6 +166,9 @@
 
   --animate-marquee: marquee 25s linear infinite;
 
+  --animate-vertical: verticalAnimation 50s linear infinite;
+  --animate-vertical-reverse: verticalAnimationReverse 50s linear infinite;
+
 }
 
 @plugin "daisyui/theme" {
@@ -237,6 +240,23 @@ body {
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes verticalAnimation {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+@keyframes verticalAnimationReverse {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
   }
 }
 

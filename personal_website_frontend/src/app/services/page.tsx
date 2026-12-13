@@ -1,7 +1,6 @@
 import CurvedSection from "@/components/Sections/CurvedSection";
-import HeroSection from "@/components/Sections/HeroSection";
 import { useTranslations } from "next-intl";
-import React, {Fragment, ReactElement} from "react";
+import React, { ReactElement} from "react";
 import FadeInUpDiv from "@/components/ui/FadeInUpDiv";
 import FadeInUpH2 from "@/components/ui/FadeInUpH2";
 import {Badge} from "@/components/ui/Badge";
@@ -10,8 +9,8 @@ import Link from "next/link";
 import {getServices} from "@/data/services";
 import {Card, CardContent} from "@/components/ui/Card";
 import StarsBackground from "@/components/ui/StarsBackground";
-import FeatureCarousel from "@/components/ui/FeatureCarousel";
 import {Button} from "@/components/ui/Button";
+import VerticalProjectsCarousel from "@/features/content/components/VerticalProjectsCarousel";
 
 
 
@@ -51,12 +50,11 @@ const HeaderSection = (
                   </span>
                 </h1>
                 <div className="md:hidden flex flex-col ">
-                    <FeatureCarousel />
+                    <VerticalProjectsCarousel />
                 </div>
                 <p className="md:text-lg text-muted-foreground leading-6 md:leading-8">
                     {translation("description")}
                 </p>
-                <span className="text-lg  font-light ">{translation("tag")}</span>
                 <div className="flex flex-row justify-center md:justify-start gap-5">
                     <Link href={"/services"}>
                         <Button variant="outline" className="btn-outline w-35">
@@ -71,7 +69,7 @@ const HeaderSection = (
                 </div>
             </div>
             <div className="md:flex flex-col hidden">
-                <FeatureCarousel />
+                <VerticalProjectsCarousel />
             </div>
         </section>
     )
