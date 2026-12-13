@@ -1,22 +1,19 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image" // remove and use <img> if you're on Vite
 import {
     Carousel,
     CarouselContent,
     CarouselItem,
-    CarouselNext,
-    CarouselPrevious,
     type CarouselApi,
 } from "@/components/ui/carousel"
 import { cn } from "@/lib/utils"
 
 const slides = [
-    { src: "/images/projects/lingare/phone-reservation.png", alt: "Portrait 1" },
-    { src: "/images/projects/cinealphamahdia/phone-reservation.png", alt: "Portrait 2" },
-    { src: "/images/projects/spaceagent/phone.png", alt: "Portrait 3" },
-    { src: "/images/projects/aiteachingplatform/phone.png", alt: "Portrait 4" },
+    { src: "/images/projects/lingare/lingare-demo.mp4", alt: "Portrait 1" },
+    { src: "/images/projects/cinealphamahdia/cinealpha-demo.mp4", alt: "Portrait 2" },
+    { src: "/images/projects/aiteachingplatform/aiteaching-demo.mp4", alt: "Portrait 3" },
+    { src: "/images/projects/spaceagent/space-demo.mp4", alt: "Portrait 4" },
 ]
 
 const loopedSlides = [...slides, ...slides]
@@ -148,14 +145,14 @@ export default function FeatureCarousel() {
                                         !isVisible && "opacity-0"
                                     )}
                                 >
-                                    <Image
+                                    <video
                                         src={slide.src}
-                                        alt={slide.alt}
-                                        fill
-                                        sizes={`${CARD_W}px`}
+                                        autoPlay
+                                        loop
+                                        muted
+                                        playsInline
                                         draggable={false}
                                         className="pointer-events-none select-none object-cover"
-                                        priority={index === 0}
                                     />
                                 </div>
                             </CarouselItem>

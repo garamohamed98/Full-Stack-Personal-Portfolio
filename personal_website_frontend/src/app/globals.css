@@ -5,9 +5,23 @@
 @custom-variant dark (&:is(.dark *));
 @plugin "daisyui";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.scroll-fade-in-up {
+  opacity: 1; /* visible fallback for unsupported browsers */
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-fade-in-up {
+    animation: fadeUp linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
 
 :root {
   --chrome-yellow: #f16700;
@@ -60,15 +74,15 @@
 }
 
 @theme inline {
-  --color-primary: var(--chrome-yellow);
-  --color-background: var(--white);
+  --color-primary: var(--primary);
+  --color-background: var(--background);
 
   --color-text-inverse: var(--text-inverse);
 
   --color-white: var(--white);
   --color-white-base: var(--white-base);
 
-  --color-foreground: var(--white);
+  --color-foreground: var(--foreground);
 
   --color-active-red: var(--red);
   --color-white-shadow: var(--white-shadow);
@@ -150,6 +164,8 @@
 
   --radius-4xl: calc(var(--radius) * 2.6);
 
+  --animate-marquee: marquee 25s linear infinite;
+
 }
 
 @plugin "daisyui/theme" {
@@ -197,16 +213,33 @@ body {
   white-space: pre-line;
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
+@theme{
+  --animate-fade-in-up: fadeUp 4s ease-out both;
+
+  @keyframes fadeUp {
+
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
+
 
 @keyframes fadeDown {
   from {
@@ -303,6 +336,18 @@ body.loaded .animate-grow {
 body.loaded .animate-fadeIn {
   animation: fadeIn 1s ease-out forwards;
 }
+  .scroll-fade-in-up {
+    /* fallback: plain fade-in on browsers without scroll-driven animations */
+    animation: fadeUp 1s ease-out both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .scroll-fade-in-up {
+      animation: fadeUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
 }
 
 .dark {
@@ -337,4 +382,20 @@ body.loaded .animate-fadeIn {
 --sidebar-accent-foreground: oklch(0.985 0 0);
 --sidebar-border: oklch(1 0 0 / 10%);
 --sidebar-ring: oklch(0.556 0 0);
+}
+
+.texture-light {
+  position: relative;
+  isolation: isolate;
+}
+.texture-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #3b82f6; /* the blue you want */
+  -webkit-mask: url("/ring-texture.png") no-repeat center / 1000px;
+  mask: url("/ring-texture.png") no-repeat center / 1000px;
+  opacity: 0.02;
+  pointer-events: none;
 }

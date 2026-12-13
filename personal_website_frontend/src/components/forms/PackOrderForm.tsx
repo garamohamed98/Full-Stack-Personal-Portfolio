@@ -1,11 +1,11 @@
 import {ReactElement} from "react";
-import Input from "@/components/ui/Input";
+import {Input} from "@/components/ui/Input";
 import {useTranslations} from "next-intl";
 import Textarea from "@/components/ui/Textarea";
 import FieldSet from "@/components/ui/FieldSet";
 import Checkbox from "@/components/ui/Checkbox";
 import DatePicker from "@/components/ui/DatePicker";
-import Button from "@/components/ui/Button";
+import {Button} from "@/components/ui/Button";
 
 const PackOrderForm = ():ReactElement=>{
     const translation = useTranslations("pack_order_form");

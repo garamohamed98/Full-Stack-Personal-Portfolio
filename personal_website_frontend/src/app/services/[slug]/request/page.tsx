@@ -4,11 +4,11 @@ import HeroSection from "@/components/Sections/HeroSection";
 import {useTranslations} from "next-intl";
 import CurvedSection from "@/components/Sections/CurvedSection";
 import CurvedWhiteBlockSection from "@/components/Sections/CurvedWhiteBlockSection";
-import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
-import Badge from "@/components/ui/Badge";
+import {Button} from "@/components/ui/Button";
+import {Input} from "@/components/ui/Input";
+import {Badge} from "@/components/ui/Badge";
 import CardAction from "@/components/ui/CardAction";
-import Card from "@/components/ui/Card";
+import {Card, CardContent} from "@/components/ui/Card";
 import Select from "@/components/ui/Select";
 import Textarea from "@/components/ui/Textarea";
 import DatePicker from "@/components/ui/DatePicker";
@@ -192,19 +192,20 @@ const ServiceChosen = (
     return(
         <Card
             className={`${className} h-fit`}
-            modalId="service_chosen"
         >
-            <h3 className="card-title m-0! text-[18px] font-[600]">{service.title}</h3>
-            <p className="m-0 ">{service.description}</p>
-            <hr className="opacity-10" />
-            <div className="flex flex-wrap gap-2">
-                {
-                    service.techs.map((tag, index) => (
-                        <Badge key={index}>{tag}</Badge>
-                    ))
-                }
-            </div>
-            <CardAction />
+            <CardContent>
+                <h3 className="card-title m-0! text-[18px] font-[600]">{service.title}</h3>
+                <p className="m-0 ">{service.description}</p>
+                <hr className="opacity-10" />
+                <div className="flex flex-wrap gap-2">
+                    {
+                        service.techs.map((tag, index) => (
+                            <Badge key={index}>{tag}</Badge>
+                        ))
+                    }
+                </div>
+                <CardAction />
+            </CardContent>
         </Card>
     )
 }
@@ -273,8 +274,8 @@ const Step2Form = (
                 <Input
                     type="text"
                     placeholder={translation("form.step2.first_name.placeholder")}
-                    className="w-full"
-                    inputClassName={`${touchedFields.firstName && errors.firstName?"input-error":""} $$input $$input-ghost`}
+                    className=""
+                    inputClassName={`${touchedFields.firstName && errors.firstName?"input-error":""} $$input $$input-ghost w-full`}
                     {...register("firstName")}
                 />
                 <span className="text-red absolute -bottom-5 left-0 text-red text-[0.8rem]">

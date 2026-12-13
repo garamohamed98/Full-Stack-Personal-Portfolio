@@ -39,7 +39,10 @@
     },
     "projects": {
         "page": "Projects",
-        "header": "Projects I’ve Brought to Life",
+        "header": {
+            "part1": "Projects I’ve ",
+            "part2": "Brought to Life"
+        },
         "description": "From idea to deployment, these projects showcase how I turn concepts into working products using modern technologies and solid engineering practices.",
         "section1": {
             "header": {
@@ -50,8 +53,14 @@
     },
     "services":{
         "page": "Services",
-        "header": "How I Can Help You Build Your Next Project",
-        "description": "Explore the services I provide to help businesses and startups build scalable web applications, backend systems, and digital products.",
+        "tag": "Software Developer - Available for Full-Time Roles & Freelance",
+        "header": {
+            "part1": "Building Web Platforms and AI Solutions",
+            "part2": "That Drive Growth"
+        },
+        "description": "Stop losing customers to manual busywork and slow websites. Custom web platforms and smart AI integrations automate your workflows, turn visitors into paying clients, and help your business earn more 24/7.",
+        "call-to-action1": "View My Work",
+        "call-to-action2": "Contact Me",
         "section1": {
             "header": "My Services"
         }
@@ -306,11 +315,12 @@
         "description": "Notre équipe va l’analyser et vous contactera par téléphone dans les 24 à 48 heures afin de confirmer les détails de votre demande.\u2028En attendant, n’hésitez pas à consulter nos services ou à nous joindre directement à : \nemail: garamohamed9@gmail.com\ntéléphone: 216 53 447 620"
     },
     "home": {
+        "tag": "Available for Full-Time Roles & Freelance",
         "header": {
-            "part1": "Helping Startups and Businesses",
-            "part2": "Build Modern Software Solutions"
+            "part1": "Full-Stack & AI",
+            "part2": "Software Developer"
         },
-        "description": "From backend architecture to modern frontend experiences, I build scalable web applications designed for performance, maintainability, and growth.",
+        "description": "I'm a passionate, hard-working software developer with remote and on-site experience working with international companies to deliver production features and AI integrations. I bring strong communication skills, a social-entrepreneur mindset, and the ability to adapt quickly to any team.",
         "call-to-action1": "View My Work",
         "call-to-action2": "Contact Me",
         "section1": {
@@ -318,10 +328,23 @@
                 "part1": "About",
                 "part2": "Me"
             },
-            "about": "Passionate about building scalable full-stack applications, combining robust backend systems with modern, responsive user interfaces, with a focus on performance, clean architecture, and maintainability.",
-            "card1": "7 months experience",
-            "card2": "1 completed project",
-            "card3": "Full-Stack development",
+            "about": "Hi, I'm Mohamed Gara, a software developer who enjoys the full journey of a product: understanding the problem, designing the data, building the API, and polishing the interface. I value clear communication and code that the next person can pick up easily.",
+            "card1": {
+                "title": "2+ Years of Experience",
+                "description": "Professional experience in software development."
+            },
+            "card2": {
+                "title": "Bachelor's Degree in Software Engineering",
+                "description": "Academic foundation in software design and development."
+            },
+            "card3": {
+                "title": "4+ Projects Delivered",
+                "description": "Freelance and personal projects, from development to deployment."
+            },
+            "card4": {
+                "title": "B2 English Communication",
+                "description": "Comfortable collaborating and communicating with international teams."
+            },
             "call-to-action": "See Details"
         },
         "section2": {
@@ -338,8 +361,8 @@
             }
         },
         "section4": {
-            "header": "Let’s Build Something Great Together",
-            "description": "Looking for a developer to build scalable and modern web applications?",
+            "header": "Looking for a Full-Stack & AI Developer?",
+            "description": "I'm open to full-time roles and freelance projects with teams around the world, remote or on-site. Let's talk about how I can contribute to your team.",
             "call-to-action": "Contact Me"
         }
     }

@@ -4,8 +4,8 @@ import HeroSection from "@/components/Sections/HeroSection";
 import CurvedSection from "@/components/Sections/CurvedSection";
 import FadeInUpH2 from "@/components/ui/FadeInUpH2";
 import FadeInUpDiv from "@/components/ui/FadeInUpDiv";
-import Card from "@/components/ui/Card";
-import Button from "@/components/ui/Button";
+import {Card, CardContent} from "@/components/ui/Card";
+import {Button} from "@/components/ui/Button";
 import {FaCheck} from "react-icons/fa6";
 import StarsBackground from "@/components/ui/StarsBackground";
 import { RxCross2 } from "react-icons/rx";
@@ -119,19 +119,21 @@ const ProblemSolutionSection = (
                         )
                     })}
                 </Card>
-                <Card className="col-span-4 md:col-span-6 text-base-100" bodyClassName="relative overflow-hidden rounded-box">
-                    <StarsBackground className="absolute inset-0 w-full h-full" />
-                    <h3 className="card-title m-0! text-[1.5rem] font-[600] z-10">{translation("section2.card2-title")}</h3>
-                    {service?.solutions.map((solution,index)=>{
-                        return(
-                            <div className="flex flex-row gap-2 z-10 " key={index} >
-                                <FaCheck className="mt-[10px]" />
-                                <p className="m-0! opacity-100" >
-                                    {solution}
-                                </p>
-                            </div>
-                        )
-                    })}
+                <Card className="col-span-4 md:col-span-6 text-base-100" >
+                    <CardContent className="relative overflow-hidden rounded-box">
+                        <StarsBackground className="absolute inset-0 w-full h-full" />
+                        <h3 className="card-title m-0! text-[1.5rem] font-[600] z-10">{translation("section2.card2-title")}</h3>
+                        {service?.solutions.map((solution,index)=>{
+                            return(
+                                <div className="flex flex-row gap-2 z-10 " key={index} >
+                                    <FaCheck className="mt-[10px]" />
+                                    <p className="m-0! opacity-100" >
+                                        {solution}
+                                    </p>
+                                </div>
+                            )
+                        })}
+                    </CardContent>
                 </Card>
             </FadeInUpDiv>
         </section>
@@ -160,12 +162,14 @@ const UseCaseSection = (
             <p className="col-span-4 md:col-span-12 text-center">{translation("section3.description")}</p>
             {service?.useCases.map((service, index)=>{
                 return(
-                    <Card key={index} className="col-span-4 w-full" bodyClassName="flex flex-col items-center">
-                        <div className="bg-primary/10 rounded-full p-4">
-                            <Icon query={service.icon} width={35} prefix={"lucide"} className="text-primary"/>
-                        </div>
-                        <h3 className="card-title m-0! text-[1.5rem] font-[600] text-center w-fit">{service.title}</h3>
-                        <p className="!m-0 text-center">{service.description}</p>
+                    <Card key={index} className="col-span-4 w-full" >
+                        <CardContent className="flex flex-col items-center">
+                            <div className="bg-primary/10 rounded-full p-4">
+                                <Icon query={service.icon} width={35} prefix={"lucide"} className="text-primary"/>
+                            </div>
+                            <h3 className="card-title m-0! text-[1.5rem] font-[600] text-center w-fit">{service.title}</h3>
+                            <p className="!m-0 text-center">{service.description}</p>
+                        </CardContent>
                     </Card>
                 )
             })}

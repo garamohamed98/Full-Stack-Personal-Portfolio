@@ -1,19 +1,17 @@
 import React, {Fragment, ReactElement} from "react";
 import {getProjectBySlag} from "@/data/projects";
-import HeroSection from "@/components/Sections/HeroSection";
-import Button from "@/components/ui/Button";
+import {Button} from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import {getTranslations} from "next-intl/server";
 import CurvedSection from "@/components/Sections/CurvedSection";
 import {projectType} from "@/types/project";
 import FadeInUpDiv from "@/components/ui/FadeInUpDiv";
 import Image from "next/image";
-import Card from "@/components/ui/Card";
+import {Card, CardContent} from "@/components/ui/Card";
 import FadeInUpH2 from "@/components/ui/FadeInUpH2";
 import StarsBackground from "@/components/ui/StarsBackground";
-import {FaCheck} from "react-icons/fa6";
-import {RxCross2} from "react-icons/rx";
 import LinkButton from "@/components/ui/LinkButton";
+import {Badge} from "@/components/ui/Badge";
 
 export default async function ProjectDetails (
     {
@@ -27,33 +25,7 @@ export default async function ProjectDetails (
     const translation = await getTranslations("project_details");
     return (
         <main>
-            <HeroSection
-                header={project?.title}
-                description={project?.description}
-            >
-                <div className="flex flex-row gap-10 justify-center mt-10 animate-fadeDown">
-                    {
-                        project?.github_url && (
-                            <a href={project?.github_url}>
-                                <Button className="btn-outline w-35 capitalize">
-                                    <Icon query="github" prefix="simple-icons" width={15} />
-                                    {translation("github_cta")}
-                                </Button>
-                            </a>
-                        )
-                    }
-                    {
-                        project?.live_url && (
-                            <a href={project?.live_url}>
-                                <Button className="w-35 capitalize">
-                                    <Icon query="glob" prefix="lucide" width={12}/>
-                                    {translation("live_cta")}
-                                </Button>
-                            </a>
-                        )
-                    }
-                </div>
-            </HeroSection>
+            <HeaderSection translation={translation} project={project}/>
             {
                 project?.project_overview && (
                     <ProjectOverviewSection translation={translation} project={project} />
@@ -85,6 +57,79 @@ export default async function ProjectDetails (
     )
 }
 
+const HeaderSection = (
+    {
+        translation,
+        project,
+    }:{
+        translation: Awaited<ReturnType<typeof getTranslations>>;
+        project: projectType | undefined;
+    }
+)=>{
+    return (
+        <section className="relative grid grid-cols-1 md:grid-cols-2  md:gap-8 gap-0 text-neutral-content hero-padding items-center section-padding text-center md:text-left">
+            <StarsBackground className="absolute overflow-hidden inset-0 -z-1 w-full h-full" />
+            <div className="flex flex-col gap-4">
+                {project?.tag && (
+                    <Badge variant="outline">{project?.tag}</Badge>
+                )}
+                <h1 className="text-4xl font-bold md:text-6xl tracking-tight">
+                    {project?.title}
+                </h1>
+                <div className="md:hidden flex flex-col items-center">
+                    <video
+                        src={project?.demo_url}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        draggable={false}
+                        className="w-auto max-w-full rounded-lg pointer-events-none select-none"
+                        style={{ height: "50vh" }}
+                    />
+                </div>
+                <p className="md:text-lg text-muted-foreground leading-6 md:leading-8">
+                    {project?.description}
+                </p>
+                <div className="flex flex-row justify-center md:justify-start gap-5">
+                    {
+                        project?.github_url && (
+                            <a href={project?.github_url} target="_blank">
+                                <Button className="btn-outline w-35 capitalize">
+                                    <Icon query="github" prefix="simple-icons" width={15} />
+                                    {translation("github_cta")}
+                                </Button>
+                            </a>
+                        )
+                    }
+                    {
+                        project?.live_url && (
+                            <a href={project?.live_url} target="_blank">
+                                <Button className="w-35 capitalize">
+                                    <Icon query="glob" prefix="lucide" width={12}/>
+                                    {translation("live_cta")}
+                                </Button>
+                            </a>
+                        )
+                    }
+                </div>
+            </div>
+            <div className="hidden md:flex flex-col items-center">
+                <video
+                    src={project?.demo_url}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    draggable={false}
+                    className="w-auto max-w-full pointer-events-none rounded rounded-lg select-none"
+                    style={{ height: "60vh" }}
+                />
+            </div>
+        </section>
+    )
+}
+
 const ProjectOverviewSection = (
     {
         translation,
@@ -95,24 +140,24 @@ const ProjectOverviewSection = (
     }
 ):ReactElement =>{
     return (
-        <CurvedSection className="section-padding grid grid-cols-4 md:grid-cols-12 gap-5">
-            <FadeInUpDiv className={`col-span-4 ${project?.image_url?"md:col-span-6":"md:col-span-12"} flex flex-col gap-5`}>
-                <h2 className="text-[2.5rem] capitalize text-center md:text-left">
+        <CurvedSection  className="section-padding text-center  grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <FadeInUpDiv className={`col-span-1 flex flex-col gap-5`}>
+                <h2 className="text-4xl md:text-6xl font-bold capitalize text-center md:text-left">
                 <span>
                     {translation("section1.title.part1") + " "}
                 </span>
-                    <span className="text-primary">
+                    <span className="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
                     {translation("section1.title.part2")}
                 </span>
                 </h2>
-                <p className="text-center md:text-left">
+                <p className=" text-muted-foreground leading-6 md:leading-8 text-center md:text-left">
                     {project?.project_overview}
                 </p>
             </FadeInUpDiv>
             {
                 project?.image_url && (
-                    <FadeInUpDiv className="col-span-4 md:col-span-6 h-40 md:h-80 relative">
-                        <Image src={project.image_url} alt={"project_image"} fill className="object-contain object-top "  />
+                    <FadeInUpDiv className="col-span-1 w-full aspect-video relative ">
+                        <Image src={project.image_url} alt={"project_image"} fill className="object-contain object-center border border-border rounded rounded-lg"  />
                     </FadeInUpDiv>
                 )
             }
@@ -131,38 +176,42 @@ const ProblemAndSolutionSection = (
     }
 )=>{
     return(
-        <section className="section-padding bg-base-200 flex flex-col gap-5">
-            <FadeInUpH2 className="text-[2.5rem] capitalize text-center ">
+        <section className="section-padding bg-base-200/40 flex flex-col gap-5">
+            <FadeInUpH2 className="text-4xl md:text-6xl font-bold capitalize text-center ">
                 <span>
                     {translation("section2.title.part1") + " "}
                 </span>
-                <span className="text-primary">
+                <span className="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
                     {translation("section2.title.part2")}
                 </span>
             </FadeInUpH2>
             <FadeInUpDiv className="grid grid-cols-4 md:grid-cols-12 gap-5  ">
                 <Card className="col-span-4 md:col-span-6">
-                    <h3 className="card-title m-0! text-[1.5rem] font-[600]">
-                        {translation("section2.subtitle1")}
-                    </h3>
-                    <div className="flex flex-row gap-2 z-10">
-                        <RxCross2 className="opacity-81 mt-[10px]" />
-                        <p className="m-0!">
-                            {project?.the_problem}
-                        </p>
-                    </div>
+                    <CardContent>
+                        <h3 className="card-title m-0! text-[1.5rem] font-[600] capitalize">
+                            {translation("section2.subtitle1")}
+                        </h3>
+                        <div className="flex flex-row gap-2 z-10">
+                            <span className="text-muted-foreground">✘</span>
+                            <p className="m-0! text-muted-foreground">
+                                {project?.the_problem}
+                            </p>
+                        </div>
+                    </CardContent>
                 </Card>
-                <Card className="col-span-4 md:col-span-6 text-base-100" bodyClassName="relative overflow-hidden rounded-box">
+                <Card className="col-span-4 md:col-span-6 text-base-100 relative overflow-hidden" >
                     <StarsBackground className="absolute inset-0 w-full h-full" />
-                    <h3 className="card-title m-0! text-[1.5rem] font-[600] z-10">
-                        {translation("section2.subtitle2")}
-                    </h3>
-                    <div className="flex flex-row gap-2 z-10">
-                        <FaCheck className="mt-[10px]" />
-                        <p className="m-0!">
-                            {project?.the_solution}
-                        </p>
-                    </div>
+                    <CardContent className="z-10">
+                        <h3 className="card-title m-0! text-[1.5rem] font-[600] z-10 capitalize">
+                            {translation("section2.subtitle2")}
+                        </h3>
+                        <div className="flex flex-row gap-2 z-10">
+                            <span className="text-muted-foreground">✔</span>
+                            <p className="m-0! text-muted-foreground">
+                                {project?.the_solution}
+                            </p>
+                        </div>
+                    </CardContent>
                 </Card>
             </FadeInUpDiv>
         </section>
@@ -180,24 +229,24 @@ const FeaturesSection = (
 )=>{
     return (
         <section className="section-padding flex flex-col gap-5">
-            <FadeInUpH2 className="text-[2.5rem] capitalize text-center ">
+            <FadeInUpH2 className="text-4xl md:text-6xl font-bold capitalize text-center ">
                 {translation("section3.title")}
             </FadeInUpH2>
 
-            <FadeInUpDiv className="grid grid-cols-4 md:grid-cols-12 gap-5">
+            <FadeInUpDiv className="grid grid-cols-1 md:grid-cols-4 gap-5">
                 {
                     project?.features?.map((feature, index)=>{
                         return(
-                            <Card className="col-span-4 md:col-span-4" key={index} bodyClassName="flex flex-col items-center">
-                                <div className="bg-primary/10 rounded-full p-4">
-                                    <Icon query={feature.icon} prefix="lucide" width={35} className={`text-primary`}/>
-                                </div>
-                                <h3 className="card-title m-0! text-[1.5rem] font-[600]">
-                                    {feature.title}
-                                </h3>
-                                <p className="m-0!">
-                                    {feature.description}
-                                </p>
+                            <Card key={index} className="col-span-1 text-center">
+                                <CardContent className="flex flex-col gap-5 items-center ">
+                                    <div className="bg-primary/10 rounded-full p-4 text-primary ">
+                                        <Icon query={feature.icon} prefix="lucide" width={25} />
+                                    </div>
+                                    <div className="flex flex-col items-center ">
+                                        <h3 className="card-title m-0! text-lg fontbold capitalize">{feature.title}</h3>
+                                        <p className=" text-muted-foreground  ">{feature.description}</p>
+                                    </div>
+                                </CardContent>
                             </Card>
                         )
                     })
@@ -217,7 +266,7 @@ const TechStackSection = (
     }
 )=>{
     return(
-        <section className="section-grid section-padding bg-base-200">
+        <section className="section-grid section-padding bg-base-200/40">
             <FadeInUpDiv className="col-span-4 md:col-span-12 relative overflow-hidden center-elements rounded-[20px] bg-red">
                 <StarsBackground className="absolute inset-0 w-full h-full" />
                 <div className="z-10 py-10 px-10 md:px-20 w-full md:w-fit flex flex-col items-center gap-10">
@@ -226,7 +275,7 @@ const TechStackSection = (
                         {project?.techs.map((techUsed,index)=>{
                             return(
                                 <div key={index} className="flex flex-col items-center justify-center group gap-2 " >
-                                    <Icon query={techUsed.icon} width={45} prefix={"simple-icons"} className="text-base-100 transition-transform duration-300 group-hover:scale-125"/>
+                                    <Icon query={techUsed.icon} width={45} prefix={techUsed.prefix} className="text-base-100 transition-transform duration-300 group-hover:scale-125"/>
                                     <span className="text-text-inverse opacity-100 md:opacity-0 transition-opacity duration-300 group-hover:opacity-100">{techUsed.title}</span>
                                 </div>
                             )
@@ -248,12 +297,12 @@ const ArchitectureSection = (
     }
 )=>{
     return(
-        <section className="section-padding grid grid-cols-4 md:grid-cols-12 gap-5 md:gap-9">
-            <FadeInUpH2 className="text-[2.5rem] capitalize text-center md:text-left col-span-4 md:col-span-12">
+        <section className="section-padding grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-8 items-center">
+            <FadeInUpH2 className="text-4xl md:text-6xl font-bold capitalize text-center md:text-left col-span-1 md:col-span-2">
                 <span >
                     {translation("section5.title.part1") + " "}
                 </span>
-                <span className="text-primary">
+                <span className="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
                     {translation("section5.title.part2")}
                 </span>
             </FadeInUpH2>
@@ -261,24 +310,24 @@ const ArchitectureSection = (
                 return(
                     <Fragment key={index}>
                         {index % 2 !== 0 && (
-                            <FadeInUpDiv className="col-span-4 md:col-span-6 h-80 relative hidden md:block">
-                                <Image src={architect.url_image} alt={"project_image"} fill className="object-contain object-top "  />
+                            <FadeInUpDiv className="w-full aspect-video hidden relative md:block">
+                                <Image src={architect.url_image} alt={"project_image"} fill className="object-contain object-top border border-border rounded rounded-lg"  />
                             </FadeInUpDiv>
                         )}
-                        <FadeInUpDiv className="flex flex-col gap-3 col-span-4 md:col-span-6">
-                            <h3 className="col-span-4 md:col-span-12 text-[2rem] capitalize! text-center md:text-left">
+                        <FadeInUpDiv className="flex flex-col gap-2 ">
+                            <h3 className="text-2xl md:text-4xl capitalize! text-center md:text-left">
                                 {architect.title}
                             </h3>
-                            <p className="m-0! text-center md:text-left">{architect.description}</p>
+                            <p className="m-0! text-muted-foreground text-center md:text-left">{architect.description}</p>
                         </FadeInUpDiv>
                         {index % 2 !== 1 && (
-                            <FadeInUpDiv className="col-span-4 md:col-span-6 h-60 md:h-80 relative">
-                                <Image src={architect.url_image} alt={"project_image"} fill className="object-contain object-top "  />
+                            <FadeInUpDiv className="w-full aspect-video relative">
+                                <Image src={architect.url_image} alt={"project_image"} fill className="object-contain object-top border border-border rounded rounded-lg"  />
                             </FadeInUpDiv>
                         )}
                         {index % 2 !== 0 && (
-                            <FadeInUpDiv className="col-span-4 md:col-span-6 h-60 md:h-80 relative block md:hidden">
-                                <Image src={architect.url_image} alt={"project_image"} fill className="object-contain object-top "  />
+                            <FadeInUpDiv className="w-full aspect-video relative block md:hidden">
+                                <Image src={architect.url_image} alt={"project_image"} fill className="object-contain object-top border border-border rounded rounded-lg"  />
                             </FadeInUpDiv>
                         )}
                     </Fragment>
@@ -299,42 +348,47 @@ const ResultAndFutureSection = (
     }
 )=>{
     return(
-        <section className="section-padding bg-base-200 flex flex-col gap-5">
+        <section className="section-padding bg-base-200/40 flex flex-col gap-5">
             <FadeInUpDiv className="grid grid-cols-4 md:grid-cols-12 gap-5 ">
                 <Card className="col-span-4 md:col-span-6">
-                    <h3 className="card-title m-0! text-[1.5rem] font-[600]">
-                        {translation("section6.title1")}
-                    </h3>
-                    <div className="flex flex-col ">
-                        {project?.result?.map((result,index)=>{
-                            return(
-                                <div className="flex flex-row gap-2 z-10" key={index}>
-                                    <FaCheck className="mt-[10px]" />
-                                    <p className="m-0!">
-                                        {result}
-                                    </p>
-                                </div>
-                            )
-                        })}
-                    </div>
+                    <CardContent>
+                        <h3 className=" m-0! text-xl font-[600] capitalize">
+                            {translation("section6.title1")}
+                        </h3>
+                        <div className="flex flex-col ">
+                            {project?.result?.map((result,index)=>{
+                                return(
+                                    <div className="flex flex-row gap-2 z-10" key={index}>
+                                        <span className="text-muted-foreground">✔</span>
+                                        <p className="m-0! text-muted-foreground">
+                                            {result}
+                                        </p>
+                                    </div>
+                                )
+                            })}
+                        </div>
+                    </CardContent>
                 </Card>
-                <Card className="col-span-4 md:col-span-6 text-base-100" bodyClassName="relative overflow-hidden rounded-box">
+                <Card className="col-span-4 md:col-span-6 text-base-100 relative overflow-hidden" >
                     <StarsBackground className="absolute inset-0 w-full h-full" />
-                    <h3 className="card-title m-0! text-[1.5rem] font-[600] z-10">
-                        {translation("section6.title2")}
-                    </h3>
-                    <div className="flex flex-col ">
-                        {project?.future_improvements?.map((improvement,index)=>{
-                            return(
-                                <div className="flex flex-row gap-2 z-10" key={index}>
-                                    <FaCheck className="mt-[10px]" />
-                                    <p className="m-0!">
-                                        {improvement}
-                                    </p>
-                                </div>
-                            )
-                        })}
-                    </div>
+                    <CardContent className="z-10">
+
+                        <h3 className=" m-0! text-xl font-[600] w-full capitalize">
+                            {translation("section6.title2")}
+                        </h3>
+                        <div className="flex flex-col ">
+                            {project?.future_improvements?.map((improvement,index)=>{
+                                return(
+                                    <div className="flex flex-row gap-2 z-10" key={index}>
+                                        <span className="text-muted-foreground">✔</span>
+                                        <p className="m-0! text-muted-foreground">
+                                            {improvement}
+                                        </p>
+                                    </div>
+                                )
+                            })}
+                        </div>
+                    </CardContent>
                 </Card>
             </FadeInUpDiv>
         </section>
@@ -353,10 +407,10 @@ const CallToActionSection = (
         <section className="section-grid section-padding">
             <FadeInUpDiv className="col-span-4 md:col-span-12 relative overflow-hidden center-elements p-8 md:p-30 rounded-[50px] text-white">
                 <StarsBackground className="absolute inset-0 w-full h-full" />
-                <h2 className="text-[2.5rem] font-[400] text-center text-base-100 z-10 capitalize ">
+                <h2 className="text-4xl font-bold capitalize text-center z-10">
                     {translation("section7.question")}
                 </h2>
-                <p className="font-[100] opacity-100 z-10">
+                <p className="text-muted-foreground z-10">
                     {translation("section7.invitation")}
                 </p>
                 <div className="flex justify-center z-10">
