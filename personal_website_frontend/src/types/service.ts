@@ -27,3 +27,16 @@ export type serviceType = {
     techsUsed: techUsed[];
     developmentProcesses: developmentProcess[];
 }
+
+export type Service = {
+    slug: string;
+    icon: string;
+    title: string;
+    pricing:string,
+    unit?:string,
+    goal: string;
+    features: string[];
+    gains: string[];
+    examples?:string[];
+    note?: string;
+};
