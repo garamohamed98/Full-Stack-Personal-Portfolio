@@ -1,12 +1,8 @@
-import HeroSection from "@/components/Sections/HeroSection";
 import {useTranslations} from "next-intl";
 import React, {ReactElement} from "react";
 import CurvedSection from "@/components/Sections/CurvedSection";
-import FadeInUpH2 from "@/components/ui/FadeInUpH2";
-import FadeInUpDiv from "@/components/ui/FadeInUpDiv";
 import {getProjects} from "@/data/projects";
 import ProjectSummaryCard from "@/features/content/components/ProjectSummaryCard";
-import FeatureCarousel from "@/components/ui/FeatureCarousel";
 import StarsBackground from "@/components/ui/StarsBackground";
 
 const Projects =(

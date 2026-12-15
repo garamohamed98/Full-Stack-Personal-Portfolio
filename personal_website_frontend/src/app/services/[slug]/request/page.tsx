@@ -9,7 +9,7 @@ import {Input} from "@/components/ui/Input";
 import {Badge} from "@/components/ui/Badge";
 import CardAction from "@/components/ui/CardAction";
 import {Card, CardContent} from "@/components/ui/Card";
-import Select from "@/components/ui/Select";
+import {Select} from "@/components/ui/Select";
 import Textarea from "@/components/ui/Textarea";
 import DatePicker from "@/components/ui/DatePicker";
 import {Controller, FormProvider, useForm, useFormContext} from "react-hook-form";
