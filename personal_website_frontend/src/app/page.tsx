@@ -383,7 +383,7 @@ const ExperienceSection = ()=>{
 
     return(
         <section className="section-padding bg-base-200/40 grid grid-cols-1 md:grid-cols-2 gap-8 texture-light">
-            <FadeInUpDiv className="col-span-1">
+            <FadeInUpDiv className="col-span-1 md:sticky md:top-45 md:self-start">
                 <h2 className="text-4xl md:text-6xl font-bold capitalize text-center md:text-left">
                     Experience
                 </h2>
