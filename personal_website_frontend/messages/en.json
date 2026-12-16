@@ -68,10 +68,10 @@
     "contact":{
         "page": "Contact",
         "header": "Let's Work Together",
-        "description": "If you'd like to discuss a project or opportunity, feel free to send me a message.",
+        "description": "Whether you're looking to collaborate, hire, or bring a project to life, I'd be happy to hear from you. Feel free to get in touch!",
         "section1":{
             "title":"Contact details",
-            "description":"If you'd like to discuss a project, a freelance opportunity, or a job position, feel free to reach out. You can contact me by email, and I'll get back to you as soon as possible.",
+            "description":"If you'd like to discuss a project, a freelance opportunity, or a job position, feel free to reach out by email or fill out the contact form. I'll get back to you as soon as possible.",
             "contact1":{
                 "title":"email",
                 "info":"garamohamed9@gmail.com"
@@ -80,9 +80,6 @@
                 "title":"address",
                 "info":"Tunisia"
             }
-        },
-        "section2":{
-            "title": "Write to Me"
         },
         "section3":{
             "title": "Keep in Touch"

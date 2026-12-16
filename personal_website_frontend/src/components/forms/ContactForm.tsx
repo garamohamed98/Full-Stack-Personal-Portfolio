@@ -26,16 +26,16 @@ const ContactForm = (): ReactElement => {
         <form
             name="contact"
             onSubmit={handleSubmit}
-            className="grid grid-cols-12 md:grid-rows-4 gap-4 md:gap-6"
+            className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6"
         >
             <input type="hidden" name="form-name" value="contact" />
             <input type="hidden" name="bot-field" value="" />
-            <Input type="text" name="name" placeholder={translation("name")} className="w-full col-span-12 md:col-span-3 md:row-span-1 $$input $$input-ghost" />
-            <Input type="text" name="lastName" placeholder={translation("lastName")} className="w-full col-span-12 md:col-span-3 md:row-span-1" />
-            <Textarea name="message" placeholder={translation("message")} className="h-[100px] md:h-full w-full col-span-12 md:col-span-6 md:row-span-3 order-5 md:order-0"></Textarea>
-            <Input name="email" type="email" placeholder={translation("email")} className="w-full col-span-12 md:col-span-6 md:row-span-1" />
-            <Input name="phone" type="tel" placeholder={translation("phone")} className="w-full col-span-12 md:col-span-6 md:row-span-1" />
-            <Button type="submit" className="col-span-12 md:col-span-2 md:col-start-11 order-6 md:order-0" >{translation("callToAction")}</Button>
+            <Input type="text" name="name" placeholder={translation("name")} className="w-full  $$input $$input-ghost" />
+            <Input type="text" name="lastName" placeholder={translation("lastName")} className="w-full  md:row-span-1" />
+            <Input name="email" type="email" placeholder={translation("email")} className="w-full " />
+            <Input name="phone" type="tel" placeholder={translation("phone")} className="w-full " />
+            <Textarea name="message" placeholder={translation("message")} className="h-[100px] md:h-full w-full col-span-1 md:col-span-2"></Textarea>
+            <Button type="submit" className="col-span-1 md:col-span-2 " size="xl">{translation("callToAction")}</Button>
         </form>
     );
 };
