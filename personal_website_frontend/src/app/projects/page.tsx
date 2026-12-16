@@ -1,32 +1,48 @@
-import HeroSection from "@/components/Sections/HeroSection";
 import {useTranslations} from "next-intl";
-import {ReactElement} from "react";
+import React, {ReactElement} from "react";
 import CurvedSection from "@/components/Sections/CurvedSection";
-import FadeInUpH2 from "@/components/ui/FadeInUpH2";
-import FadeInUpDiv from "@/components/ui/FadeInUpDiv";
 import {getProjects} from "@/data/projects";
-import Link from "next/link";
-import Card from "@/components/ui/Card";
-import Image from "next/image";
-import Icon from "@/components/ui/Icon";
-import Badge from "@/components/ui/Badge";
+import ProjectSummaryCard from "@/features/content/components/ProjectSummaryCard";
+import StarsBackground from "@/components/ui/StarsBackground";
 
 const Projects =(
 )=>{
     const translation = useTranslations("projects");
     return(
         <main>
-            <HeroSection
-                page={translation("page")}
-                header={translation("header")}
-                description={translation("description")}
-            />
+            <HeaderSection translation={translation}/>
             <ProjectsSection translation={translation} locale={"en"} />
         </main>
     )
 }
 
 export default Projects;
+
+const HeaderSection = (
+    {
+        translation,
+    }:
+    {
+        translation:ReturnType<typeof useTranslations>;
+    }
+)=>{
+    return(
+        <section className="relative hero-padding flex flex-col  text-neutral-content items-center section-padding text-center" >
+            <StarsBackground className="absolute overflow-hidden inset-0 -z-1 w-full h-full" />
+            <h1 className="text-4xl font-bold md:text-6xl tracking-tight ">
+                <span>
+                    {translation("header.part1") + " "}
+                  </span>
+                <span className="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+                    {translation("header.part2")}
+                  </span>
+            </h1>
+            <p className=" md:text-lg text-muted-foreground leading-6 md:leading-8">
+                {translation("description")}
+            </p>
+        </section>
+    )
+}
 
 const ProjectsSection = (
     {
@@ -43,64 +59,17 @@ const ProjectsSection = (
 
     return (
         <CurvedSection className="section-padding flex flex-col gap-5">
-            <FadeInUpH2 className="text-[3rem] font-[700] text-center md:text-left">
+            <h2 className="text-[3rem] font-[700] text-center md:text-left">
                 <span>{translation("section1.header.part1") + " "}</span>
                 <span className="text-primary">{translation("section1.header.part2")}</span>
-            </FadeInUpH2>
-            <FadeInUpDiv className="section-grid">
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {
                     projects.map((project, index)=>(
-
-                            <Card
-                                key={index}
-                                className="col-span-4  transition-transform transition-shadow duration-300 hover:scale-105 hover:shadow-md"
-                            >
-                                <Link href={`/projects/${project.slug}`} className="flex flex-col gap-2 cursor-pointer">
-                                {project.image_url && (
-                                    <>
-                                        <div className="relative w-full h-40">
-                                            <Image src={project.image_url} alt="personal-portfolioimage" fill className="object-cover" />
-                                        </div>
-                                        <hr className="opacity-10" />
-                                    </>
-                                )}
-                                <h3 className="card-title m-0 text-[18px] font-[600]">{project.title}</h3>
-                                <p className="m-0">{project.description}</p>
-                                <hr className="opacity-10" />
-                                <div className="flex flex-wrap gap-4 p-2">
-                                    {
-                                        project.techs.map((tech, index)=>{
-                                            return(
-                                                <Badge key={index} >
-                                                    <Icon query={tech.icon} prefix="simple-icons" width={12} />
-                                                    {tech.title}
-                                                </Badge>
-                                            )
-                                        })
-                                    }
-                                </div>
-                                </Link>
-                                <div className="flex flex-row gap-4 justify-end p-2" >
-                                    {
-                                        project.github_url && (
-                                            <a href={project.github_url} className="transition-transform duration-300 hover:scale-125 cursor-pointer">
-                                                <Icon query="github" width={20} prefix={"simple-icons"} className="text-neutral transition-transform duration-300 group-hover:scale-125"/>
-                                            </a>
-                                        )
-                                    }
-                                    {
-                                        project.live_url && (
-                                            <a href={project.live_url} className="transition-transform duration-300 hover:scale-125 cursor-pointer">
-                                                <Icon query="globe" width={20} prefix={"lucide"} className="text-neutral transition-transform duration-300 group-hover:scale-125"/>
-                                            </a>
-                                        )
-                                    }
-                                </div>
-                            </Card>
-
+                        <ProjectSummaryCard project={project} key={index} className="col-span-1" />
                     ))
                 }
-            </FadeInUpDiv>
+            </div>
         </CurvedSection>
     )
 }

@@ -1,9 +1,10 @@
 "use client";
-import Button from "../ui/Button";
-import Input from "../ui/Input";
-import Textarea from "../ui/Textarea";
+import {Input} from "../ui/Input";
+
 import {ReactElement} from "react";
 import {useTranslations} from "next-intl";
+import {Button} from "@/components/ui/Button";
+import {Textarea} from "@/components/ui/Textarea";
 
 const PartialContactForm = (): ReactElement => {
     const translation = useTranslations("contact_form");
@@ -32,7 +33,7 @@ const PartialContactForm = (): ReactElement => {
                 <input type="hidden" name="bot-field" value="" />
                 <Input name="email" type="email" placeholder={translation("email")} className="w-full" />
                 <Textarea name="message" placeholder={translation("message")} className="w-full"></Textarea>
-                <Button type="submit">{translation("callToAction")}</Button>
+                <Button type="submit" size="xl">{translation("callToAction")}</Button>
             </form>
         </div>
     );

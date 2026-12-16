@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nunito } from 'next/font/google';
+import { Nunito, Geist } from 'next/font/google';
 import "./globals.css";
 import Navigation from "@/components/layout/Navigation";
 import { NextIntlClientProvider } from "next-intl";
@@ -7,6 +7,9 @@ import Footer from "@/components/layout/Footer";
 import {ReactNode} from "react";
 import LoadingScreen from "@/components/layout/LoadingScreen";
 import LenisProvider from "@/components/layout/LenisProvider";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const nunito = Nunito({
   variable: "--font-nunito",
@@ -25,7 +28,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="mytheme">
+    <html lang="en" data-theme="mytheme" className={cn("font-sans", geist.variable)}>
       <body
         className={`${nunito.variable} antialiased p-0 m-0`}
       >

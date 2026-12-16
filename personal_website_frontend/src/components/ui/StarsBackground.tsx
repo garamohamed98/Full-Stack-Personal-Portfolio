@@ -3,151 +3,125 @@
 import { useEffect, useRef } from "react"
 import * as THREE from "three"
 
-export default function StarsBackground(
-    {
-        className = "",
-    }:{
-      className?: string;
+function createRenderer(): THREE.WebGLRenderer | null {
+  const attempts: THREE.WebGLRendererParameters[] = [
+    { antialias: true, powerPreference: "high-performance" },
+    { antialias: false },
+    { antialias: false, powerPreference: "low-power" },
+  ]
+
+  for (const params of attempts) {
+    try {
+      // Create a fresh canvas each attempt: a canvas that failed can't be reused
+      const canvas = document.createElement("canvas")
+      return new THREE.WebGLRenderer({ canvas, ...params })
+    } catch {
+      // try next config
     }
-) {
+  }
+  return null
+}
+
+export default function StarsBackground({
+                                          className = "",
+                                        }: {
+  className?: string
+}) {
   const mountRef = useRef<HTMLDivElement>(null)
 
-
   useEffect(() => {
-    if (!mountRef.current) return
+    const container = mountRef.current
+    if (!container) return
 
-    console.log("3d are building ")
-
-    //######################################################################################################
+    //##################################################################
     // Renderer
-    //######################################################################################################
+    //##################################################################
+    const renderer = createRenderer()
+    if (!renderer) {
+      console.warn("WebGL is not available, skipping stars background.")
+      return
+    }
 
-    const width = mountRef.current.clientWidth
-    const height = mountRef.current.clientHeight
+    const getSize = () => ({
+      width: Math.max(1, container.clientWidth),
+      height: Math.max(1, container.clientHeight),
+    })
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true })
-
+    const { width, height } = getSize()
     renderer.setSize(width, height)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    renderer.setClearColor(new THREE.Color("#0b0809"),1)
-
-    const container = mountRef.current
+    renderer.setClearColor(new THREE.Color("#0b0809"), 1)
     container.appendChild(renderer.domElement)
 
-    //######################################################################################################
+    //##################################################################
     // Camera
-    //######################################################################################################
-
-    // fov: Controls how wide the camera sees
-    const fov = 75;
-    // aspect: The shape of the screen or the camera example: 1200 / 600 = 2 The screen is twice as wide as it is tall.
-    const aspect = width / height;
-    // near: The closest distance the camera can see
-    const near = 0.1;
-    // far: The maximum visible distance
-    const far = 100;
-
-    const camera = new THREE.PerspectiveCamera(fov, aspect, near, far)
-    // Little back away to see what's in the center of the scene
+    //##################################################################
+    const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 100)
     camera.position.z = 2
 
-
-    // adapting render and camera to the screen size
-
     const resizeObserver = new ResizeObserver(() => {
-      if (!mountRef.current) return
-      const width = mountRef.current.clientWidth
-      const height = mountRef.current.clientHeight
+      const { width, height } = getSize()
       renderer.setSize(width, height)
       camera.aspect = width / height
       camera.updateProjectionMatrix()
     })
-    resizeObserver.observe(mountRef.current)
+    resizeObserver.observe(container)
 
+    //##################################################################
+    // Texture
+    //##################################################################
+    const star = new THREE.TextureLoader().load("/star.png")
 
-    //######################################################################################################
-    // Texture loader
-    //######################################################################################################
-
-    const loader = new THREE.TextureLoader()
-    const star = loader.load("/star.png")
-
-
-
-    //######################################################################################################
+    //##################################################################
     // Geometry
-    //######################################################################################################
-    const particlesGeometry = new THREE.BufferGeometry;
+    //##################################################################
+    const particlesGeometry = new THREE.BufferGeometry()
+    const particlesCount = 10000
+    const posArray = new Float32Array(particlesCount * 3)
 
-
-    const particlesCount = 10000;
-
-    const posArray = new Float32Array(particlesCount *3);
-
-    for(let i = 0; i < particlesCount *3; ++i) {
-      posArray[i] = (Math.random() -0.5) *5
+    for (let i = 0; i < posArray.length; ++i) {
+      posArray[i] = (Math.random() - 0.5) * 5
     }
 
-    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray,3));
-
-    //######################################################################################################
-    // Material
-    //######################################################################################################
-
-    const material = new THREE.PointsMaterial(
-        {
-          size: 0.01,
-          map: star,
-          transparent: true,
-        }
+    particlesGeometry.setAttribute(
+        "position",
+        new THREE.BufferAttribute(posArray, 3)
     )
 
-    //######################################################################################################
-    // Mesh
-    //######################################################################################################
+    //##################################################################
+    // Material + Mesh
+    // (PointsMaterial is unlit, so the PointLight was unnecessary)
+    //##################################################################
+    const material = new THREE.PointsMaterial({
+      size: 0.01,
+      map: star,
+      transparent: true,
+    })
+
     const particleMesh = new THREE.Points(particlesGeometry, material)
-
-
-    //######################################################################################################
-    // Light
-    //######################################################################################################
-    const light = new THREE.PointLight(0xffffff, 2)
-    light.position.set(2, 3, 4)
-
-
-    //######################################################################################################
-    // Scene
-    //######################################################################################################
 
     const scene = new THREE.Scene()
     scene.add(particleMesh)
-    scene.add(light)
 
-
-    //######################################################################################################
+    //##################################################################
     // Animation
-    //######################################################################################################
-    // Target rotation (where we want to go)
+    //##################################################################
     let targetX = 0
     let targetY = 0
-
-    // Current rotation (where we are, starts at 0)
     let currentX = 0
     let currentY = 0
 
-    const handleMouseMovement = (event:MouseEvent)=>{
+    const handleMouseMovement = (event: MouseEvent) => {
       targetY = -event.clientX * 0.0003
       targetX = -event.clientY * 0.0003
     }
-
-    document.addEventListener('mousemove',handleMouseMovement)
+    document.addEventListener("mousemove", handleMouseMovement)
 
     const startTime = performance.now()
+    let animationId = 0
 
-    let animationId: number;
     const animate = () => {
-      const elapsedTime = (performance.now() - startTime) / 1000  // ms → seconds
-      // Update
+      const elapsedTime = (performance.now() - startTime) / 1000
 
       const lerpFactor = 0.05
       currentX += (targetX - currentX) * lerpFactor
@@ -159,31 +133,36 @@ export default function StarsBackground(
       renderer.render(scene, camera)
       animationId = requestAnimationFrame(animate)
     }
-
     animate()
 
-    //######################################################################################################
+    //##################################################################
     // Cleanup
-    //######################################################################################################
-
+    //##################################################################
     return () => {
       cancelAnimationFrame(animationId)
-      document.removeEventListener('mousemove', handleMouseMovement)
+      document.removeEventListener("mousemove", handleMouseMovement)
       resizeObserver.disconnect()
 
       particlesGeometry.dispose()
       material.dispose()
+      star.dispose()
 
-      renderer.forceContextLoss()
+      scene.clear()
       renderer.dispose()
+      renderer.forceContextLoss()
 
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement)
       }
-
-      scene.clear()
     }
   }, [])
 
-  return <div ref={mountRef} className={`${className}`}/>
+  // Fallback color shows if WebGL isn't available
+  return (
+      <div
+          ref={mountRef}
+          className={className}
+          style={{ backgroundColor: "#0b0809" }}
+      />
+  )
 }

@@ -8,6 +8,7 @@ type featureType = {
 type techType = {
     title: string;
     icon: string;
+    prefix: string;
 }
 
 type architectType = {
@@ -19,6 +20,7 @@ type architectType = {
 export type projectType ={
     id: number;
     slug: string;
+    tag?: string;
     title: string;
     description: string;
     github_url?: string;
@@ -32,4 +34,5 @@ export type projectType ={
     architects?: architectType[];
     result?: string[];
     future_improvements?: string[];
+    demo_url: string;
 }

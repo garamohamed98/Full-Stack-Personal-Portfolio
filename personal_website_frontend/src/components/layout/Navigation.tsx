@@ -4,12 +4,15 @@ import { FaLinkedinIn } from "react-icons/fa";
 import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { GiHamburgerMenu } from "react-icons/gi";
-import {MouseEvent, useEffect, useRef, useState} from "react";
+import React, {MouseEvent, useEffect, useRef, useState} from "react";
 import { RxCross2 } from "react-icons/rx";
 import Avatar from "@/components/ui/Avatar";
 import { useLenis } from "lenis/react";
 import Link from "next/link";
 import {Routes} from "@/lib/routes";
+import {cn} from "cn";
+import {buttonVariants} from "@/components/ui/Button";
+import {Calendar} from "lucide-react";
 
 const NavItems = ({
                     onItemClick,
@@ -55,10 +58,10 @@ const NavItems = ({
 const SocialLinks = (): React.ReactElement => {
   return (
       <>
-        <a href="https://github.com/garamohamed98" className="transition-transform duration-300 hover:scale-125">
+        <a href="https://github.com/garamohamed98" target="_blank" className="transition-transform duration-300 hover:scale-125">
           <FaGithub size={20} color="var(--white)" />
         </a>
-        <a href="https://www.linkedin.com/in/gara-mohamed-62516419a/" className="hover:scale-125">
+        <a href="https://www.linkedin.com/in/gara-mohamed-62516419a/" target="_blank" className="hover:scale-125">
           <FaLinkedinIn size={20} color="var(--white)" />
         </a>
       </>
@@ -176,21 +179,22 @@ const TopBar = ({
         <div className={hamburgerButtonStyle} onClick={handleOnHamburgerClick}>
           <GiHamburgerMenu size={20} color="var(--white)" />
         </div>
-        <Link href="/" className="transition-transform duration-300 hover:scale-125 p-1">
-          <Avatar
-              avatarSize={40}
-              imageSrc={"/images/personal-pro-image.png"}
-              imageAlt="Personal Image"
-              imageWidth={259}
-              imageHeight={247}
-              bodyClassName="p-0!"
-          />
+        <Link href="/" className="transition-transform duration-300 hover:scale-101 p-1">
+          <span className="font-thin uppercase tracking-[0.25em] text-xs text-base-100">Mohamed Gara</span>
         </Link>
         <ul className={navItemStyle}>
           <NavItems />
         </ul>
+        <Link href="/book" className={cn(buttonVariants(),"block md:hidden w-fit flex flex-row")}>
+          <Calendar />
+          Let's Talk
+        </Link>
         <div className={socialLinkStyle}>
           <SocialLinks />
+          <Link href="/book" className={cn(buttonVariants())}>
+            <Calendar />
+            Let's Talk
+          </Link>
         </div>
       </div>
   );

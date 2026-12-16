@@ -90,7 +90,7 @@ const Content = (
             md:[clip-path:url(#clip-curved-white-block-section-desktop)]
             w-full h-[100px]
             mb-[-2px]" />
-            <div className={bodyClassName +" bg-white-base text-black !pt-0 p-8 rounded-b-[18px] -mt-4"}>
+            <div className={bodyClassName +" bg-white-base text-black !pt-10 p-8 rounded-b-[18px] -mt-4"}>
                 {children}
             </div>
         </>
