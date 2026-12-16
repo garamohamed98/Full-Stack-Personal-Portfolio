@@ -1,9 +1,10 @@
 "use client";
 import {Input} from "../ui/Input";
-import Textarea from "../ui/Textarea";
+
 import {ReactElement} from "react";
 import {useTranslations} from "next-intl";
 import {Button} from "@/components/ui/Button";
+import {Textarea} from "@/components/ui/Textarea";
 
 const PartialContactForm = (): ReactElement => {
     const translation = useTranslations("contact_form");

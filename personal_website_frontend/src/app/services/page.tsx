@@ -63,10 +63,10 @@ const HeaderSection = (
                     {translation("description")}
                 </p>
                 <div className="flex flex-col md:flex-row  justify-center md:justify-start gap-5">
-                    <Link href={"/services"} className={cn(buttonVariants({variant: "outline"}))}>
+                    <Link href={"/services"} className={cn(buttonVariants({variant: "outline-dark",size: "xl"}))}>
                         {translation("call-to-action1")}
                     </Link>
-                    <Link href="/book" className={cn(buttonVariants())}>
+                    <Link href="/book" className={cn(buttonVariants({size:"xl"}))}>
                         <Calendar />
                         Book A Free Consultation
                     </Link>

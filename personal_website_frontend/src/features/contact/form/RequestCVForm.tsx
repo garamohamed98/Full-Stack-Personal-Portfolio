@@ -43,6 +43,7 @@ const RequestCVForm = (
             setIsSent(true);
 
         } catch (error){
+            setIsError(true);
             console.error("Form submission error:", error);
         } finally {
             setSubmitting(false);
@@ -67,7 +68,7 @@ const RequestCVForm = (
                     <span className="text-red">Failed to send your request. Please try again!</span>
                 )}
             </div>
-            <Button type="submit" variant="outline" className="w-full md:w-35" disabled={isSubmitting}>
+            <Button type="submit" variant="outline-dark" className="w-full md:w-35" disabled={isSubmitting} size="xl">
                 {isSubmitting?"Sending ...":"Request My CV"}
             </Button>
         </form>

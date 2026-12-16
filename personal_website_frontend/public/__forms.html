@@ -2,19 +2,26 @@
 <head></head>
 <body>
 
-<form name="service-form" data-netlify="true" hidden netlify-honeypot="bot-field">
-    <input type="hidden" name="form-name" value="service-form" />
+<form
+        name="booking-form"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        hidden
+>
+    <input type="hidden" name="form-name" value="booking-form" />
     <input type="hidden" name="bot-field" />
-    <input name="serviceNeeded" type="text" />
-    <input name="projectType" type="text" />
-    <input name="firstName" type="text" />
-    <input name="lastName" type="text" />
-    <input name="email" type="text" />
-    <input name="companyName" type="text" />
-    <input name="country" type="text" />
-    <input name="projectDescription" type="text" />
+
     <input name="bookingDate" type="text" />
     <input name="bookingTime" type="text" />
+
+    <input name="fullName" type="text" />
+    <input name="email" type="email" />
+    <input name="talkingLanguage" type="text" />
+
+    <input name="companyName" type="text" />
+    <input name="country" type="text" />
+
+    <textarea name="note"></textarea>
 </form>
 
 <form name="contact" data-netlify="true" hidden netlify-honeypot="bot-field">
