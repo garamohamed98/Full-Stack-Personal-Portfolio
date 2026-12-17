@@ -70,7 +70,7 @@ export default function StarsBackground({
     //##################################################################
     // Texture
     //##################################################################
-    const star = new THREE.TextureLoader().load("/star.png")
+    const star = new THREE.TextureLoader().load("/star1.png")
 
     //##################################################################
     // Geometry
