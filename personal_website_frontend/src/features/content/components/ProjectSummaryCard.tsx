@@ -21,16 +21,17 @@ const ProjectSummaryCard = (
     return(
         <Card
             {...props}
-            className={`transition-all duration-300 ease-in-out hover:scale-102 hover:shadow-sm ${className}`}
+            className={`transition-all duration-300 ease-in-out hover:scale-102 hover:shadow-sm h-full ${className}`}
         >
-            {project.image_url && (
-                <Link href={`/projects/${project.slug}`} className="flex flex-col gap-2 cursor-pointer ">
-                    <div className="relative w-full aspect-video ">
-                        <Image src={project.image_url} alt="personal-portfolioimage" fill className="object-cover" />
-                    </div>
-                </Link>
-            )}
+
             <CardContent className="flex flex-col h-full gap-2 ">
+                {project.image_url && (
+                    <Link href={`/projects/${project.slug}`} className="flex flex-col gap-2 cursor-pointer border border-border rounded rounded-lg">
+                        <div className="relative w-full aspect-video rounded rounded-lg">
+                            <Image src={project.image_url} alt="personal-portfolioimage" fill className="object-cover rounded rounded-lg" />
+                        </div>
+                    </Link>
+                )}
                 <Link href={`/projects/${project.slug}`} className="flex flex-col gap-2 cursor-pointer ">
                     {project.tag && (
                         <Badge variant="outline">{project.tag}</Badge>

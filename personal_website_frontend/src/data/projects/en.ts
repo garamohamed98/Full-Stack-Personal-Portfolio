@@ -14,7 +14,7 @@ export const project_en: projectType[] = [
             "https://github.com/garamohamed98/ai-powered-teaching-platform",
         project_overview:
             "An AI-powered educational platform built with Spring Boot and Angular, designed around the idea that everyone learns differently. By leveraging Gemini Flash, it adapts to each student's individual needs, understanding, and learning pace to deliver personalized explanations and exercises. Whether a student needs a different perspective on a concept, more practice, or guidance to overcome knowledge gaps, the platform creates an independent learning experience that helps them build understanding, strengthen their skills, and master their courses at their own pace.",
-        image_url: "/images/projects/aiteachingplatform/desktop.png",
+        image_url: "/images/projects/aiteachingplatform/desktop-compressed.png",
 
         the_problem:
             "Traditional learning often follows a one-size-fits-all approach, delivering the same explanations, exercises, and learning pace to everyone. But students have different levels of understanding, learning abilities, and ways of perceiving information. What makes a concept clear to one student might leave another struggling, making it difficult to overcome knowledge gaps and learn effectively.",
@@ -129,7 +129,7 @@ export const project_en: projectType[] = [
         project_overview:
             "An interactive space exploration experience combining Three.js 3D visualization, real NASA astronomical data, and AI integration. The platform allows users to explore exoplanets in a 3D environment and interact with an AI companion to discover information about the planets.",
 
-        image_url: "/images/projects/spaceagent/desktop.png",
+        image_url: "/images/projects/spaceagent/desktop-compressed.png",
 
         the_problem:
             "Astronomical information is often presented through scientific databases and technical interfaces that can be difficult for non-specialists to explore and understand. Discovering exoplanets through traditional data representations does not always provide an engaging or intuitive learning experience.",
@@ -205,7 +205,7 @@ export const project_en: projectType[] = [
         project_overview:
             "A freelance web development project for Lingare Mahdia, a social innovation hub in Mahdia. The platform combines an institutional website with a structured booking experience, allowing visitors to discover the hub's facilities and submit reservation requests for coworking spaces, meeting rooms, training rooms, and event areas.",
 
-        image_url: "/images/projects/lingare/desktop-reservation.png",
+        image_url: "/images/projects/lingare/desktop-reservation-compressed.png",
 
         the_problem:
             "Visitors interested in using Lingare Mahdia's facilities need a clear way to discover the different spaces and understand their booking possibilities. Managing reservations also requires collecting structured information about activities, selected spaces, dates, schedules, participants, and equipment requirements.",
@@ -307,7 +307,7 @@ export const project_en: projectType[] = [
         project_overview:
             "A freelance web development project for CinéAlpha, a cinema in Mahdia, Tunisia. The platform provides a digital experience for discovering movies and booking cinema tickets. It combines movie listings, screening schedules, interactive seat selection, secure user accounts, and reservation management with an administrative interface for monitoring bookings and revenue.",
 
-        image_url: "/images/projects/cinealphamahdia/desktop-reservation.png",
+        image_url: "/images/projects/cinealphamahdia/desktop-reservation-compressed.png",
 
         the_problem:
             "Cinema customers need a convenient way to discover currently showing movies, check screening schedules, and reserve their preferred seats. At the same time, managing seat availability and reservations requires reliable data handling to prevent conflicting bookings, especially when multiple customers attempt to reserve the same seats.",

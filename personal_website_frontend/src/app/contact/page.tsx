@@ -1,16 +1,15 @@
 import CurvedSection from "@/components/Sections/CurvedSection";
 import HeroSection from "@/components/Sections/HeroSection";
 import { useTranslations } from "next-intl";
-import {FaFacebookSquare, FaGithub, FaInstagram, FaLinkedinIn, FaYoutube} from "react-icons/fa";
+import {FaGithub, FaLinkedinIn} from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { FaLocationDot } from "react-icons/fa6";
 import React, {ElementType, ReactElement} from "react";
 import CurvedWhiteBlockSection from "@/components/Sections/CurvedWhiteBlockSection";
-import ContactForm from "@/components/forms/ContactForm";
+import ContactForm from "@/features/contact/form/ContactForm";
 import FadeInUpH2 from "@/components/ui/FadeInUpH2";
 import FadeInUpDiv from "@/components/ui/FadeInUpDiv";
 import StarsBackground from "@/components/ui/StarsBackground";
-import {CardContent} from "@/components/ui/Card";
 
 
 
@@ -101,7 +100,7 @@ const ContactDetailsSection = (
                         <span>{translation("section1.title").split(' ')[1]}</span>
                     </FadeInUpH2>
                     <FadeInUpDiv className="col-span-4 md:col-span-8 text-center md:text-left">
-                        <p>{translation("section1.description")}</p>
+                        <p className="text-muted-foreground">{translation("section1.description")}</p>
                     </FadeInUpDiv>
                     <FadeInUpDiv className="col-span-4 md:col-span-4">
                         {contactInfosData.map((contactInfo, index) => {

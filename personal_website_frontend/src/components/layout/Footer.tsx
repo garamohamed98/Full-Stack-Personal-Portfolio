@@ -2,7 +2,7 @@ import { FooterRoutes } from "@/lib/routes";
 import Link from "next/link";
 import { MdEmail } from "react-icons/md";
 import { FaLocationDot } from "react-icons/fa6";
-import PartialContactForm from "../forms/PartialContactForm";
+import PartialContactForm from "../../features/contact/form/PartialContactForm";
 import {ReactElement} from "react";
 import {useTranslations} from "next-intl";
 import { FaGithub } from "react-icons/fa";

@@ -69,7 +69,7 @@ const HeaderSection = (
     return (
         <section className="relative grid grid-cols-1 md:grid-cols-2  md:gap-8 gap-0 text-neutral-content hero-padding items-center section-padding text-center md:text-left">
             <StarsBackground className="absolute overflow-hidden inset-0 -z-1 w-full h-full" />
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 items-center md:items-start">
                 {project?.tag && (
                     <Badge variant="outline">{project?.tag}</Badge>
                 )}
@@ -199,8 +199,8 @@ const ProblemAndSolutionSection = (
                         </div>
                     </CardContent>
                 </Card>
-                <Card className="col-span-4 md:col-span-6 text-base-100 relative overflow-hidden" >
-                    <StarsBackground className="absolute inset-0 w-full h-full" />
+                <Card className="col-span-4 md:col-span-6 text-base-100 relative overflow-hidden bg-black" >
+                    <StarsBackground className="absolute inset-0 w-full h-full opacity-30" />
                     <CardContent className="z-10">
                         <h3 className="card-title m-0! text-[1.5rem] font-[600] z-10 capitalize">
                             {translation("section2.subtitle2")}
@@ -369,8 +369,8 @@ const ResultAndFutureSection = (
                         </div>
                     </CardContent>
                 </Card>
-                <Card className="col-span-4 md:col-span-6 text-base-100 relative overflow-hidden" >
-                    <StarsBackground className="absolute inset-0 w-full h-full" />
+                <Card className="col-span-4 md:col-span-6 text-base-100 relative overflow-hidden bg-black" >
+                    <StarsBackground className="absolute inset-0 w-full h-full opacity-30" />
                     <CardContent className="z-10">
 
                         <h3 className=" m-0! text-xl font-[600] w-full capitalize">
@@ -405,8 +405,8 @@ const CallToActionSection = (
 )=>{
     return(
         <section className="section-grid section-padding">
-            <FadeInUpDiv className="col-span-4 md:col-span-12 relative overflow-hidden center-elements p-8 md:p-30 rounded-[50px] text-white">
-                <StarsBackground className="absolute inset-0 w-full h-full" />
+            <FadeInUpDiv className="col-span-4 md:col-span-12 relative overflow-hidden center-elements p-8 md:p-30 rounded-[50px] text-white bg-black">
+                <StarsBackground className="absolute inset-0 w-full h-full opacity-30" />
                 <h2 className="text-4xl font-bold capitalize text-center z-10">
                     {translation("section7.question")}
                 </h2>
