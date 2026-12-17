@@ -10,13 +10,13 @@ import {
 import { cn } from "@/lib/utils"
 
 const slides = [
-    { src: "/images/projects/lingare/lingare-demo.mp4", alt: "Portrait 1" },
-    { src: "/images/projects/cinealphamahdia/cinealpha-demo.mp4", alt: "Portrait 2" },
-    { src: "/images/projects/aiteachingplatform/aiteaching-demo.mp4", alt: "Portrait 3" },
-    { src: "/images/projects/spaceagent/space-demo.mp4", alt: "Portrait 4" },
+    { src: "/images/projects/lingare/lingare-demo-compressed.mp4", alt: "Portrait 1" },
+    { src: "/images/projects/cinealphamahdia/cinealpha-demo-compressed.mp4", alt: "Portrait 2" },
+    { src: "/images/projects/aiteachingplatform/aiteaching-demo-compressed.mp4", alt: "Portrait 3" },
+    { src: "/images/projects/spaceagent/space-demo-compressed.mp4", alt: "Portrait 4" },
 ]
 
-const loopedSlides = [...slides, ...slides]
+const loopedSlides = [...slides]
 const totalSlides = loopedSlides.length
 
 const CARD_W_MOBILE = 175
@@ -146,11 +146,12 @@ export default function FeatureCarousel() {
                                     )}
                                 >
                                     <video
-                                        src={slide.src}
+                                        src={isVisible ? slide.src : undefined}
                                         autoPlay
                                         loop
                                         muted
                                         playsInline
+                                        preload={isVisible ? "auto" : "none"}
                                         draggable={false}
                                         className="pointer-events-none select-none object-cover"
                                     />

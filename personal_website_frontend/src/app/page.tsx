@@ -16,6 +16,7 @@ import Avatar from "@/components/ui/Avatar";
 import {Badge} from "@/components/ui/Badge";
 import {Separator} from "@/components/ui/separator";
 import RequestCVForm from "@/features/contact/form/RequestCVForm";
+import ProjectSummaryCard from "@/features/content/components/ProjectSummaryCard";
 
 export default function Home(
 ) {
@@ -39,14 +40,6 @@ const HeaderSection = (
       translation:ReturnType<typeof useTranslations>;
     }
 ):ReactElement=>{
-  const techs = [
-      {"title":"Spring Boot","icon":"spring"},
-      {"title": "Next.js","icon":"nextdotjs"},
-      {"title": "Django","icon":"django"},
-      {"title": "Tailwind CSS","icon":"tailwindcss"},
-      {"title": "Postgresql","icon":"postgresql"},
-      {"title": "Docker","icon":"docker"},
-  ]
   return (
       <section className="relative grid grid-cols-1 md:grid-cols-2  md:gap-8 gap-0 text-neutral-content hero-padding items-center section-padding text-center md:text-left" >
           <StarsBackground className="absolute overflow-hidden inset-0 -z-1 w-full h-full" />
@@ -86,15 +79,15 @@ const HeaderSection = (
 
 export function TechMarquee() {
     const stack = [
-        "Java",
-        "Spring Boot",
-        "Python",
-        "Django",
-        "TypeScript",
-        "Next.js",
-        "Angular",
-        "PostgreSQL",
-        "Docker",
+        { icon: "Java", query: "java" },
+        { icon: "Spring Boot", query: "springboot" },
+        { icon: "Python", query: "python" },
+        { icon: "Django", query: "django" },
+        { icon: "TypeScript", query: "typescript" },
+        { icon: "Next.js", query: "nextdotjs" },
+        { icon: "Angular", query: "angular" },
+        { icon: "PostgreSQL", query: "postgresql" },
+        { icon: "Docker", query: "docker" },
     ];
     return (
         <div className="w-full overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
@@ -105,10 +98,10 @@ export function TechMarquee() {
                         className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm font-medium text-zinc-200 backdrop-blur-sm"
                     >
                         <span className="text-primary">
-                            <Icon query={tech} prefix={"simple-icons"} width={15} />
+                            <Icon query={tech.query} prefix={"simple-icons"} width={15} />
                         </span>
 
-                                {tech}
+                                {tech.icon}
                     </span>
                 ))}
             </div>
@@ -391,58 +384,60 @@ const ExperienceSection = ()=>{
                     Remote and on-site roles with international teams, plus freelance projects, shipping web features and AI integrations.
                 </p>
             </FadeInUpDiv >
-            <FadeInUpDiv className="col-span-1 flex flex-col gap-2">
+            <div className="col-span-1 flex flex-col gap-2">
                 {experiences.map((experience,index)=>{
                     return(
                         <a href={experience.companyLink} target="_blank" key={index}>
-                            <Card className=" transition-all duration-300 ease-in-out hover:scale-102 hover:shadow-sm">
-                                <CardContent className="flex flex-col gap-3">
-                                    <Badge variant="outline" className="flex md:hidden">{experience.tag}</Badge>
-                                    <div className="flex flex-row items-start gap-4">
-                                        {
-                                            experience.companyImage ? (
-                                                    <Avatar
-                                                        avatarSize={50}
-                                                        imageSrc={experience.companyImage.src}
-                                                        imageAlt={experience.companyImage.alt}
-                                                        imageWidth={experience.companyImage.width}
-                                                        imageHeight={experience.companyImage.height}
-                                                    />
-                                                ):
-                                                (<div className="bg-primary/10 rounded-full p-4 h-12 w-12 flex flex-col items-center justify-center">
-                                                    <p className="!m-0 !p-0 text-[1.2rem] font-[600]">{experience.companyName.charAt(0)}</p>
-                                                </div>)
-                                        }
-                                        <div className="flex flex-col items-left gap-0 p-0 m-0 w-full ">
-                                            <div className="flex flex-col md:flex-row md:justify-between md:items-center">
-                                                <div className="flex flex-row gap-2 items-center">
-                                                    <h3 className="card-title m-0! text-[18 px] font-[600]">{experience.workTitle}</h3>
-                                                    <Badge variant="outline" className="hidden md:flex">{experience.tag}</Badge>
+                            <FadeInUpDiv>
+                                <Card className=" transition-all duration-300 ease-in-out hover:scale-102 hover:shadow-sm">
+                                    <CardContent className="flex flex-col gap-3">
+                                        <Badge variant="outline" className="flex md:hidden">{experience.tag}</Badge>
+                                        <div className="flex flex-row items-start gap-4">
+                                            {
+                                                experience.companyImage ? (
+                                                        <Avatar
+                                                            avatarSize={50}
+                                                            imageSrc={experience.companyImage.src}
+                                                            imageAlt={experience.companyImage.alt}
+                                                            imageWidth={experience.companyImage.width}
+                                                            imageHeight={experience.companyImage.height}
+                                                        />
+                                                    ):
+                                                    (<div className="bg-primary/10 rounded-full p-4 h-12 w-12 flex flex-col items-center justify-center">
+                                                        <p className="!m-0 !p-0 text-[1.2rem] font-[600]">{experience.companyName.charAt(0)}</p>
+                                                    </div>)
+                                            }
+                                            <div className="flex flex-col items-left gap-0 p-0 m-0 w-full ">
+                                                <div className="flex flex-col md:flex-row md:justify-between md:items-center">
+                                                    <div className="flex flex-row gap-2 items-center">
+                                                        <h3 className="card-title m-0! text-[18 px] font-[600]">{experience.workTitle}</h3>
+                                                        <Badge variant="outline" className="hidden md:flex">{experience.tag}</Badge>
+                                                    </div>
+                                                    <p className="m-0! leading-normal! text-muted-foreground">{formatDateExperience(experience.dateFrom,experience.dateTo)}</p>
                                                 </div>
-                                                <p className="m-0! leading-normal! text-muted-foreground">{formatDateExperience(experience.dateFrom,experience.dateTo)}</p>
+                                                <p >
+                                                    <span className="text-primary p-0 m-0 opacity-100 whitespace-nowrap">@{experience.companyName}</span>{' '}
+                                                    <i className="m-0! leading-normal! whitespace-nowrap">{`${experience.location} - ${experience.workMode}`}</i>
+                                                </p>
                                             </div>
-                                            <p >
-                                                <span className="text-primary p-0 m-0 opacity-100 whitespace-nowrap">@{experience.companyName}</span>{' '}
-                                                <i className="m-0! leading-normal! whitespace-nowrap">{`${experience.location} - ${experience.workMode}`}</i>
-                                            </p>
                                         </div>
-                                    </div>
-                                    <p className="text-muted-foreground">
-                                        {experience.description}
-                                    </p>
-                                    <Separator className="opacity-60"/>
-                                    <div className="flex flex-wrap gap-2">
-                                        {experience.skills.map((skill, index) => {
-                                            return <Badge variant="secondary" key={index}><Icon query={skill.query} prefix={"simple-icons"} width={10}/><span>{skill.value}</span></Badge>
-                                        })}
-                                    </div>
-                                </CardContent>
-                            </Card>
+                                        <p className="text-muted-foreground">
+                                            {experience.description}
+                                        </p>
+                                        <Separator className="opacity-60"/>
+                                        <div className="flex flex-wrap gap-2">
+                                            {experience.skills.map((skill, index) => {
+                                                return <Badge variant="secondary" key={index}><Icon query={skill.query} prefix={"simple-icons"} width={10}/><span>{skill.value}</span></Badge>
+                                            })}
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            </FadeInUpDiv>
                             </a>
                     )
                 })}
 
-            </FadeInUpDiv>
+            </div>
         </section>
     )
 }
@@ -469,69 +464,16 @@ const ProjectsSection = (
                     {translation("section3.title.part2")}
                 </span>
             </FadeInUpH2>
-            <FadeInUpDiv className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {
                     projectSummary.map((project, index)=>(
-                        <Card
-                            key={index}
-                            className="col-span-1 transition-all duration-300 ease-in-out hover:scale-102 hover:shadow-sm"
-
-                        >
-                            {project.image_url && (
-                                <Link href={`/projects/${project.slug}`} className="flex flex-col gap-2 cursor-pointer ">
-                                    <div className="relative w-full aspect-video ">
-                                        <Image src={project.image_url} alt="personal-portfolioimage" fill className="object-cover" />
-                                    </div>
-                                </Link>
-                            )}
-                            <CardContent className="flex flex-col h-full gap-2 ">
-                                <Link href={`/projects/${project.slug}`} className="flex flex-col gap-2 cursor-pointer ">
-                                    {project.tag && (
-                                        <Badge variant="outline">{project.tag}</Badge>
-                                    )}
-                                    <h3 className="card-title m-0 text-xl font-[600]">{project.title}</h3>
-                                    <p className="m-0 text-muted-foreground ">{project.description}</p>
-                                    <div className="flex flex-wrap gap-2 ">
-                                        {
-                                            project.techs.map((tech, index)=>{
-                                                return(
-                                                    <Badge key={index} variant="secondary">
-                                                        <Icon query={tech.icon} prefix={tech.prefix} width={12} />
-                                                        {tech.title}
-                                                    </Badge>
-                                                )
-                                            })
-                                        }
-                                    </div>
-                                </Link>
-
-                                <div className="flex flex-col gap-2 justify-end  flex-1 h-full items-end " >
-                                    <Separator  />
-                                    <div className="flex flex-row gap-4 items-center">
-                                        {
-                                            project.github_url && (
-                                                <a href={project.github_url} target="_blank" className="transition-transform duration-300 hover:scale-110 cursor-pointer flex flex-row items-center gap-2">
-                                                    <Icon query="github" width={15} prefix={"simple-icons"} className=" transition-transform duration-300 group-hover:scale-125"/>
-                                                    <span>Github link</span>
-                                                </a>
-                                            )
-                                        }
-                                        {
-                                            project.live_url && (
-                                                <a href={project.live_url} target="_blank" className="transition-transform duration-300 hover:scale-110 cursor-pointer flex flex-row items-center gap-2">
-                                                    <Icon query="globe" width={15} prefix={"lucide"} className=" transition-transform duration-300 group-hover:scale-125 "/>
-                                                    <span>Live link</span>
-                                                </a>
-                                            )
-                                        }
-                                    </div>
-                                </div>
-                            </CardContent>
-                        </Card>
+                        <FadeInUpDiv key={index}>
+                            <ProjectSummaryCard project={project}  />
+                        </FadeInUpDiv>
 
                     ))
                 }
-            </FadeInUpDiv>
+            </div>
             <FadeInUpDiv className="flex flex-row justify-end pt-5">
                 <LinkButton href={"/projects"} >
                     {translation("section2.call-to-action")}
@@ -550,8 +492,8 @@ const CallToActionSection = (
 ): ReactElement=>{
     return (
         <section className="section-grid bg-base-200 section-padding">
-            <FadeInUpDiv className="col-span-4 md:col-span-12 relative overflow-hidden center-elements p-8 md:p-30 rounded-[50px] text-white">
-                <StarsBackground className="absolute inset-0 w-full h-full" />
+            <FadeInUpDiv className="col-span-4 md:col-span-12 relative overflow-hidden center-elements p-8 md:p-30 rounded-[50px] text-white bg-black">
+                <StarsBackground className="absolute inset-0 w-full h-full opacity-30" />
                 <h2 className="text-4xl font-bold capitalize text-center z-10">{translation("section4.header")}</h2>
                 <p className=" md:text-lg text-muted-foreground leading-6 md:leading-8 z-10">
                     {translation("section4.description")}

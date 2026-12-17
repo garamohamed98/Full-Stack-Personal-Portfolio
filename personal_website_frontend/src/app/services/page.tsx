@@ -582,14 +582,14 @@ const AboutProjectCTASection = (
 )=>{
     return (
         <section className="section-grid section-padding">
-            <FadeInUpDiv className="col-span-4 md:col-span-12 relative overflow-hidden center-elements p-8 md:p-30 rounded-[50px] text-white">
-                <StarsBackground className="absolute inset-0 w-full h-full" />
+            <FadeInUpDiv className="col-span-4 md:col-span-12 relative overflow-hidden center-elements p-8 md:p-30 rounded-[50px] text-white bg-black">
+                <StarsBackground className="absolute inset-0 w-full h-full opacity-30" />
                 <h2 className="text-4xl font-bold capitalize text-center z-10">Have something else in mind?</h2>
                 <p className=" md:text-lg text-muted-foreground leading-6 md:leading-8 z-10">
                     Book a free consultation to discuss your goals, review your requirements, and figure out the right approach. Don't see what you're looking for in the services above? We can discuss that too.
                 </p>
                 <div className="flex justify-center z-10">
-                    <Link href="/book" className={cn(buttonVariants())}>
+                    <Link href="/book" className={cn(buttonVariants({size:"xl"}))}>
                         <Calendar />
                         Book A Free Consultation
                     </Link>
