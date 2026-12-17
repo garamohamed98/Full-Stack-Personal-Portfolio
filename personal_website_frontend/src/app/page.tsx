@@ -61,7 +61,7 @@ const HeaderSection = (
               <i className="text-sm md:text-lg  font-light ">{translation("tag")}</i>
               <div className="flex flex-col md:flex-row justify-center md:justify-start gap-5">
                   <RequestCVForm className="w-full" />
-                  <Link href={"/Projects"}>
+                  <Link href={"/projects"}>
                       <Button className="w-full md:w-35" size="xl">
                           {translation("call-to-action1")}
                       </Button>
