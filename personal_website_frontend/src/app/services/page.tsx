@@ -13,8 +13,10 @@ import VerticalProjectsCarousel from "@/features/content/components/VerticalProj
 import {Service} from "@/types/service";
 import Icon from "@/components/ui/Icon";
 import {cn} from "cn";
-import {Calendar, Gift, Repeat} from "lucide-react";
+import {Calendar, CircleCheck, Gift, Repeat} from "lucide-react";
 import {Separator} from "@/components/ui/separator";
+import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs";
+import {tabs} from "@/features/content/data/service";
 
 
 
@@ -216,78 +218,65 @@ const ServicesSection = (
                 <span >Digital Solutions </span>
                 <span className="text-primary">for Your Business</span>
             </FadeInUpH2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <Tabs className="flex flex-col items-center gap-8">
+                <TabsList>
+                    {tabs.map((tab, index) => (
+                        <TabsTrigger value={tab.value} key={index}>{tab.label}</TabsTrigger>
+                    ))}
+                </TabsList>
                 {
-                    services.map((service, index) => (
-                        <FadeInUpDiv key={index} className="h-full col-span-1" >
-                            <Card
-                                key={index}
-                                className="h-full"
-                            >
-                                <CardContent className="flex flex-col gap-4  ">
-                                    <div className="flex flex-row ">
-                                        <div className="bg-primary/10 rounded-full p-4 text-primary ">
-                                            <Icon query={service.icon} prefix="lucide" width={25} />
-                                        </div>
-                                    </div>
-                                    <div className="flex flex-col gap-2">
-                                        <h3 className="card-title m-0! text-lg fontbold capitalize">{service.title}</h3>
-                                        <p className="text-primary">
-                                            <span  className="text-3xl font-black uppercase w-full ">{service.pricing}</span>
-                                            {
-                                                service.unit && (
-                                                    <span>{" " + service.unit}</span>
-                                                )
-                                            }
-                                        </p>
-                                        <p className=" text-muted-foreground  ">{service.goal}</p>
-                                        <div className="flex flex-col gap-2 z-10 text-muted-foreground">
-                                            {
-                                                service.features.map((feature, index) => (
-                                                    <p key={index} >
-                                                        <span >▸ </span>
-                                                        <span >
-                                                        {feature}
-                                                    </span>
+                    tabs.map((tab, index) => (
+                        <TabsContent value={tab.value} key={index} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            {
+                                tab.items.map((service, index) => (
+                                    <FadeInUpDiv key={index} className="h-full col-span-1" >
+                                        <Card
+                                            key={index}
+                                            className="h-full bg-linear-to-tr from-base-200/60 to-base-100"
+                                        >
+                                            <CardContent className="flex flex-col gap-6 ">
+                                                <div className="flex flex-col gap-2">
+                                                    <h3 className="text-sm font-bold capitalize text-primary">{service.title}</h3>
+                                                    <p className="text-sm capitalize ">
+                                                        {!service.exact && (
+                                                            <span className="font-bold">From </span>
+                                                        )}
+                                                        <span  className="text-4xl font-bold uppercase">{service.price}</span>
+                                                        <span>{service.unit}</span>
                                                     </p>
-                                                ))
-                                            }
-                                        </div>
-                                        <div className="flex flex-col gap-2 p-4 bg-primary/10 rounded rounded-lg ">
-                                            <span className="text-primary font-black">What you gain</span>
-                                            {
-                                                service.gains.map((gain, index) => (
-                                                    <p key={index} className="font-medium">
-                                                        <span>✔ </span>
-                                                        <span>{gain}</span>
-                                                    </p>
-                                                ))
-                                            }
-                                        </div>
-                                    </div>
-                                    {
-                                        service.examples && (
-                                            <div className="flex flex-wrap gap-2 items-center">
-                                                <span className="font-bold">Example: </span>
-                                                {service.examples.map((example, index) => (
-                                                    <Badge variant="secondary" key={index}>{example}</Badge>
-                                                ))}
-                                            </div>
-                                        )
-                                    }
-                                    {
-                                        service.note && (
-                                            <div className="bg-primary rounded rounded-lg text-base-100 p-4 flex flex-row gap-4 items-center">
-                                                <Gift size={60}/> <p>{service.note}</p>
-                                            </div>
-                                        )
-                                    }
-                                </CardContent>
-                            </Card>
-                        </FadeInUpDiv>
+                                                </div>
+                                                <p className=" ">{service.description}</p>
+                                                <Separator />
+                                                <div className="flex flex-col gap-4 ">
+                                                    {
+                                                        service.features.map((feature, index) => (
+                                                            <div key={index} className="flex flex-row gap-2 items-center ">
+                                                                <div>
+                                                                    <CircleCheck size={25} className="text-primary" />
+                                                                </div>
+                                                                <p >
+                                                                    <b>{feature.label}: </b>
+                                                                    {feature.text}
+                                                                </p>
+                                                            </div>
+                                                        ))
+                                                    }
+                                                </div>
+                                            </CardContent>
+                                        </Card>
+                                    </FadeInUpDiv>
+                                ))
+                            }
+                        </TabsContent>
                     ))
                 }
-            </div>
+                <TabsList className="block md:hidden">
+                    {tabs.map((tab, index) => (
+                        <TabsTrigger value={tab.value} key={index}>{tab.label}</TabsTrigger>
+                    ))}
+                </TabsList>
+            </Tabs>
+            
         </CurvedSection>
     )
 }
