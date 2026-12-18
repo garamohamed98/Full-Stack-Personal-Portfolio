@@ -449,26 +449,6 @@ const MethodWeUseSection = ()=>{
                     return (
                         (
                             <TimeLine key={index} stepNumber={step.id} stepWhen={step.when!} stepTitle={step.title!} stepText={step.text} stepResult={step.result}>
-                                <div className="flex md:flex-row flex-col  gap-2">
-                                    {
-                                        step.you && step.me && (
-                                            <>
-                                                <Card className="w-full">
-                                                    <CardContent className="flex flex-col gap-2 ">
-                                                        <span className="text-primary uppercase font-bold">you</span>
-                                                        <p >{step.you}</p>
-                                                    </CardContent>
-                                                </Card>
-                                                <Card className="w-full">
-                                                    <CardContent className="flex flex-col gap-2 w-full">
-                                                        <span className="text-primary uppercase font-bold">me</span>
-                                                        <p >{step.me}</p>
-                                                    </CardContent>
-                                                </Card>
-                                            </>
-                                        )
-                                    }
-                                </div>
                             </TimeLine>
                         )
                     )
