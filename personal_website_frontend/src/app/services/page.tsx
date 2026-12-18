@@ -289,8 +289,6 @@ const MethodWeUseSection = ()=>{
             title: "First meeting",
             when: "Before anything starts",
             text: "A free 20-minute call to understand your business, your goal, your budget and your deadline. I tell you honestly if I’m the right fit.",
-            you: "Explain the problem and what success looks like.",
-            me: "Ask questions and suggest the simplest solution.",
             result: "A short project brief",
         },
         {
@@ -298,8 +296,6 @@ const MethodWeUseSection = ()=>{
             title: "Product Backlog and quote",
             when: "Within a few days",
             text: "I split your requirements into small features written as user stories, like “As a customer, I can book and pay online.” Then we put them in order of value, so the most important come first.",
-            you: "Set the priorities. You own the order of the list.",
-            me: "Estimate each item and give you a fixed quote.",
             result: "Prioritised backlog, timeline and price",
         },
         {
@@ -444,37 +440,7 @@ const MethodWeUseSection = ()=>{
                                 stepResult={"Your product, live"}
                             >
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 w-full">
-                                    <Card >
-                                        <CardContent className="flex flex-col gap-2">
-                                            <div>
-                                                <span className="text-sm font-bold text-primary">Test link</span>
-                                                <p className="text-lg font-bold">staging.yourbusiness.com</p>
-                                            </div>
-                                            <p className="text-muted-foreground">Private, with fake data. Safe to try after every sprint.</p>
-                                        </CardContent>
-                                    </Card>
-                                    <Card  className="bg-primary-200/50 border border-primary">
-                                        <CardContent className="flex flex-col gap-2">
-                                            <div>
-                                                <span className="text-sm font-bold text-primary">Live link</span>
-                                                <p className="text-lg font-bold">yourbusiness.com</p>
-                                            </div>
-                                            <p className="text-muted-foreground">Your real customers. Updated only after you approve.</p>
-                                        </CardContent>
-                                    </Card>
                                     <p className="text-muted-foreground col-span-1 md:col-span-2">You can go live early with the most important features and add the rest in later sprints.</p>
-                                    <Card className="w-full">
-                                        <CardContent className="flex flex-col gap-2 ">
-                                            <span className="text-primary uppercase font-bold">you</span>
-                                            <p >Test on the test link and approve the release.</p>
-                                        </CardContent>
-                                    </Card>
-                                    <Card className="w-full">
-                                        <CardContent className="flex flex-col gap-2 w-full">
-                                            <span className="text-primary uppercase font-bold">me</span>
-                                            <p >Publish to your live domain, check it works, and hand over your accounts and code.</p>
-                                        </CardContent>
-                                    </Card>
                                 </div>
                             </TimeLine>
                         )
