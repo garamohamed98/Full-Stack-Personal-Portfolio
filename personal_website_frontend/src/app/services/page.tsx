@@ -337,14 +337,6 @@ const MethodWeUseSection = ()=>{
 
     const terms = [
         {
-            term:"You = Product Owner",
-            description:"You decide what to build and what comes first."
-        },
-        {
-            term:"Me = Developer",
-            description:"I design, build, test and deploy. I also keep the process on track."
-        },
-        {
             term:"Product Backlog",
             description:"The full list of features, ordered by importance."
         },
