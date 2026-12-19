@@ -236,14 +236,21 @@ const ServicesSection = (
                                         >
                                             <CardContent className="flex flex-col gap-6 ">
                                                 <div className="flex flex-col gap-2">
-                                                    <h3 className="text-sm font-bold capitalize text-primary">{service.title}</h3>
-                                                    <p className="text-sm capitalize ">
-                                                        {!service.exact && (
-                                                            <span className="font-bold">From </span>
-                                                        )}
-                                                        <span  className="text-4xl font-bold uppercase">{service.price}</span>
-                                                        <span>{service.unit}</span>
-                                                    </p>
+                                                    {(() => {
+                                                        const words = service?.title?.trim().split(/\s+/) || [];
+                                                        const mid = Math.ceil(words.length / 2);
+                                                        const firstHalf = words.slice(0, mid).join(' ');
+                                                        const secondHalf = words.slice(mid).join(' ');
+
+                                                        return (
+                                                            <h2 className="text-3xl font-bold capitalize">
+                                                                <span >{firstHalf}</span>
+                                                                {secondHalf && (
+                                                                    <span className="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent"> {secondHalf}</span>
+                                                                )}
+                                                            </h2>
+                                                        );
+                                                    })()}
                                                 </div>
                                                 <p className=" ">{service.description}</p>
                                                 <Separator />

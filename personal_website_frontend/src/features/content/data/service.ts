@@ -198,32 +198,28 @@ export const maintenance = [
         timeline: "Monthly plan, no long contract",
         tagline: "Your site stays updated, backed up and online.",
         description:
-            "A monthly plan for sites that don’t change often but must stay secure and available. It covers the technical checks nobody thinks about until something breaks.",
+            "Monthly maintenance to keep your website secure, updated and running smoothly.",
         idealFor: "Small business sites that just need to stay safe and online.",
         features: [
             {
                 label: "Updates",
-                text: "Monthly updates of the CMS, plugins and dependencies.",
+                text: "Keep your website's software and features up to date.",
             },
             {
                 label: "Security",
-                text: "Security scans, and fixes for known vulnerabilities.",
+                text: "Check for security issues and fix known problems.",
             },
             {
                 label: "Backups",
-                text: "Weekly backups, restored on request.",
+                text: "Save a weekly copy of your website in case something goes wrong.",
             },
             {
                 label: "Monitoring",
-                text: "An alert if the site goes down.",
-            },
-            {
-                label: "SSL",
-                text: "Certificate renewed on time, so browsers never show a warning.",
+                text: "Get notified if your website becomes unavailable.",
             },
             {
                 label: "Support",
-                text: "Email support, with a reply within 2 working days.",
+                text: "Get help by email, with a reply within 2 working days.",
             },
         ],
         limits: [
@@ -243,33 +239,33 @@ export const maintenance = [
         timeline: "Monthly plan, no long contract",
         tagline: "Everything in Essential, plus time for changes and a monthly report.",
         description:
-            "For sites that change regularly: new offers, new photos, updated prices. You get hours each month for edits, and a simple report on how your site performs.",
+            "For websites that need regular updates. Keep your content fresh, make changes each month and see how your website is performing.",
         idealFor:
             "Businesses that update offers regularly and want their site to keep improving.",
         features: [
             {
                 label: "Everything in Essential",
-                text: "Updates, security, backups, monitoring and SSL.",
+                text: "Regular updates, security checks, backups and website monitoring.",
             },
             {
                 label: "Changes included",
-                text: "3 hours per month: texts, photos, prices and new sections.",
+                text: "3 hours per month for updating text, photos, prices or adding sections.",
             },
             {
                 label: "Performance",
-                text: "Speed and Google ranking checked every month.",
+                text: "Monthly checks on website speed and Google visibility.",
             },
             {
                 label: "Monthly report",
-                text: "In plain language: visits, top pages and contact requests.",
+                text: "See how many people visit your website, which pages they view and how many contact you.",
             },
             {
                 label: "Renewals",
-                text: "Domain and hosting renewals handled for you.",
+                text: "We handle your domain and hosting renewals.",
             },
             {
                 label: "Support",
-                text: "Replies within 24 hours.",
+                text: "Get a reply within 24 hours.",
             },
         ],
         limits: [
@@ -288,33 +284,33 @@ export const maintenance = [
         timeline: "Monthly plan, no long contract",
         tagline: "A developer on call, with time every month to improve your site.",
         description:
-            "For sites and apps that bring in your income. Urgent problems are handled quickly, and each month includes time to build improvements, with a regular check on where to go next.",
+            "For websites and applications that are important to your business. Get more time for improvements and faster help when something goes wrong.",
         idealFor:
             "Companies whose website, shop or app is a main source of revenue.",
         features: [
             {
                 label: "Everything in Growth",
-                text: "All the Growth Care services.",
+                text: "All Growth Care services included.",
             },
             {
                 label: "More changes",
-                text: "8 hours per month: new pages, features and improvements.",
+                text: "8 hours per month for new pages, features and other improvements.",
             },
             {
                 label: "Urgent support",
-                text: "Urgent problems handled the same day.",
+                text: "Same-day response to urgent problems.",
             },
             {
                 label: "Strategy call",
-                text: "A call every quarter to plan what to improve next.",
+                text: "A meeting every three months to discuss your website and plan improvements.",
             },
             {
                 label: "Data-based ideas",
-                text: "Suggestions based on your real visitor data.",
+                text: "Suggestions based on how visitors use your website.",
             },
             {
                 label: "Monthly report",
-                text: "Results and clear next steps.",
+                text: "A clear overview of results and what could be improved next.",
             },
         ],
         limits: [
