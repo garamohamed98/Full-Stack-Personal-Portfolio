@@ -44,6 +44,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    title: "Mohamed Gara – Full-Stack Software Developer",
+    description:
+        "Mohamed Gara, full-stack developer from Tunisia. 2+ years at international companies. Websites, booking and AI. Open to remote, onsite, freelance or full-time.",
     images: ["https://mohamed-gara.netlify.app/og-preview.png"],
   },
 };
