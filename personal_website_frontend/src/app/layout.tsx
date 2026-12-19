@@ -26,11 +26,26 @@ export const metadata: Metadata = {
   description:
       "Mohamed Gara, full-stack developer from Tunisia. 2+ years at international companies. Websites, booking and AI. Open to remote, onsite, freelance or full-time.",
   openGraph: {
+    title:"Mohamed Gara",
+    description:
+        "Mohamed Gara, full-stack developer from Tunisia. 2+ years at international companies. Websites, booking and AI. Open to remote, onsite, freelance or full-time.",
     type: "website",
     siteName: "Mohamed Gara",
+    url: "https://mohamed-gara.netlify.app",
     locale: "en_US",
+    images: [
+      {
+        url: "https://mohamed-gara.netlify.app/og-preview.png",
+        width: 1200,
+        height: 630,
+        alt: "Platform preview",
+      },
+    ],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    images: ["https://mohamed-gara.netlify.app/og-preview.png"],
+  },
 };
 
 export default function RootLayout({
